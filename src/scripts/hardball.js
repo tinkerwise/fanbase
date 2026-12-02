@@ -7,7 +7,7 @@
 import './theme.js';
 import { esc, safeUrl, renderNewsThumbCard, cleanFeedText, extractThumbnail, storyByline, mixSources } from './utils.js';
 import { fetchFeedItems } from './feedSources.js';
-import { loadHardball, nextKeyDate, countdownText } from './season.js';
+import { loadHardball, nextKeyDate, countdownText, stoppageClock } from './season.js';
 
 const STATUS = {
   talks: { label: 'Negotiating', tone: 'talks' },
@@ -36,15 +36,41 @@ function sourceLinks(sources = []) {
     .join(' · ');
 }
 
+// The lockout clock (status.since): ticks every second, counting down to
+// the start and then up from it.
+const pad = n => String(n).padStart(2, '0');
+function clockHtml(c) {
+  const units = `${c.days}<small>d</small> ${pad(c.h)}<small>h</small> ${pad(c.m)}<small>m</small> ${pad(c.s)}<small>s</small>`;
+  return c.started
+    ? `<span class="hb-clock-label">${esc(c.label)}: day ${c.days + 1}</span><span class="hb-clock-time">${units}</span>`
+    : `<span class="hb-clock-label">${esc(c.label)} begins in</span><span class="hb-clock-time">${units}</span>`;
+}
+let clockTimer = null;
+function startClock(data) {
+  const el = $('hbClock');
+  if (!el) return;
+  const since = new Date(data.status.since);
+  el.setAttribute('aria-label', `${data.status.code === 'lockout' ? 'Lockout' : 'CBA expired'} since ${since.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET`);
+  const tick = () => {
+    const c = stoppageClock(data);
+    if (c) el.innerHTML = clockHtml(c);
+  };
+  tick();
+  clearInterval(clockTimer);
+  clockTimer = setInterval(tick, 1000);
+}
+
 function renderStatus(data) {
   const s = data.status ?? {};
   const meta = STATUS[s.code] ?? { label: 'Status', tone: 'talks' };
-  const next = nextKeyDate(data);
+  const clock = stoppageClock(data);
+  const next = clock ? null : nextKeyDate(data);
   $('hbStatus').innerHTML = `
     <div class="hb-status-top">
       <span class="hb-badge hb-badge--${meta.tone}">${esc(meta.label)}</span>
       ${next ? `<span class="hb-countdown">${esc(countdownText(next))}</span>` : ''}
     </div>
+    ${clock ? `<div class="hb-clock" id="hbClock" role="timer"></div>` : ''}
     <h2 class="hb-status-headline">${esc(s.headline ?? '')}</h2>
     <p class="hb-status-summary">${esc(s.summary ?? '')}</p>
     <p class="hb-status-meta">As of ${esc(formatDate(s.asOf ?? data.lastUpdated))}${s.sources?.length ? ` · ${sourceLinks(s.sources)}` : ''}</p>`;
@@ -144,6 +170,7 @@ async function init() {
     return;
   }
   renderStatus(data);
+  if (stoppageClock(data)) startClock(data);
   renderIssues(data);
   renderTimeline(data);
   renderExplainer(data);
