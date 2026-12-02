@@ -4767,6 +4767,7 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hx-arg { padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--hx-ok); border-radius: var(--radius); display: flex; flex-direction: column; gap: 8px; }
 .hx-arg--mlb { border-left-color: var(--hx-mlb); }
 .hx-arg--mlbpa { border-left-color: var(--hx-pa); }
+.hx-arg--agent { border-left-color: var(--hx-pa); border-left-style: dashed; }
 .hx-arg-side { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
 .hx-arg-claim { margin: 0; font-size: 1rem; line-height: 1.35; }
 .hx-arg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

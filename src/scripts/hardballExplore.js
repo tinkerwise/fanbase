@@ -11,7 +11,7 @@ import { PICKED_TEAM_ID } from './config.js';
 
 const $ = id => document.getElementById(id);
 const PRIS_KEY = 'fb_hx_priorities';
-const SIDE = { mlb: 'MLB', mlbpa: 'MLBPA', neutral: 'Independent', both: 'Both' };
+const SIDE = { mlb: 'MLB', mlbpa: 'MLBPA', neutral: 'Independent', both: 'Both', agent: 'Player agent' };
 const CONF_LABEL = { confirmed: 'Confirmed', method: 'Method varies', party: 'Party source', disputed: 'Disputed', single: 'One source' };
 
 let D = null;
@@ -119,7 +119,7 @@ function wireCareer() {
 function renderArgs() {
   $('hxArgs').innerHTML = D.arguments.map(a => `
     <article class="hx-arg hx-arg--${esc(a.side)}">
-      <span class="hx-arg-side">${esc(SIDE[a.side] ?? a.side)}${a.side === 'neutral' ? '' : ' says'}</span>
+      <span class="hx-arg-side">${esc(a.speaker ?? SIDE[a.side] ?? a.side)}${a.side === 'neutral' ? '' : ' says'}</span>
       <h3 class="hx-arg-claim">${esc(a.claim)}</h3>
       <div class="hx-arg-cols">
         <div><h4>Backs it up</h4><ul>${a.support.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
