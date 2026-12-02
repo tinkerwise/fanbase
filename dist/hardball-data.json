@@ -185,6 +185,122 @@
     "cc-capdebate": {
       "label": "Clifford Chance: why private capital is watching the cap debate",
       "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/06/Baseballs%20cap%20debate.pdf"
+    },
+    "fos-attanasio": {
+      "label": "Front Office Sports: Brewers owner joins cap push",
+      "url": "https://frontofficesports.com/article/brewers-owner-joins-push-mlb-salary-cap-floor/"
+    },
+    "fos-ishbia": {
+      "label": "Front Office Sports: Ishbia endorses cap and floor",
+      "url": "https://frontofficesports.com/article/white-sox-owner-mat-ishbia-endorses-mlb-salary-cap-and-floor/"
+    },
+    "trib-madden": {
+      "label": "TribLive: Madden, even a cap couldn't fix the Pirates",
+      "url": "https://triblive.com/sports/mark-maddens-hot-take-even-a-salary-cap-couldnt-fix-the-pirates"
+    },
+    "cbs-snyder": {
+      "label": "CBS Sports: Snyder on Pirates ownership",
+      "url": "https://www.cbssports.com/mlb/news/snyders-soapbox-how-pirates-ownership-keeps-failing-the-team-the-fans-and-the-city-of-pittsburgh"
+    },
+    "pg-pirates": {
+      "label": "Post-Gazette via Mahoning Matters: Pirates decline comment",
+      "url": "https://www.mahoningmatters.com/sports/article316117307.html"
+    },
+    "tsn-players": {
+      "label": "ESPN via TSN: players on the cap",
+      "url": "https://www.tsn.ca/mlb/article/mlb-players-on-salary-cap-cba-talks-potential-lockout-more-n1-49786246/"
+    },
+    "yb-poll": {
+      "label": "Yardbarker: ESPN player survey",
+      "url": "https://www.yardbarker.com/r/20260904/0/ar/44250671_13132"
+    },
+    "ap-rodon": {
+      "label": "AP via AJC: players vow to fight cap",
+      "url": "https://www.ajc.com/news/2026/09/this-could-be-mlbs-last-postseason-for-a-while-with-a-lockout-looming-players-vowing-to-fight-cap/"
+    },
+    "asu-lockout": {
+      "label": "ASU News: lockout could cost Arizona nearly $500M",
+      "url": "https://news.asu.edu/20260925-local-national-and-global-affairs-no-cactus-league-spring-mlb-lockout-could-cost-arizona"
+    },
+    "abc15-cactus": {
+      "label": "ABC15: 2026 Cactus League record impact",
+      "url": "https://www.abc15.com/news/cactus-league-spring-training-generates-record-806-9-million-economic-impact-for-arizona-in-2026"
+    },
+    "azs-cactus": {
+      "label": "Arizona Sports: where spring visitors spend",
+      "url": "https://arizonasports.com/mlb/arizona-diamondbacks/cactus-league-generates-highest-recorded-economic-output-during-2026-season"
+    },
+    "abc15-westvalley": {
+      "label": "ABC15: West Valley restaurants and spring training",
+      "url": "https://www.abc15.com/news/region-west-valley/glendale/west-valley-restaurants-are-packed-every-spring-because-of-baseball-what-happens-if-the-games-dont-come-back"
+    },
+    "fsf-grapefruit": {
+      "label": "Florida Sports Foundation: 2018 Grapefruit League study",
+      "url": "https://playinflorida.com/2018/07/30/2018-mlb-spring-training-produces-687-1-million-of-economic-impact-for-the-state-of-florida/"
+    },
+    "pbc-2025": {
+      "label": "Palm Beach County: 2025 spring training report",
+      "url": "https://discover.pbcgov.org/touristdevelopment/PDF/MLB_Spring_Trn_Benefit_Report.pdf"
+    },
+    "pbc-2022": {
+      "label": "Palm Beach County: 2022 spring training report",
+      "url": "https://discover.pbc.gov/touristdevelopment/PDF/2022_Spring_Training_Benefit_Letter_Report.pdf"
+    },
+    "npr-fund": {
+      "label": "NPR: players' $1M fund for workers (2022)",
+      "url": "https://www.npr.org/2022/03/04/1084662689/mlb-lockout-fund-workers"
+    },
+    "nbc-funds": {
+      "label": "NBC Sports Chicago: MLB and MLBPA worker funds (2022)",
+      "url": "https://www.nbcchicago.com/news/sports/nbcsports/mlb-mlbpa-launch-1-million-funds-for-workers-hurt-by-lockout/2778039/"
+    },
+    "nbc-workers": {
+      "label": "NBC News: stadium workers on the 2022 lockout",
+      "url": "https://www.nbcnews.com/business/mlb-lockout-stadium-workers-react-delayed-season-rcna18640"
+    },
+    "cbs-fenway": {
+      "label": "CBS Boston: Fenway businesses (2022)",
+      "url": "https://www.cbsnews.com/boston/news/losing-business-fenway-park-restaurant-bars-mlb-lockout"
+    },
+    "cbs-wrigley": {
+      "label": "CBS Chicago: Wrigleyville bars (2022)",
+      "url": "https://www.cbsnews.com/chicago/news/mlb-lockout-cubs-white-sox-bar-business"
+    },
+    "cbs-coors": {
+      "label": "CBS Colorado: Coors Field businesses (2022)",
+      "url": "https://www.cbsnews.com/amp/colorado/news/baseball-mlb-coors-field-colorado-rockies"
+    },
+    "wpxi-pnc": {
+      "label": "WPXI: businesses near PNC Park (2022)",
+      "url": "https://www.wpxi.com/news/top-stories/businesses-near-pnc-park-missing-out-mlb-labor-dispute-presses/7QC2RSA6CBGNNHGVXD32S7Z6NY"
+    },
+    "pa-1994": {
+      "label": "Study abstract: 1994 strike and Pennsylvania's economy",
+      "url": "https://www.bisp-surf.de/Record/PU199610200568"
+    },
+    "espn-1994": {
+      "label": "ESPN (AP): the 1994 strike ten years on",
+      "url": "https://www.espn.com/mlb/news/story?id=1856626"
+    },
+    "cbc-1995": {
+      "label": "CBC Archives: Canadian businesses and the strike",
+      "url": "https://amp.cbc.ca/archives/from-1995-how-will-baseball-s-comeback-play-out-in-canada-1.5054576"
+    },
+    "pl-minors": {
+      "label": "Pitcher List: what a lockout covers",
+      "url": "https://pitcherlist.com/mlb-lockout/"
+    },
+    "td-minors": {
+      "label": "Twins Daily: lockout and the minors",
+      "url": "https://twinsdaily.com/forums/topic/74249-the-twins-may-have-no-choice-but-to-slow-play-their-top-prospects/"
+    },
+    "wb-minors": {
+      "label": "World Baseball: the minors in a lockout",
+      "url": "https://worldbaseball.com/news/what-potential-mlb-lockout-means-for-next-year-s-minor-league-baseball-season-mtt1bvo0"
+    },
+    "cbs-june": {
+      "label": "CBS Sports: CBA timeline (June incentive)",
+      "url": "https://cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026"
     }
   },
   "confidence": {
@@ -1012,5 +1128,285 @@
         "cbs-timeline"
       ]
     }
-  ]
+  ],
+  "voiceTypes": {
+    "party": {
+      "label": "At the table",
+      "desc": "Speaks for MLB or the players' union."
+    },
+    "interested": {
+      "label": "Has a stake",
+      "desc": "Not at the table, but gains or loses depending on the outcome."
+    },
+    "independent": {
+      "label": "Independent",
+      "desc": "Researchers with no side in the fight."
+    },
+    "journalist": {
+      "label": "Journalist or columnist",
+      "desc": "Reports or argues in print; columnists take positions."
+    },
+    "bystander": {
+      "label": "Caught in between",
+      "desc": "Loses income or access if games stop, with no say in the deal."
+    }
+  },
+  "voices": [
+    {
+      "id": "manfred",
+      "type": "party",
+      "who": "Rob Manfred",
+      "role": "MLB commissioner",
+      "stake": "Works for the 30 owners.",
+      "view": "Locking out now is meant to push both sides toward compromise before games are at risk, and to avoid a repeat of 1994's mid-season strike.",
+      "quote": "We cannot let that happen again.",
+      "think": "Does a lockout in December make lost games less likely, or does it just move the pressure onto players?",
+      "sources": [
+        "cbs-lockout",
+        "espn-lockout"
+      ]
+    },
+    {
+      "id": "meyer",
+      "type": "party",
+      "who": "Bruce Meyer",
+      "role": "MLBPA executive director",
+      "stake": "Represents the players.",
+      "view": "A cap is about owners' profits and franchise values, not balance. The union says it has never been broken and won't be now.",
+      "quote": "They want to make more money in profits and franchise values by artificially suppressing player salaries.",
+      "think": "If players already get more than half of revenue by the union's count, what would they need in return to accept 50%?",
+      "sources": [
+        "espn-lockout",
+        "fox-meyer"
+      ]
+    },
+    {
+      "id": "attanasio",
+      "type": "interested",
+      "who": "Mark Attanasio",
+      "role": "Brewers owner",
+      "stake": "Owns a club in MLB's smallest media market, and would be bound by a cap and floor.",
+      "view": "Still pushes for a cap and floor, even after his team reached and won the 2026 World Series without one. He frames it as a 22-year effort to compete.",
+      "quote": "This has been our goal for 22 years... to compete.",
+      "think": "His team just won without a cap. Does that weaken his case, or show how hard it was?",
+      "sources": [
+        "fos-attanasio",
+        "ap-ws"
+      ]
+    },
+    {
+      "id": "ishbia",
+      "type": "interested",
+      "who": "Mat Ishbia",
+      "role": "White Sox minority owner",
+      "stake": "Part-owner of a club that would be bound by a cap and floor.",
+      "view": "Firmly favors a hard cap, and especially praises the floor, which would force the lowest spenders to spend more.",
+      "quote": "",
+      "think": "Who would a floor help most: fans of low-payroll teams, players, or other owners?",
+      "sources": [
+        "fos-ishbia"
+      ]
+    },
+    {
+      "id": "players",
+      "type": "party",
+      "who": "Players, surveyed anonymously",
+      "role": "ESPN interviews, 2026",
+      "stake": "Their pay and contract freedom are what's being negotiated.",
+      "view": "Nine of 11 players ESPN shared were against a cap. A reliever with a union leadership role said that even if a cap helped him personally, the union fights for the whole group. Carlos Rodón said players are ready for a long lockout.",
+      "quote": "",
+      "think": "MLB's offer raises the minimum salary, which would help most players. Why might they still reject it?",
+      "sources": [
+        "yb-poll",
+        "tsn-players",
+        "ap-rodon"
+      ]
+    },
+    {
+      "id": "boras",
+      "type": "interested",
+      "who": "Scott Boras",
+      "role": "Player agent",
+      "stake": "Represents many top free agents and is paid a share of their contracts.",
+      "view": "Private equity now values teams by predictable media revenue, and a cap makes costs predictable for investors. See his argument card above.",
+      "quote": "They don't talk about championships.",
+      "think": "Does knowing his stake change how you weigh the private equity facts, which other outlets confirm?",
+      "sources": [
+        "sny-boras",
+        "fansided-boras"
+      ]
+    },
+    {
+      "id": "pirates",
+      "type": "journalist",
+      "who": "Pittsburgh columnists",
+      "role": "Mark Madden (TribLive) and Mike Snyder (CBS Sports)",
+      "stake": "Columnists argue a position; they don't negotiate.",
+      "view": "They disagree on the same team. Snyder relays Pirates fans' point that a floor would force owner Bob Nutting to spend more. Madden argues Nutting would spend to the floor and not a penny more, so even a cap couldn't fix the Pirates. The team itself declined to comment.",
+      "quote": "",
+      "think": "Is the problem in Pittsburgh the system, the owner, or both? What evidence would settle it?",
+      "sources": [
+        "cbs-snyder",
+        "trib-madden",
+        "pg-pirates"
+      ]
+    },
+    {
+      "id": "iza",
+      "type": "independent",
+      "who": "Sports economists",
+      "role": "IZA study of four leagues, 1967–2023",
+      "stake": "No side in the fight.",
+      "view": "A cap plus floor improved balance where team markets are similar in size, but did little where markets vary widely, as in baseball.",
+      "quote": "",
+      "think": "If market size drives the gaps, what besides a cap could change that?",
+      "sources": [
+        "iza"
+      ]
+    },
+    {
+      "id": "fans",
+      "type": "bystander",
+      "who": "Fans",
+      "role": "ESPN/Seton Hall poll",
+      "stake": "Lose games, and pay for tickets and TV either way.",
+      "view": "59% said the dispute isn't worth a lockout, yet 64% said a cap would bring competitive balance. Fans can want a cap and still blame the stoppage.",
+      "quote": "",
+      "think": "Do both answers fit together, or do they pull against each other?",
+      "sources": [
+        "cbs-timeline"
+      ]
+    }
+  ],
+  "ripple": {
+    "intro": "A lockout costs people who aren't at the table, but mostly once games are missed. Step through the calendar to see who's affected if there's still no deal.",
+    "stages": [
+      {
+        "id": "offseason",
+        "label": "Now",
+        "date": "2026-12-02",
+        "title": "Offseason freeze",
+        "who": [
+          {
+            "name": "Free agents and teams",
+            "text": "No major-league signings, trades or contact with players. Agents and unsigned players wait.",
+            "sources": [
+              "cbs-lockout",
+              "pl-minors"
+            ]
+          },
+          {
+            "name": "Minor leagues",
+            "text": "Minor-league players have their own agreement, so the minor-league season is expected to go on. Players on 40-man rosters are locked out and can't take part.",
+            "sources": [
+              "pl-minors",
+              "td-minors",
+              "wb-minors"
+            ]
+          }
+        ],
+        "note": "Outside baseball, the effect is small so far: no games were scheduled."
+      },
+      {
+        "id": "spring",
+        "label": "Feb. 9",
+        "date": "2027-02-09",
+        "title": "Spring training",
+        "who": [
+          {
+            "name": "Arizona's Cactus League towns",
+            "text": "15 teams at 10 ballparks. The 2026 spring generated a record $806.9M in economic output, $495.8M in state GDP and about 5,500 jobs. Visitors spent most on lodging, then bars and restaurants. ASU's economist estimates a canceled spring could cost Arizona nearly $500M in GDP.",
+            "sources": [
+              "abc15-cactus",
+              "azs-cactus",
+              "asu-lockout"
+            ],
+            "confidence": "confirmed"
+          },
+          {
+            "name": "Florida's Grapefruit League towns",
+            "text": "15 teams in 12 cities. The latest statewide study (2018) put the impact at $687.1M; Palm Beach County alone counted $77.7M in 2025. In 2022's lockout, teams there played 15 spring games instead of 30.",
+            "sources": [
+              "fsf-grapefruit",
+              "pbc-2025",
+              "pbc-2022"
+            ],
+            "confidence": "method",
+            "note": "The statewide figure is from 2018; no newer statewide study was found."
+          },
+          {
+            "name": "Spring ballpark workers",
+            "text": "Seasonal concession, grounds, security and game-day staff lose shifts. In 2022, MLB set up a $1M fund for spring training workers.",
+            "sources": [
+              "nbc-funds"
+            ]
+          }
+        ],
+        "note": "Spring training money is mostly from out-of-state visitors, so it's new money a state loses outright, not spending that shifts elsewhere."
+      },
+      {
+        "id": "opening",
+        "label": "March 24",
+        "date": "2027-03-24",
+        "title": "Opening Day",
+        "who": [
+          {
+            "name": "Stadium workers",
+            "text": "Concession crews, ushers, security, janitors, electricians, grounds crews and broadcast crews lose paychecks for each canceled home game. In 2022 the players' union and MLB each set up $1M funds for them.",
+            "sources": [
+              "npr-fund",
+              "nbc-funds",
+              "nbc-workers"
+            ],
+            "confidence": "confirmed"
+          },
+          {
+            "name": "Neighborhood businesses",
+            "text": "Bars, restaurants and shops near ballparks, from Fenway to Wrigleyville to Coors Field and PNC Park, said in 2022 that game days are their busiest days of the year.",
+            "sources": [
+              "cbs-fenway",
+              "cbs-wrigley",
+              "cbs-coors",
+              "wpxi-pnc"
+            ],
+            "confidence": "confirmed"
+          },
+          {
+            "name": "Hotels and transit",
+            "text": "Road-trip fans and visiting teams fill hotels, rental cars and transit on game days.",
+            "sources": [
+              "azs-cactus"
+            ]
+          }
+        ],
+        "note": "Economists disagree on the total. A study of the 1994 strike in Pennsylvania found the statewide effect was small, because local fans spent their money on other things. For the workers and businesses next to a ballpark, the loss is real either way."
+      },
+      {
+        "id": "summer",
+        "label": "June and beyond",
+        "date": "2027-06-01",
+        "title": "A long stoppage",
+        "who": [
+          {
+            "name": "Everyone in the game",
+            "text": "After the 1994–95 strike, attendance fell 20% in 1995, and operating revenue fell from $1.87B in 1993 to $1.2B in 1994, not recovering until 1997. CBS notes the league has a strong incentive not to let a stoppage reach June.",
+            "sources": [
+              "espn-1994",
+              "cbs-june"
+            ],
+            "confidence": "single"
+          },
+          {
+            "name": "Souvenir sellers and memorabilia shops",
+            "text": "In 1995, a Toronto souvenir business said it lost $300,000 during the strike.",
+            "sources": [
+              "cbc-1995"
+            ],
+            "confidence": "single"
+          }
+        ],
+        "note": "The longer it runs, the more fans drift away, and that cost lands on owners and players too."
+      }
+    ]
+  }
 }
