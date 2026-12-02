@@ -1,12 +1,12 @@
-// ── Hardball Explorer (/hardball/explore/) ────────────────────────
-// Interactive companion to Hardball (#20): the CBA, both sides'
-// arguments, team payrolls against a cap and floor, player pay, the
-// revenue split and past stoppages. Content is public/hardball-data.json
-// (every figure sourced, dated and labeled for confidence); the status
-// strip and lockout clock reuse hardball.json. Charts are plain HTML/SVG.
-import './theme.js';
+// ── Hardball interactive parts (#20) ──────────────────────────────
+// Renders the interactive sections of the one-page Hardball explainer:
+// career stages, the arguments under each issue, the numbers (payrolls,
+// player pay, revenue split), voices, what it costs, and "where do you
+// land?". Everything comes from public/hardball.json, passed in by
+// hardball.js. Each side's positions live only in data.issues; career
+// stages, priorities and arguments point at issues by id. Every figure
+// is sourced (data.refs) and labeled for confidence. Plain HTML/SVG charts.
 import { esc, safeUrl } from './utils.js';
-import { loadHardball, stoppageClock } from './season.js';
 import { PICKED_TEAM_ID } from './config.js';
 import { orgMark } from './orgMarks.js';
 
@@ -20,7 +20,7 @@ let D = null;
 // ── Shared bits ───────────────────────────────────────────────────
 function links(keys = []) {
   return keys
-    .map(k => D.sources[k])
+    .map(k => D.refs[k])
     .filter(s => s && safeUrl(s.url))
     .map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>`)
     .join(' · ');
@@ -51,63 +51,27 @@ function store(key, value) {
   return null;
 }
 
-// ── Status strip with the lockout clock ───────────────────────────
-function renderStatus(hb) {
-  const s = hb.status ?? {};
-  const pad = n => String(n).padStart(2, '0');
-  $('hxStatus').innerHTML = `
-    <div class="hx-status-row">
-      <span class="hb-badge hb-badge--${s.code === 'lockout' ? 'stop' : 'talks'}">${esc(s.code === 'lockout' ? 'Lockout' : 'Negotiating')}</span>
-      <span class="hx-status-clock" id="hxClock" role="timer"></span>
-    </div>
-    <p class="hx-status-head">${esc(s.headline ?? '')}</p>
-    <a class="hx-status-link" href="${import.meta.env.BASE_URL}hardball/">Latest news, positions and timeline on Hardball →</a>`;
-  const tick = () => {
-    const c = stoppageClock(hb);
-    const el = $('hxClock');
-    if (!el) return;
-    if (!c) { el.textContent = ''; return; }
-    el.textContent = c.started
-      ? `Day ${c.days + 1} · ${c.days}d ${pad(c.h)}h ${pad(c.m)}m ${pad(c.s)}s`
-      : `Begins in ${c.days ? `${c.days}d ` : ''}${pad(c.h)}h ${pad(c.m)}m ${pad(c.s)}s`;
-  };
-  tick();
-  setInterval(tick, 1000);
-}
-
 function renderLegend() {
   $('hxLegend').innerHTML = `<span class="hx-legend-title">How solid is it?</span> ` +
     ['confirmed', 'method', 'party', 'disputed'].map(k => `<span class="hx-legend-item">${conf(k)} <span>${esc(D.confidence[k])}</span></span>`).join('');
 }
 
 // ── How a career is paid ──────────────────────────────────────────
-function renderCareer(mode = 'now') {
+const issueTitle = id => D.issues.find(i => i.id === id)?.title ?? id;
+const issueLink = id => `<a class="hx-issue-link" href="#issue-${esc(id)}">${esc(issueTitle(id))}</a>`;
+
+function wireCareer() {
   $('hxCareer').innerHTML = D.career.map((c, i) => `
     <li class="hx-stage">
       <button type="button" class="hx-stage-btn" aria-expanded="${i === 1}" aria-controls="hxStage${i}">
         <span class="hx-stage-when">${esc(c.when)}</span>
         <span class="hx-stage-name">${esc(c.stage)}</span>
       </button>
-      <div class="hx-stage-body hx-stage-body--${esc(mode)}" id="hxStage${i}"${i === 1 ? '' : ' hidden'}>
-        <p>${esc(c[mode])}</p>
-        ${mode !== 'now' ? `<p class="hx-src">${links(c.sources)}</p>` : ''}
+      <div class="hx-stage-body" id="hxStage${i}"${i === 1 ? '' : ' hidden'}>
+        <p>${esc(c.now)}</p>
+        ${c.issues?.length ? `<p class="hx-stage-links">What each side proposes: ${c.issues.map(issueLink).join(' · ')}</p>` : ''}
       </div>
     </li>`).join('');
-}
-
-function wireCareer() {
-  document.querySelectorAll('.hx-mode-mark').forEach(el => { el.outerHTML = orgMark(el.dataset.org); });
-  let mode = 'now';
-  renderCareer(mode);
-  segmented($('hxCareerMode'), 'mode', m => {
-    const open = [...document.querySelectorAll('.hx-stage-btn')].map(b => b.getAttribute('aria-expanded') === 'true');
-    mode = m;
-    renderCareer(mode);
-    document.querySelectorAll('.hx-stage-btn').forEach((b, i) => {
-      b.setAttribute('aria-expanded', String(open[i]));
-      b.nextElementSibling.hidden = !open[i];
-    });
-  });
   $('hxCareer').addEventListener('click', e => {
     const b = e.target.closest('.hx-stage-btn');
     if (!b) return;
@@ -118,18 +82,32 @@ function wireCareer() {
 }
 
 // ── Argument map ──────────────────────────────────────────────────
-function renderArgs() {
-  $('hxArgs').innerHTML = D.arguments.map(a => `
-    <article class="hx-arg hx-arg--${esc(a.side)}">
+function argCard(a) {
+  return `<article class="hx-arg hx-arg--${esc(a.side)}">
       <span class="hx-arg-side">${!a.speaker && orgMark(a.side) ? orgMark(a.side) : esc(a.speaker ?? SIDE[a.side] ?? a.side)}${a.side === 'neutral' ? '' : ' says'}</span>
-      <h3 class="hx-arg-claim">${esc(a.claim)}</h3>
+      <h4 class="hx-arg-claim">${esc(a.claim)}</h4>
       <div class="hx-arg-cols">
-        <div><h4>Backs it up</h4><ul>${a.support.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
-        <div><h4>Complicates it</h4><ul>${a.complicate.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div><h5>Backs it up</h5><ul>${a.support.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div><h5>Complicates it</h5><ul>${a.complicate.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
       </div>
       <p class="hx-arg-reply"><strong>${a.side === 'neutral' ? 'Takeaway' : 'The other side'}:</strong> ${esc(a.reply)}</p>
       <p class="hx-src">${links(a.sources)}</p>
-    </article>`).join('');
+    </article>`;
+}
+
+function renderArgs() {
+  document.querySelectorAll('.hb-issue-args').forEach(slot => {
+    const list = D.arguments.filter(a => a.issue === slot.dataset.issue);
+    slot.innerHTML = list.length ? `<details class="hx-args-drawer">
+      <summary>The arguments (${list.length}): each side's case and the evidence</summary>
+      <div class="hx-args">${list.map(argCard).join('')}</div>
+    </details>` : '';
+  });
+  const loose = D.arguments.filter(a => !a.issue);
+  $('hxLockoutArg').innerHTML = loose.length ? `<details class="hx-args-drawer">
+      <summary>Why a lockout now? The argument and the evidence</summary>
+      <div class="hx-args">${loose.map(argCard).join('')}</div>
+    </details>` : '';
 }
 
 // ── Voices ────────────────────────────────────────────────────────
@@ -389,27 +367,35 @@ function renderHistory() {
 }
 
 // ── Your view ─────────────────────────────────────────────────────
+function sidesFor(mlb, mlbpa) {
+  return `<div class="hb-sides">
+        <div class="hb-side hb-side--mlb"><div class="hb-side-name hb-side-name--mark">${orgMark('mlb', { size: 'md' })}</div><p class="hb-side-position">${esc(mlb ?? 'No position reported yet.')}</p></div>
+        <div class="hb-side hb-side--mlbpa"><div class="hb-side-name hb-side-name--mark">${orgMark('mlbpa', { size: 'md' })}</div><p class="hb-side-position">${esc(mlbpa ?? 'No position reported yet.')}</p></div>
+      </div>`;
+}
+
 function renderView(picked) {
   $('hxPris').innerHTML = D.priorities.map(p => {
     const rank = picked.indexOf(p.id);
     return `<button type="button" class="hx-pri" data-id="${esc(p.id)}" aria-pressed="${rank >= 0}">${rank >= 0 ? `<b>${rank + 1}</b> ` : ''}${esc(p.label)}</button>`;
   }).join('');
   if (!picked.length) {
-    $('hxView').innerHTML = '<p class="hx-note">Pick a priority above to compare the two plans on it.</p>';
+    $('hxView').innerHTML = '<p class="hx-note">Pick a priority above to compare the two sides on it.</p>';
     return;
   }
   $('hxView').innerHTML = picked.map((id, i) => {
     const p = D.priorities.find(x => x.id === id);
     if (!p) return '';
+    const issues = (p.issues ?? []).map(iid => D.issues.find(x => x.id === iid)).filter(Boolean);
+    const body = issues.length
+      ? issues.map(is => `<div class="hx-pick-issue"><h4>${issueLink(is.id)}</h4>${sidesFor(is.mlb?.position, is.mlbpa?.position)}</div>`).join('')
+      : sidesFor(p.mlb, p.mlbpa);
     return `<article class="hx-pick">
       <h3><b>${i + 1}</b> ${esc(p.label)}</h3>
-      <div class="hb-sides">
-        <div class="hb-side hb-side--mlb"><div class="hb-side-name hb-side-name--mark">${orgMark('mlb', { size: 'md' })}</div><p class="hb-side-position">${esc(p.mlb)}</p></div>
-        <div class="hb-side hb-side--mlbpa"><div class="hb-side-name hb-side-name--mark">${orgMark('mlbpa', { size: 'md' })}</div><p class="hb-side-position">${esc(p.mlbpa)}</p></div>
-      </div>
+      ${body}
       <p class="hx-tradeoff"><strong>The tradeoff:</strong> ${esc(p.tradeoff)}</p>
     </article>`;
-  }).join('') + `<p class="hx-note">Neither plan is final, and each side's offer is a package: many MLB items depend on a cap being accepted. Positions are as of ${esc(D.lastUpdated)}; see <a href="${import.meta.env.BASE_URL}hardball/">Hardball</a> for the latest.</p>`;
+  }).join('') + `<p class="hx-note">Neither plan is final, and each side's offer is a package: many MLB items depend on a cap being accepted. Positions are the same ones shown under "What each side wants," updated as they change.</p>`;
 }
 
 function wireView() {
@@ -426,26 +412,12 @@ function wireView() {
   $('hxCheck').innerHTML = D.checkIt.map(c => `<li>${esc(c)}</li>`).join('');
 }
 
-// ── Init ──────────────────────────────────────────────────────────
-async function init() {
-  try {
-    D = await fetch(`${import.meta.env.BASE_URL}hardball-data.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  } catch {
-    $('hxStatus').innerHTML = '<span class="sidebar-msg">The Explorer is unavailable right now.</span>';
-    return;
+// ── Init (called by hardball.js with the loaded hardball.json) ────
+export function initExplorer(data) {
+  D = data;
+  const parts = [renderLegend, wireCareer, renderArgs, wireVoices, wireRipple, wirePayroll, renderSalaries, renderSplit, renderHistory, wireView];
+  // One broken part shouldn't take the rest of the page down
+  for (const part of parts) {
+    try { part(); } catch (err) { console.error('Hardball:', part.name, err); }
   }
-  loadHardball().then(renderStatus).catch(() => { $('hxStatus').hidden = true; });
-  renderLegend();
-  wireCareer();
-  renderArgs();
-  wireVoices();
-  wireRipple();
-  wirePayroll();
-  renderSalaries();
-  renderSplit();
-  renderHistory();
-  wireView();
-  $('hxFootnote').innerHTML = `Figures are labeled for how solid they are and link to their sources. MLB.com is published by the league and mlbplayers.com by the union; both are used for positions but not alone for a disputed fact. Data last updated ${esc(D.lastUpdated)}.`;
 }
-
-init();
