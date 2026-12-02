@@ -130,6 +130,69 @@ function renderArgs() {
     </article>`).join('');
 }
 
+// ── Voices ────────────────────────────────────────────────────────
+// Perspectives from inside and outside the talks, each labeled with
+// who's speaking (voiceTypes) and their stake, plus a question to think about.
+function renderVoices(filter = 'all') {
+  const T = D.voiceTypes;
+  const used = [...new Set(D.voices.map(v => v.type))];
+  $('hxVoiceFilter').innerHTML = [['all', 'Everyone'], ...used.map(t => [t, T[t]?.label ?? t])]
+    .map(([id, label]) => `<button type="button" class="hx-pri" data-type="${esc(id)}" aria-pressed="${id === filter}">${esc(label)}</button>`).join('');
+  const list = D.voices.filter(v => filter === 'all' || v.type === filter);
+  $('hxVoices').innerHTML = list.map(v => `
+    <article class="hx-voice hx-voice--${esc(v.type)}">
+      <span class="hx-voice-type" title="${esc(T[v.type]?.desc ?? '')}">${esc(T[v.type]?.label ?? v.type)}</span>
+      <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
+      <p class="hx-voice-stake"><strong>At stake:</strong> ${esc(v.stake)}</p>
+      <p class="hx-voice-view">${esc(v.view)}</p>
+      ${v.quote ? `<blockquote class="hx-voice-quote">“${esc(v.quote)}”</blockquote>` : ''}
+      <p class="hx-voice-think"><strong>Think about it:</strong> ${esc(v.think)}</p>
+      <p class="hx-src">${links(v.sources)}</p>
+    </article>`).join('');
+}
+
+function wireVoices() {
+  renderVoices();
+  $('hxVoiceFilter').addEventListener('click', e => {
+    const b = e.target.closest('.hx-pri');
+    if (b) renderVoices(b.dataset.type);
+  });
+}
+
+// ── Who else pays (stoppage ripple by calendar milestone) ────────
+function renderRipple(id) {
+  const st = D.ripple.stages.find(s => s.id === id);
+  $('hxRippleSteps').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.stage === id)));
+  const now = new Date();
+  const reached = now >= new Date(`${st.date}T00:00:00-05:00`);
+  $('hxRipple').innerHTML = `
+    <h3 class="hx-ripple-title">${esc(st.title)} <span class="hx-dim">${reached ? 'Under way' : `If the lockout lasts to ${esc(st.label)}`}</span></h3>
+    <div class="hx-ripple-grid">
+      ${st.who.map(w => `
+        <div class="hx-ripple-card">
+          <h4>${esc(w.name)} ${conf(w.confidence, w.note ?? '')}</h4>
+          <p>${esc(w.text)}</p>
+          ${w.note ? `<p class="hx-note">${esc(w.note)}</p>` : ''}
+          <p class="hx-src">${links(w.sources)}</p>
+        </div>`).join('')}
+    </div>
+    <p class="hx-ripple-note">${esc(st.note)}</p>`;
+}
+
+function wireRipple() {
+  const R = D.ripple;
+  $('hxRippleIntro').textContent = R.intro;
+  $('hxRippleSteps').innerHTML = R.stages.map(s => `<button type="button" role="tab" data-stage="${esc(s.id)}" aria-selected="false">${esc(s.label)}</button>`).join('');
+  // Open on the latest milestone already reached
+  const now = new Date();
+  const current = [...R.stages].reverse().find(s => now >= new Date(`${s.date}T00:00:00-05:00`)) ?? R.stages[0];
+  renderRipple(current.id);
+  $('hxRippleSteps').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) renderRipple(b.dataset.stage);
+  });
+}
+
 // ── Payroll explorer ──────────────────────────────────────────────
 let payLine = 'mlb2028';
 let paySort = 'payroll';
@@ -373,6 +436,8 @@ async function init() {
   renderLegend();
   wireCareer();
   renderArgs();
+  wireVoices();
+  wireRipple();
   wirePayroll();
   renderSalaries();
   renderSplit();

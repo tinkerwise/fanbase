@@ -15,6 +15,8 @@ const base = import.meta.env.BASE_URL;
       <nav class="hx-jump" aria-label="Sections">
         <a href="#hx-how">How it works</a>
         <a href="#hx-args">Arguments</a>
+        <a href="#hx-voices">Voices</a>
+        <a href="#hx-ripple">Who else pays</a>
         <a href="#hx-payroll">Team payrolls</a>
         <a href="#hx-salary">Player pay</a>
         <a href="#hx-split">Revenue split</a>
@@ -45,6 +47,20 @@ const base = import.meta.env.BASE_URL;
       <h2 class="hb-section-title" id="hxArgsTitle">The arguments, and the evidence</h2>
       <p class="hb-section-sub">Each claim in the words of the side that makes it, with what backs it up, what complicates it, and the reply.</p>
       <div class="hx-args" id="hxArgs"></div>
+    </section>
+
+    <section class="hb-section" id="hx-voices" aria-labelledby="hxVoicesTitle">
+      <h2 class="hb-section-title" id="hxVoicesTitle">Voices: who's saying what, and what they have at stake</h2>
+      <p class="hb-section-sub">Perspectives from inside and outside the talks. Each one says who's speaking and what they stand to gain or lose, with a question to think about. Filter by who's talking.</p>
+      <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
+      <div class="hx-voices" id="hxVoices"></div>
+    </section>
+
+    <section class="hb-section" id="hx-ripple" aria-labelledby="hxRippleTitle">
+      <h2 class="hb-section-title" id="hxRippleTitle">If there's still no deal: who else pays</h2>
+      <p class="hb-section-sub" id="hxRippleIntro"></p>
+      <div class="hx-seg hx-ripple-steps" role="tablist" id="hxRippleSteps"></div>
+      <div class="hx-ripple" id="hxRipple" aria-live="polite"></div>
     </section>
 
     <section class="hb-section" id="hx-payroll" aria-labelledby="hxPayTitle">
