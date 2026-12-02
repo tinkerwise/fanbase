@@ -1,14 +1,18 @@
 // ── Hardball page (#20) ───────────────────────────────────────────
-// The MLB/MLBPA labor page. Status, issues, timeline and explainer come
-// from public/hardball.json (hand-curated, every position sourced and
-// dated); the news is labor stories filtered by keyword from the
-// league-wide feeds plus hardball.json's newsSources. League-wide only, so
-// it works before a team is picked.
+// The one-page MLB/MLBPA labor explainer. Everything comes from
+// public/hardball.json (hand-curated, every position sourced and dated):
+// this file renders status, issues, timeline, basics and news;
+// hardballExplore.js renders the interactive parts (career stages,
+// arguments, numbers, voices, costs, your view); hardballSections.js makes
+// the sections collapsible. League-wide only, so it works before a team
+// is picked.
 import './theme.js';
 import { esc, safeUrl, renderNewsThumbCard, cleanFeedText, extractThumbnail, storyByline, mixSources } from './utils.js';
 import { fetchFeedItems } from './feedSources.js';
 import { orgMark } from './orgMarks.js';
 import { loadHardball, nextKeyDate, countdownText, stoppageClock } from './season.js';
+import { initExplorer } from './hardballExplore.js';
+import { initSections } from './hardballSections.js';
 
 const STATUS = {
   talks: { label: 'Negotiating', tone: 'talks' },
@@ -97,6 +101,7 @@ function renderIssues(data) {
         ${renderSide('mlb', issue.mlb, data.parties?.mlb)}
         ${renderSide('mlbpa', issue.mlbpa, data.parties?.mlbpa)}
       </div>
+      <div class="hb-issue-args" data-issue="${esc(issue.id)}"></div>
     </article>`).join('');
 }
 
@@ -130,6 +135,22 @@ function renderTimeline(data) {
       <ol class="hb-timeline hb-timeline--compact">${earlier.map(row).join('')}</ol>
     </details>` : ''}
     <ol class="hb-timeline hb-timeline--compact">${recent.map(row).join('')}${upcoming.map(row).join('')}</ol>`;
+}
+
+// The three most recent developments, for "Where things stand"
+function renderLatest(data) {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const items = [...(data.timeline ?? [])].filter(t => t.date <= today && !t.key).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  $('hbLatest').innerHTML = items.map(t => `
+    <li class="hb-event">
+      <time class="hb-event-date" datetime="${esc(t.date)}">${esc(formatDate(t.date))}</time>
+      <div class="hb-event-body">
+        <span class="hb-event-title">${esc(t.title)}</span>
+        ${t.detail ? `<span class="hb-event-detail">${esc(t.detail)}</span>` : ''}
+        ${t.source && safeUrl(t.source.url) ? `<a class="hb-event-source" href="${esc(safeUrl(t.source.url))}" target="_blank" rel="noopener">${esc(t.source.label)}</a>` : ''}
+      </div>
+    </li>`).join('') + `<li class="hb-latest-more"><a href="#timeline">Full timeline and news →</a></li>`;
 }
 
 function renderExplainer(data) {
@@ -181,14 +202,19 @@ async function init() {
     data = await loadHardball();
   } catch {
     $('hbStatus').innerHTML = '<span class="sidebar-msg">Hardball is unavailable right now.</span>';
+    initSections();
     return;
   }
   renderStatus(data);
   if (stoppageClock(data)) startClock(data);
   renderIssues(data);
+  renderLatest(data);
   renderTimeline(data);
   renderExplainer(data);
   renderFootnote(data);
+  initExplorer(data);
+  const sections = initSections();
+  sections.reveal(location.hash);
   loadNews(data);
 }
 

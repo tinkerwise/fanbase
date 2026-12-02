@@ -1,129 +1,24 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-const base = import.meta.env.BASE_URL;
+// The Explorer is now part of the one-page Hardball explainer. This page
+// forwards old links (and their #anchors, which still exist there).
+const target = `${import.meta.env.BASE_URL}hardball/`;
 ---
-
-<Layout title="Hardball Explorer | Fanbase">
-  <PageHeader current="Hardball" />
-
-  <main class="hb-page hx-page">
-    <header class="hb-head">
-      <p class="hb-kicker"><a href={`${base}hardball/`}>Hardball</a> · Explorer</p>
-      <h1 class="hb-title">Make up your own mind</h1>
-      <p class="hb-lede">The numbers and arguments behind the lockout, laid out so you can weigh them yourself. Every figure links to where it came from and is labeled for how solid it is. Fanbase doesn't take a side.</p>
-      <nav class="hx-jump" aria-label="Sections">
-        <a href="#hx-how">How it works</a>
-        <a href="#hx-args">Arguments</a>
-        <a href="#hx-voices">Voices</a>
-        <a href="#hx-ripple">Who else pays</a>
-        <a href="#hx-payroll">Team payrolls</a>
-        <a href="#hx-salary">Player pay</a>
-        <a href="#hx-split">Revenue split</a>
-        <a href="#hx-history">Past stoppages</a>
-        <a href="#hx-view">Your view</a>
-      </nav>
-    </header>
-
-    <!-- Status: the lockout clock and headline (hardball.json) -->
-    <section class="hb-status hx-status" id="hxStatus" aria-live="polite">
-      <span class="sidebar-msg">Loading…</span>
-    </section>
-
-    <div class="hx-legend" id="hxLegend"></div>
-
-    <section class="hb-section" id="hx-how" aria-labelledby="hxHowTitle">
-      <h2 class="hb-section-title" id="hxHowTitle">How a career is paid, and what each side would change</h2>
-      <p class="hb-section-sub">Tap a stage. Switch between today's rules and each side's proposal.</p>
-      <div class="hx-seg" role="tablist" id="hxCareerMode">
-        <button type="button" role="tab" data-mode="now" aria-selected="true">Today</button>
-        <button type="button" role="tab" data-mode="mlb" aria-selected="false" aria-label="MLB's plan"><span class="hx-mode-mark" data-org="mlb"></span> plan</button>
-        <button type="button" role="tab" data-mode="mlbpa" aria-selected="false" aria-label="Union's plan"><span class="hx-mode-mark" data-org="mlbpa"></span> plan</button>
-      </div>
-      <ol class="hx-career" id="hxCareer"></ol>
-    </section>
-
-    <section class="hb-section" id="hx-args" aria-labelledby="hxArgsTitle">
-      <h2 class="hb-section-title" id="hxArgsTitle">The arguments, and the evidence</h2>
-      <p class="hb-section-sub">Each claim in the words of the side that makes it, with what backs it up, what complicates it, and the reply.</p>
-      <div class="hx-args" id="hxArgs"></div>
-    </section>
-
-    <section class="hb-section" id="hx-voices" aria-labelledby="hxVoicesTitle">
-      <h2 class="hb-section-title" id="hxVoicesTitle">Voices: who's saying what, and what they have at stake</h2>
-      <p class="hb-section-sub">Perspectives from inside and outside the talks. Each one says who's speaking and what they stand to gain or lose, with a question to think about. Filter by who's talking.</p>
-      <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
-      <div class="hx-voices" id="hxVoices"></div>
-    </section>
-
-    <section class="hb-section" id="hx-ripple" aria-labelledby="hxRippleTitle">
-      <h2 class="hb-section-title" id="hxRippleTitle">If there's still no deal: who else pays</h2>
-      <p class="hb-section-sub" id="hxRippleIntro"></p>
-      <div class="hx-seg hx-ripple-steps" role="tablist" id="hxRippleSteps"></div>
-      <div class="hx-ripple" id="hxRipple" aria-live="polite"></div>
-    </section>
-
-    <section class="hb-section" id="hx-payroll" aria-labelledby="hxPayTitle">
-      <h2 class="hb-section-title" id="hxPayTitle">Team payrolls vs. a cap and floor</h2>
-      <p class="hb-section-sub">2026 payrolls with each proposal drawn on top. Teams past a line would have to cut or add payroll.</p>
-      <div class="hx-controls">
-        <div class="hx-seg" role="tablist" id="hxLines">
-          <button type="button" role="tab" data-line="tax2026" aria-selected="false">Today's tax line</button>
-          <button type="button" role="tab" data-line="mlb2027" aria-selected="false">MLB, May</button>
-          <button type="button" role="tab" data-line="mlb2028" aria-selected="true">MLB, Nov. 3</button>
-        </div>
-        <label class="hx-select">Sort
-          <select id="hxSort">
-            <option value="payroll">Payroll</option>
-            <option value="wins">2026 wins</option>
-          </select>
-        </label>
-      </div>
-      <p class="hx-readout" id="hxPayReadout" aria-live="polite"></p>
-      <div class="hx-chart" id="hxPayChart"></div>
-      <div class="hx-facts" id="hxPayFacts"></div>
-      <h3 class="hx-subhead">Did spending buy wins in 2026?</h3>
-      <p class="hb-section-sub" id="hxScatterSub"></p>
-      <div class="hx-chart" id="hxScatter"></div>
-      <p class="hx-note" id="hxPayNote"></p>
-    </section>
-
-    <section class="hb-section" id="hx-salary" aria-labelledby="hxSalTitle">
-      <h2 class="hb-section-title" id="hxSalTitle">What players make</h2>
-      <p class="hb-section-sub">The average is pulled up by a small group of stars. Most players earn far less.</p>
-      <div class="hx-chart" id="hxLadder"></div>
-      <h3 class="hx-subhead">Who gets the money</h3>
-      <div class="hx-chart" id="hxConc"></div>
-      <p class="hx-note" id="hxSalNote"></p>
-    </section>
-
-    <section class="hb-section" id="hx-split" aria-labelledby="hxSplitTitle">
-      <h2 class="hb-section-title" id="hxSplitTitle">The 50-50 question</h2>
-      <p class="hb-section-sub">How much of baseball's revenue goes to players now? The two sides give different answers. Drag to see what each share means in dollars.</p>
-      <div class="hx-split" id="hxSplit"></div>
-    </section>
-
-    <section class="hb-section" id="hx-history" aria-labelledby="hxHistTitle">
-      <h2 class="hb-section-title" id="hxHistTitle">Every work stoppage since 1972</h2>
-      <p class="hb-section-sub">Bar length is days. The current lockout's bar grows each day.</p>
-      <div class="hx-chart" id="hxHistory"></div>
-    </section>
-
-    <section class="hb-section" id="hx-view" aria-labelledby="hxViewTitle">
-      <h2 class="hb-section-title" id="hxViewTitle">Where do you land?</h2>
-      <p class="hb-section-sub">Pick what matters most to you, up to three. You'll see what each side proposes for each, and the tradeoff. Your picks stay on this device.</p>
-      <div class="hx-pris" id="hxPris"></div>
-      <div class="hx-view" id="hxView" aria-live="polite"></div>
-      <div class="hx-check">
-        <h3 class="hx-subhead">Before you decide: check it yourself</h3>
-        <ul id="hxCheck"></ul>
-      </div>
-    </section>
-
-    <p class="hb-footnote" id="hxFootnote"></p>
-  </main>
-</Layout>
-
-<script>
-  import '../../../scripts/hardballExplore.js';
-</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hardball | Fanbase</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      // Old Explorer anchors map to the same ids on the new page; #hx-how etc. map to sections
+      const map = { 'hx-how': 'how', 'hx-args': 'sides', 'hx-voices': 'voices', 'hx-ripple': 'hx-ripple', 'hx-view': 'view' };
+      const h = location.hash.slice(1);
+      location.replace(target + (h ? '#' + (map[h] ?? h) : ''));
+    </script>
+  </head>
+  <body>
+    <p>The Hardball Explorer is now part of <a href={target}>Hardball</a>.</p>
+  </body>
+</html>
