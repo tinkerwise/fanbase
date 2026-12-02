@@ -149,6 +149,42 @@
     "patch-forbes-lad": {
       "label": "Patch: Forbes 2026 values, Dodgers",
       "url": "https://patch.com/california/los-angeles/mlb-team-valuations-here-s-where-dodgers-rank-season-begins"
+    },
+    "sny-boras": {
+      "label": "SNY on X: Scott Boras on private equity (Dec 1)",
+      "url": "https://x.com/SNYtv/status/2127863811394695674"
+    },
+    "cnbc-pe": {
+      "label": "CNBC via NBC Chicago: private equity in MLB",
+      "url": "https://www.nbcchicago.com/news/business/money-report/mlb-could-draw-greater-private-equity-interest-as-uncertainties-lie-ahead/3720010/?amp=1"
+    },
+    "pitchbook-pe": {
+      "label": "CNBC via NBC San Diego: PitchBook count",
+      "url": "https://www.nbcsandiego.com/news/business/money-report/mlb-could-draw-greater-private-equity-interest-as-uncertainties-lie-ahead/3801572/"
+    },
+    "fos-pe20": {
+      "label": "Front Office Sports: MLB raises PE limit to 20%",
+      "url": "https://frontofficesports.com/article/mlb-raises-private-equity-ownership-limit-to-up-to-20-percent/"
+    },
+    "insider-pe": {
+      "label": "Insider Sport: MLB 20% rule",
+      "url": "https://insidersport.com/2026/09/24/mlb-private-equity-20-percent-rule-cha/"
+    },
+    "br-pe": {
+      "label": "Bleacher Report: Giants sell stake to private equity",
+      "url": "https://bleacherreport.com/articles/25172677-san-francisco-giants-sell-10-ownership-stake-private-equity-group"
+    },
+    "fansided-boras": {
+      "label": "FanSided: Boras's lockout warning",
+      "url": "https://fansided.com/mlb/scott-boras-just-delivered-a-lockout-warning-that-mlb-owners-can-t-ignore"
+    },
+    "fos-rudolph": {
+      "label": "Front Office Sports: Kyle Rudolph on PE and the cap",
+      "url": "https://frontofficesports.com/newsletter/asset-class-pe-great-for-nfl/"
+    },
+    "cc-capdebate": {
+      "label": "Clifford Chance: why private capital is watching the cap debate",
+      "url": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/06/Baseballs%20cap%20debate.pdf"
     }
   },
   "confidence": {
@@ -815,6 +851,34 @@
         "patch-forbes-lad",
         "fox-meyer",
         "mlb-nov23"
+      ]
+    },
+    {
+      "id": "assetclass",
+      "side": "agent",
+      "speaker": "Agent Scott Boras",
+      "claim": "Teams are now treated as a financial asset class, and a cap makes the returns predictable for investors.",
+      "support": [
+        "Boras (SNY, Dec. 1): private equity values teams by predictable media-rights revenue, not by winning. \"They don't talk about championships.\"",
+        "MLB was the first major U.S. league to let private equity funds buy team stakes (2019), and in 2026 raised the limit per fund from 15% to 20% (CNBC, Front Office Sports, Insider Sport).",
+        "PitchBook counts 18 of 30 MLB teams with some private equity connection (via CNBC). A law firm advising investors notes private capital is watching the cap fight."
+      ],
+      "complicate": [
+        "Boras represents many of the top free agents and is paid a share of their contracts, so he has a direct stake in an uncapped market.",
+        "Private equity stakes are minority and non-controlling: a fund can't own more than the team's controlling owner.",
+        "A former NFL player argues private equity cash lets owners pay bigger signing bonuses under a cap."
+      ],
+      "reply": "MLB says a cap is about competitive balance, pointing to payroll gaps that hit a record in 2025.",
+      "sources": [
+        "sny-boras",
+        "cnbc-pe",
+        "fos-pe20",
+        "insider-pe",
+        "pitchbook-pe",
+        "cc-capdebate",
+        "fansided-boras",
+        "fos-rudolph",
+        "ap-spend"
       ]
     },
     {
