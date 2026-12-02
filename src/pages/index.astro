@@ -4,6 +4,7 @@ import NewsFeed from '../components/NewsFeed.astro';
 import ReaderOverlay from '../components/ReaderOverlay.astro';
 import FrontOfficeWidgets from '../components/FrontOfficeWidgets.astro';
 import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
+import { TAILGATE_URL, FOOTBALL_ICON } from '../scripts/siblings.js';
 ---
 
 <Layout title="Fanbase">
@@ -107,6 +108,14 @@ import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
           <span class="sidebar-msg">Loading…</span>
         </div>
       </div>
+
+      <!-- Tailgate badge: small, permanent link to the NFL edition
+           (the occasional popover is tailgatePromo.js) -->
+      <a class="tg-badge" href={TAILGATE_URL} target="_blank" rel="noopener" title="Tailgate: Fanbase for the NFL">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={FOOTBALL_ICON} />
+        <span>Football fan? Try <b>Tailgate</b></span>
+        <span class="tg-badge-tag">NFL</span>
+      </a>
     </aside>
 
     <!-- Feed -->

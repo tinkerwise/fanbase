@@ -5418,3 +5418,68 @@ html:not([data-offseason]) [data-cleanup-only] { display: none !important; }
    date just shows its new day, with no inline marker */
 .key-dates-foot { margin-top: 10px; }
 .sch-footnote { margin: 10px 0 0; font-size: 0.76rem; color: var(--text-3); line-height: 1.5; }
+
+/* ── Tailgate promo (tailgatePromo.js), Settings card, sidebar badge ── */
+.tg-promo {
+  position: fixed; right: max(16px, var(--safe-right, 0px)); bottom: calc(16px + var(--tab-bar-h, 0px) + var(--safe-bottom));
+  z-index: 95; width: min(340px, calc(100vw - 24px));
+  padding: 12px 14px 12px; border-radius: 14px;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border-light); border-top: 3px solid #2e7d32;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+  transform: translateY(16px); opacity: 0;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.tg-promo--in { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tg-promo { transition: opacity 0.2s; transform: none; } }
+@media (max-width: 640px) { .tg-promo { right: 12px; left: 12px; width: auto; } }
+.tg-promo-close {
+  position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: none; border-radius: 50%;
+  background: transparent; color: var(--text-3); font-size: 0.85rem; cursor: pointer;
+}
+.tg-promo-close:hover { color: var(--text); background: var(--border); }
+.tg-promo-eyebrow {
+  display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px;
+  font-size: 0.64rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3);
+}
+.tg-promo-main { display: flex; gap: 12px; align-items: flex-start; }
+.tg-promo-icon { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.tg-promo-title { margin: 0 22px 4px 0; font-size: 0.98rem; font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.tg-promo-text { margin: 0; font-size: 0.8rem; line-height: 1.45; color: var(--text-2); }
+.tg-promo-text b { color: var(--text); }
+.tg-promo-actions { display: flex; align-items: center; gap: 4px; margin-top: 12px; flex-wrap: wrap; }
+.tg-promo-cta {
+  padding: 8px 14px; border-radius: 8px; background: #2e7d32; color: #fff;
+  font-weight: 700; font-size: 0.82rem; text-decoration: none; line-height: 1;
+}
+.tg-promo-cta:hover { background: #256528; }
+.tg-promo-later, .tg-promo-never {
+  padding: 8px 8px; border: none; background: none; font-family: inherit; font-size: 0.78rem; line-height: 1; cursor: pointer;
+}
+.tg-promo-later { color: var(--text-2); font-weight: 600; }
+.tg-promo-never { margin-left: auto; color: var(--text-3); text-decoration: underline; text-underline-offset: 2px; font-size: 0.72rem; }
+
+.tg-settings-card {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); text-decoration: none; transition: border-color 0.15s;
+}
+.tg-settings-card:hover { border-color: var(--accent); }
+.tg-settings-card img { flex: none; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+.tg-settings-card svg { flex: none; margin-left: auto; color: var(--text-3); }
+.tg-settings-text { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; }
+.tg-settings-text span { font-size: 0.74rem; color: var(--text-2); line-height: 1.35; }
+
+.tg-badge {
+  display: flex; align-items: center; gap: 6px; align-self: flex-start;
+  margin: 4px 0 0; padding: 5px 10px; border-radius: 999px;
+  border: 1px dashed var(--border-light); color: var(--text-2);
+  font-size: 0.72rem; text-decoration: none; transition: color 0.15s, border-color 0.15s;
+}
+.tg-badge:hover { color: var(--text); border-color: #2e7d32; border-style: solid; }
+.tg-badge svg { color: #2e7d32; flex: none; }
+.tg-badge b { color: var(--text); }
+.tg-badge-tag {
+  padding: 1px 5px; border-radius: 4px; background: #2e7d32; color: #fff;
+  font-size: 0.58rem; font-weight: 800; letter-spacing: 0.05em;
+}
