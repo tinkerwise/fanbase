@@ -8,9 +8,9 @@ import PageHeader from '../../components/PageHeader.astro';
 
   <main class="hb-page">
     <header class="hb-head">
-      <p class="hb-kicker">MLB labor and the CBA</p>
+      <p class="hb-kicker">MLB labor and the CBA · <a class="hb-kicker-link" href={`${import.meta.env.BASE_URL}hardball/explore/`}>Explorer →</a></p>
       <h1 class="hb-title">Hardball</h1>
-      <p class="hb-lede">The owners and the players' union are negotiating the next collective bargaining agreement. Here's where things stand, what each side wants, and the latest news.</p>
+      <p class="hb-lede">The owners have locked out the players while they fight over the next collective bargaining agreement. Here's where things stand, what each side wants, and the latest news.</p>
     </header>
 
     <!-- Status: filled from public/hardball.json (hardball.js) -->
@@ -18,10 +18,27 @@ import PageHeader from '../../components/PageHeader.astro';
       <span class="sidebar-msg">Loading…</span>
     </section>
 
-    <a class="hb-explore-cta" href={`${import.meta.env.BASE_URL}hardball/explore/`}>
-      <span><strong>Hardball Explorer</strong><span>Both sides' arguments, voices from outside the talks, who else pays, payroll gaps and past stoppages, with the evidence.</span></span>
-      <b>Explore →</b>
-    </a>
+    <!-- Explorer feature card: the interactive companion page -->
+    <section class="hb-explore-feature" aria-labelledby="hbExploreTitle">
+      <div class="hb-explore-feature-text">
+        <p class="hb-explore-kicker">Interactive</p>
+        <h2 id="hbExploreTitle">Hardball Explorer: make up your own mind</h2>
+        <p>Both sides' arguments with the evidence, voices from outside the talks, who else pays if games are lost, payroll gaps and every past stoppage. Every figure is sourced and labeled for how solid it is.</p>
+      </div>
+      <nav class="hb-explore-links" aria-label="Explorer sections">
+        <a href={`${import.meta.env.BASE_URL}hardball/explore/#hx-args`}>Arguments</a>
+        <a href={`${import.meta.env.BASE_URL}hardball/explore/#hx-voices`}>Voices</a>
+        <a href={`${import.meta.env.BASE_URL}hardball/explore/#hx-ripple`}>Who else pays</a>
+        <a href={`${import.meta.env.BASE_URL}hardball/explore/#hx-payroll`}>Team payrolls</a>
+        <a href={`${import.meta.env.BASE_URL}hardball/explore/#hx-view`}>Where do you land?</a>
+      </nav>
+      <a class="hb-explore-go" href={`${import.meta.env.BASE_URL}hardball/explore/`}>Open the Explorer →</a>
+    </section>
+
+    <section class="hb-section" aria-labelledby="hbExplainerTitle">
+      <h2 class="hb-section-title" id="hbExplainerTitle">The basics</h2>
+      <div class="hb-explainer" id="hbExplainer"></div>
+    </section>
 
     <section class="hb-section" aria-labelledby="hbIssuesTitle">
       <h2 class="hb-section-title" id="hbIssuesTitle">The issues</h2>
@@ -37,15 +54,10 @@ import PageHeader from '../../components/PageHeader.astro';
 
       <section class="hb-section" aria-labelledby="hbTimelineTitle">
         <h2 class="hb-section-title" id="hbTimelineTitle">Timeline</h2>
-        <ol class="hb-timeline" id="hbTimeline"></ol>
+        <div id="hbTimeline"></div>
         <p class="hb-footnote key-dates-foot">Key dates are updated weekly from MLB and as news breaks.</p>
       </section>
     </div>
-
-    <section class="hb-section" aria-labelledby="hbExplainerTitle">
-      <h2 class="hb-section-title" id="hbExplainerTitle">The basics</h2>
-      <div class="hb-explainer" id="hbExplainer"></div>
-    </section>
 
     <p class="hb-footnote" id="hbFootnote"></p>
   </main>
