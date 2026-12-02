@@ -4926,6 +4926,29 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hx-arg-side .org-mark { margin-right: 2px; }
 .hx-split-key .org-mark { min-width: 34px; justify-content: center; }
 .hx-seg button .org-mark { margin-right: 1px; }
+/* Hardball: Explorer feature card and compact timeline */
+.hb-kicker-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.hb-explore-feature { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, #0b2a4a 0%, #1d4ed8 55%, #c2410c 100%); box-shadow: 0 6px 20px rgba(11, 42, 74, 0.25); }
+.hb-explore-feature-text { grid-column: 1 / -1; }
+.hb-explore-kicker { margin: 0 0 4px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.hb-explore-feature h2 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.2; color: #fff; }
+.hb-explore-feature p { margin: 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.95; max-width: 70ch; }
+.hb-explore-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.hb-explore-links a { font-size: 0.78rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; color: #fff; text-decoration: none; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); }
+.hb-explore-links a:hover { background: rgba(255, 255, 255, 0.26); }
+.hb-explore-go { justify-self: end; font-weight: 800; font-size: 0.95rem; padding: 10px 16px; border-radius: 10px; background: #fff; color: #0b2a4a; text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.hb-explore-go:hover { background: #f1f5f9; }
+.hb-explore-feature a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hb-timeline--compact { gap: 10px; }
+.hb-timeline--compact .hb-event-detail { font-size: 0.8rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hb-timeline--compact .hb-event:hover .hb-event-detail, .hb-timeline--compact .hb-event:focus-within .hb-event-detail { -webkit-line-clamp: unset; }
+.hb-timeline-earlier { margin-bottom: 10px; }
+.hb-timeline-earlier summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--accent-text); padding: 6px 0; }
+.hb-timeline-earlier[open] summary { margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .hb-explore-feature { grid-template-columns: 1fr; padding: 16px; }
+  .hb-explore-go { justify-self: stretch; justify-content: center; }
+}
 .hb-explore-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; }
 .hb-explore-cta:hover { border-color: var(--accent); }
 .hb-explore-cta strong { display: block; }

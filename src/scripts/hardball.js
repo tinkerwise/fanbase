@@ -100,11 +100,14 @@ function renderIssues(data) {
     </article>`).join('');
 }
 
+// Timeline: the latest few events and anything upcoming stay open; the
+// rest collapse under "Earlier" so the page doesn't scroll forever.
+const TIMELINE_RECENT = 4;
 function renderTimeline(data) {
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const items = [...(data.timeline ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  $('hbTimeline').innerHTML = items.map(t => {
+  const row = t => {
     const upcoming = t.date > today;
     // A key date that moved or was called off says so (key-dates.json, #42)
     const tag = t.note ? `<span class="hb-event-tag hb-event-tag--note">${esc(t.note)}</span>` : (upcoming ? '<span class="hb-event-tag">Upcoming</span>' : '');
@@ -116,7 +119,17 @@ function renderTimeline(data) {
         ${t.source && safeUrl(t.source.url) ? `<a class="hb-event-source" href="${esc(safeUrl(t.source.url))}" target="_blank" rel="noopener">${esc(t.source.label)}</a>` : ''}
       </div>
     </li>`;
-  }).join('');
+  };
+  const past = items.filter(t => t.date <= today);
+  const upcoming = items.filter(t => t.date > today).slice(0, 3);
+  const earlier = past.slice(0, Math.max(0, past.length - TIMELINE_RECENT));
+  const recent = past.slice(-TIMELINE_RECENT);
+  $('hbTimeline').innerHTML = `
+    ${earlier.length ? `<details class="hb-timeline-earlier">
+      <summary>Earlier: ${earlier.length} events since ${esc(formatDate(earlier[0].date))}</summary>
+      <ol class="hb-timeline hb-timeline--compact">${earlier.map(row).join('')}</ol>
+    </details>` : ''}
+    <ol class="hb-timeline hb-timeline--compact">${recent.map(row).join('')}${upcoming.map(row).join('')}</ol>`;
 }
 
 function renderExplainer(data) {
