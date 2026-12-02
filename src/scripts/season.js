@@ -129,6 +129,35 @@ export function nextKeyDate(data, now = new Date()) {
   return { ...upcoming, days: Math.ceil((upcoming.at - now) / DAY) };
 }
 
+/**
+ * The work-stoppage clock: status.since (an ISO instant with offset, e.g.
+ * "2026-12-02T00:01:00-05:00") on an expired or lockout status. Before that
+ * instant it counts down to it; after, it counts up. Returns null if unset.
+ * { started, ms, label, days, h, m, s }
+ */
+export function stoppageClock(data, now = new Date()) {
+  const st = data?.status ?? {};
+  if (!st.since || !['expired', 'lockout'].includes(st.code)) return null;
+  const at = new Date(st.since);
+  if (Number.isNaN(at.getTime())) return null;
+  const label = st.code === 'lockout' ? 'Lockout' : 'CBA expired';
+  const ms = Math.abs(now - at);
+  return {
+    started: now >= at, ms, label,
+    days: Math.floor(ms / DAY),
+    h: Math.floor(ms / 3600000) % 24,
+    m: Math.floor(ms / 60000) % 60,
+    s: Math.floor(ms / 1000) % 60,
+  };
+}
+
+/** Short form for Home's banner: "Day 3 of the lockout" */
+export function stoppageDayText(clock) {
+  if (!clock) return '';
+  if (!clock.started) return `${clock.label} begins in ${clock.days ? `${clock.days}d ` : ''}${clock.h}h ${clock.m}m`;
+  return clock.label === 'Lockout' ? `Day ${clock.days + 1} of the lockout` : `Day ${clock.days + 1} without a CBA`;
+}
+
 export function countdownText(next) {
   if (!next) return '';
   if (next.days <= 1) return `${next.item.title} today`;
@@ -147,7 +176,7 @@ async function fillBanner() {
   const data = await loadHardball();
   text.textContent = data.status?.headline ?? text.textContent;
   const count = document.getElementById('hardballBannerCount');
-  if (count) count.textContent = countdownText(nextKeyDate(data));
+  if (count) count.textContent = stoppageDayText(stoppageClock(data)) || countdownText(nextKeyDate(data));
 }
 
 isOffseason().then(on => {
