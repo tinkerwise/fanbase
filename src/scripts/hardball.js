@@ -7,6 +7,7 @@
 import './theme.js';
 import { esc, safeUrl, renderNewsThumbCard, cleanFeedText, extractThumbnail, storyByline, mixSources } from './utils.js';
 import { fetchFeedItems } from './feedSources.js';
+import { orgMark } from './orgMarks.js';
 import { loadHardball, nextKeyDate, countdownText, stoppageClock } from './season.js';
 
 const STATUS = {
@@ -78,7 +79,7 @@ function renderStatus(data) {
 
 function renderSide(key, side, party) {
   return `<div class="hb-side hb-side--${key}">
-    <div class="hb-side-name" title="${esc(party?.full ?? '')}">${esc(party?.name ?? key.toUpperCase())}</div>
+    <div class="hb-side-name hb-side-name--mark" title="${esc(party?.full ?? '')}">${orgMark(key, { size: 'md' }) || esc(party?.name ?? key.toUpperCase())}</div>
     <p class="hb-side-position">${esc(side?.position ?? 'No position reported yet.')}</p>
     ${side?.date ? `<p class="hb-side-source">Reported ${esc(formatDate(side.date))}${side.sources?.length ? ` · ${sourceLinks(side.sources)}` : ''}</p>` : ''}
   </div>`;

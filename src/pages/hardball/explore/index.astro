@@ -37,8 +37,8 @@ const base = import.meta.env.BASE_URL;
       <p class="hb-section-sub">Tap a stage. Switch between today's rules and each side's proposal.</p>
       <div class="hx-seg" role="tablist" id="hxCareerMode">
         <button type="button" role="tab" data-mode="now" aria-selected="true">Today</button>
-        <button type="button" role="tab" data-mode="mlb" aria-selected="false">MLB's plan</button>
-        <button type="button" role="tab" data-mode="mlbpa" aria-selected="false">Union's plan</button>
+        <button type="button" role="tab" data-mode="mlb" aria-selected="false" aria-label="MLB's plan"><span class="hx-mode-mark" data-org="mlb"></span> plan</button>
+        <button type="button" role="tab" data-mode="mlbpa" aria-selected="false" aria-label="Union's plan"><span class="hx-mode-mark" data-org="mlbpa"></span> plan</button>
       </div>
       <ol class="hx-career" id="hxCareer"></ol>
     </section>

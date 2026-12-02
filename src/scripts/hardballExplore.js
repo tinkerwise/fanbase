@@ -8,6 +8,7 @@ import './theme.js';
 import { esc, safeUrl } from './utils.js';
 import { loadHardball, stoppageClock } from './season.js';
 import { PICKED_TEAM_ID } from './config.js';
+import { orgMark } from './orgMarks.js';
 
 const $ = id => document.getElementById(id);
 const PRIS_KEY = 'fb_hx_priorities';
@@ -95,6 +96,7 @@ function renderCareer(mode = 'now') {
 }
 
 function wireCareer() {
+  document.querySelectorAll('.hx-mode-mark').forEach(el => { el.outerHTML = orgMark(el.dataset.org); });
   let mode = 'now';
   renderCareer(mode);
   segmented($('hxCareerMode'), 'mode', m => {
@@ -119,7 +121,7 @@ function wireCareer() {
 function renderArgs() {
   $('hxArgs').innerHTML = D.arguments.map(a => `
     <article class="hx-arg hx-arg--${esc(a.side)}">
-      <span class="hx-arg-side">${esc(a.speaker ?? SIDE[a.side] ?? a.side)}${a.side === 'neutral' ? '' : ' says'}</span>
+      <span class="hx-arg-side">${!a.speaker && orgMark(a.side) ? orgMark(a.side) : esc(a.speaker ?? SIDE[a.side] ?? a.side)}${a.side === 'neutral' ? '' : ' says'}</span>
       <h3 class="hx-arg-claim">${esc(a.claim)}</h3>
       <div class="hx-arg-cols">
         <div><h4>Backs it up</h4><ul>${a.support.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
@@ -141,7 +143,7 @@ function renderVoices(filter = 'all') {
   const list = D.voices.filter(v => filter === 'all' || v.type === filter);
   $('hxVoices').innerHTML = list.map(v => `
     <article class="hx-voice hx-voice--${esc(v.type)}">
-      <span class="hx-voice-type" title="${esc(T[v.type]?.desc ?? '')}">${esc(T[v.type]?.label ?? v.type)}</span>
+      <span class="hx-voice-type" title="${esc(T[v.type]?.desc ?? '')}">${esc(T[v.type]?.label ?? v.type)}${v.org ? ` ${orgMark(v.org)}` : ''}</span>
       <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
       <p class="hx-voice-stake"><strong>At stake:</strong> ${esc(v.stake)}</p>
       <p class="hx-voice-view">${esc(v.view)}</p>
@@ -339,7 +341,7 @@ function renderSplit() {
         ${R.markers.map(m => `<button type="button" class="hx-mark hx-mark--${esc(m.who)}" style="left:${at(m.share)}%" data-share="${m.share}">${m.share}%</button>`).join('')}
       </div>
     </div>
-    <ul class="hx-split-key">${R.markers.map(m => `<li><span class="hx-sw hx-sw--${esc(m.who)}"></span><b>${m.share}%</b> ${esc(m.label)}</li>`).join('')}</ul>
+    <ul class="hx-split-key">${R.markers.map(m => `<li>${orgMark(m.who) || `<span class="hx-sw hx-sw--${esc(m.who)}"></span>`} <b>${m.share}%</b> ${esc(m.label)}</li>`).join('')}</ul>
     <p class="hx-note">${conf(R.confidence)} Dollars use MLB's ${R.totalYear} revenue of $${R.total}B (${links(R.totalSources)}) for scale. The sides don't agree on that base either.</p>
     <h3 class="hx-subhead">Why the numbers don't match</h3>
     <ul class="hx-why">${R.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
@@ -402,8 +404,8 @@ function renderView(picked) {
     return `<article class="hx-pick">
       <h3><b>${i + 1}</b> ${esc(p.label)}</h3>
       <div class="hb-sides">
-        <div class="hb-side hb-side--mlb"><div class="hb-side-name">MLB</div><p class="hb-side-position">${esc(p.mlb)}</p></div>
-        <div class="hb-side hb-side--mlbpa"><div class="hb-side-name">MLBPA</div><p class="hb-side-position">${esc(p.mlbpa)}</p></div>
+        <div class="hb-side hb-side--mlb"><div class="hb-side-name hb-side-name--mark">${orgMark('mlb', { size: 'md' })}</div><p class="hb-side-position">${esc(p.mlb)}</p></div>
+        <div class="hb-side hb-side--mlbpa"><div class="hb-side-name hb-side-name--mark">${orgMark('mlbpa', { size: 'md' })}</div><p class="hb-side-position">${esc(p.mlbpa)}</p></div>
       </div>
       <p class="hx-tradeoff"><strong>The tradeoff:</strong> ${esc(p.tradeoff)}</p>
     </article>`;
