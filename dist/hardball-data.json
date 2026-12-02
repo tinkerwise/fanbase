@@ -1,5 +1,5 @@
 {
-  "_readme": "Data for /hardball/explore/ (Hardball Explorer). Hand-curated like hardball.json: every figure has asOf, method, sources (keys into `sources`) and confidence: confirmed (2+ independent outlets agree) | method (outlets differ because they measure differently: see `note`) | party (only MLB or the MLBPA has published it) | disputed (the sides contest it). Update lastUpdated when you edit.",
+  "_readme": "Data for /hardball/explore/ (Hardball Explorer). Hand-curated like hardball.json: every figure has asOf, method, sources (keys into `sources`) and confidence: confirmed (2+ independent outlets agree) | method (outlets differ because they measure differently: see `note`) | party (only MLB or the MLBPA has published it) | disputed (the sides contest it). Update lastUpdated when you edit. voices[].org (mlb | mlbpa) shows that organization's mark on the card.",
   "lastUpdated": "2026-12-01",
   "sources": {
     "ap-salary": {
@@ -1164,7 +1164,8 @@
       "sources": [
         "cbs-lockout",
         "espn-lockout"
-      ]
+      ],
+      "org": "mlb"
     },
     {
       "id": "meyer",
@@ -1178,7 +1179,8 @@
       "sources": [
         "espn-lockout",
         "fox-meyer"
-      ]
+      ],
+      "org": "mlbpa"
     },
     {
       "id": "attanasio",
@@ -1220,7 +1222,8 @@
         "yb-poll",
         "tsn-players",
         "ap-rodon"
-      ]
+      ],
+      "org": "mlbpa"
     },
     {
       "id": "boras",

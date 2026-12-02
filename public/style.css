@@ -4907,6 +4907,25 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hx-ripple-note { margin: 0; padding: 10px 12px; border: 1px dashed var(--border); border-radius: var(--radius); font-size: 0.84rem; line-height: 1.5; color: var(--text-2); }
 @media (max-width: 900px) { .hx-voices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .hx-voices { grid-template-columns: 1fr; } }
+/* MLB logo / MLBPA badge (orgMarks.js) */
+.org-mark { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1; }
+.org-mark--mlb .org-logo { height: 14px; width: auto; display: block; }
+.org-mark--mlb.org-mark--md .org-logo { height: 18px; }
+.org-mark--mlb .org-logo--dark { display: none; }
+:root:not([data-theme="light"]) .org-mark--mlb .org-logo--light { display: none; }
+:root:not([data-theme="light"]) .org-mark--mlb .org-logo--dark { display: block; }
+.org-mark--mlb .org-mark-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.org-mark--mlb.org-mark--fallback .org-logo { display: none !important; }
+.org-mark--mlb.org-mark--fallback .org-mark-text { position: static; width: auto; height: auto; clip: auto; font-weight: 800; letter-spacing: 0.04em; }
+.org-mark--mlbpa { font-size: 0.66rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: #0b2a4a; color: #fff; }
+.org-mark--mlbpa.org-mark--md { font-size: 0.72rem; padding: 4px 7px; }
+:root:not([data-theme="light"]) .org-mark--mlbpa { background: #e2e8f0; color: #0b2a4a; }
+.hb-side-name--mark::before { display: none !important; }
+.hb-side-name--mark { display: flex; align-items: center; min-height: 22px; }
+.hx-voice-type .org-mark { margin-left: 4px; }
+.hx-arg-side .org-mark { margin-right: 2px; }
+.hx-split-key .org-mark { min-width: 34px; justify-content: center; }
+.hx-seg button .org-mark { margin-right: 1px; }
 .hb-explore-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; }
 .hb-explore-cta:hover { border-color: var(--accent); }
 .hb-explore-cta strong { display: block; }
