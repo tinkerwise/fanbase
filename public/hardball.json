@@ -1396,6 +1396,20 @@
       ]
     },
     {
+      "id": "el-sayed",
+      "type": "official",
+      "who": "Abdul El-Sayed (D-Mich.)",
+      "role": "U.S. senator-elect, Michigan",
+      "stake": "Takes office in January, when he could vote on the bill to repeal baseball's antitrust exemption.",
+      "view": "On the lockout's first day, he sided with the players: he said owners are trying to lock out their workforce for a season at fans' expense, called it a symptom of monopoly, and urged passage of the Durbin–Lee bill to end the antitrust exemption.",
+      "quote": "Capping worker earnings, however well paid they are, is anti-worker.",
+      "think": "Players' salaries are already outside the exemption. Would repealing it change this fight, or the ones around it?",
+      "sources": [
+        "x-elsayed",
+        "gv-elsayed"
+      ]
+    },
+    {
       "id": "fans",
       "type": "bystander",
       "who": "Fans",
@@ -1900,6 +1914,14 @@
     "dw-teixeira": {
       "label": "Daily Wire: Teixeira wins Texas' 21st District (Nov 4)",
       "url": "https://www.dailywire.com/news/a-world-series-champ-is-heading-to-congress"
+    },
+    "x-elsayed": {
+      "label": "Abdul El-Sayed on X (Dec 2)",
+      "url": "https://x.com/abdulelsayed/status/2128265825542922498"
+    },
+    "gv-elsayed": {
+      "label": "GV Wire: El-Sayed wins Michigan Senate race (Nov 3)",
+      "url": "https://gvwire.com/2026/11/03/democrat-abdul-el-sayed-claims-victory-in-michigan-senate-race/"
     }
   },
   "arguments": [
