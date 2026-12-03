@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). video, if set, embeds one X post in How it works (tweetId, url, author, handle, title, date, length, blurb). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
   "lastUpdated": "2026-12-02",
   "visibility": "auto",
   "status": {
@@ -584,6 +584,15 @@
     {
       "q": "What's escrow?",
       "a": "A feature of NBA and NHL caps: part of each player's salary is held back during the season and kept by teams if total pay ends up above the agreed share of revenue. MLB first proposed it, then dropped it on Nov. 24 in favor of adjusting later years' cap figures instead. The union says that's the same money taken a year later."
+    },
+    {
+      "q": "What has Manfred told investors the owners want?",
+      "a": "At Atlanta Braves Holdings' investor day in June 2025, Manfred said the owners' Committee on Economic Reform was about franchise values \"from day one,\" with a roadmap from the bankers who handle team sales. He named three goals. First, a national media strategy: sell national and local TV rights together after the 2028 season, as the NBA does, since central revenue gets a higher valuation multiple than ticket sales. Second, player pay: \"We do not have the kind of cost certainty, predictability and competitive balance mechanisms\" the NFL, NBA and NHL have. Third, revenue sharing: a big-market club like Atlanta gives up 48 cents of each extra dollar it earns, which he said creates bad incentives; growing central revenue could let MLB shrink or end revenue sharing. Critics, including the fan who posted the clip, read this as proof the cap is about franchise values; MLB says it's about competitive balance.",
+      "sources": [
+        "fuzzy-manfred",
+        "trd-braves-investor",
+        "aa-manfred-nba"
+      ]
     },
     {
       "q": "What does private equity have to do with it?",
@@ -1946,6 +1955,18 @@
     "sportsball-lockout": {
       "label": "SportsBall on X: \"What is a lockout?\" (video, Dec 2, 2026)",
       "url": "https://x.com/_SportsBall_/status/2128117789181571081"
+    },
+    "fuzzy-manfred": {
+      "label": "Fuzzy on X: Manfred at Braves Holdings' 2025 investor day (video, posted Dec 2, 2026)",
+      "url": "https://x.com/fuzzyfromyt/status/2128173695550325219"
+    },
+    "aa-manfred-nba": {
+      "label": "Awful Announcing: Manfred looks to apply the NBA's media-rights model",
+      "url": "https://awfulannouncing.com/mlb/rob-manfred-looking-apply-nba-model-media-rights.html"
+    },
+    "trd-braves-investor": {
+      "label": "The Real Deal: Braves' investor day (June 24, 2025)",
+      "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
     }
   },
   "arguments": [
@@ -2022,11 +2043,13 @@
       "support": [
         "MLB revenue hit a record $12.1B in 2024 (Forbes).",
         "The average team's value rose to about $2.9B in Forbes's 2026 list.",
-        "Low-payroll Pittsburgh posted a $48M operating profit (Forbes)."
+        "Low-payroll Pittsburgh posted a $48M operating profit (Forbes).",
+        "At the Braves' June 2025 investor day, Manfred said MLB's Committee on Economic Reform focused \"from day one\" on franchise values, on advice from bankers who sell teams. The three fixes he named: a national media strategy (central revenue gets a higher valuation multiple because buyers see it as predictable), \"cost certainty, predictability and competitive balance mechanisms\" in player pay, and cutting revenue sharing."
       ],
       "complicate": [
         "Forbes shows big spenders losing money on operations: Mets –$214M, Yankees –$53M, Dodgers –$21M.",
-        "Operating income leaves out franchise appreciation, which is where the union says owners make most of their money."
+        "Operating income leaves out franchise appreciation, which is where the union says owners make most of their money.",
+        "In those same remarks Manfred listed competitive balance mechanisms alongside cost certainty, and said MLB hadn't decided what the 2026 proposal would look like."
       ],
       "reply": "MLB says its plan raises the minimum to $1M and gives earlier free agency to hundreds of players.",
       "sources": [
@@ -2035,7 +2058,9 @@
         "patch-forbes-pit",
         "patch-forbes-lad",
         "fox-meyer",
-        "mlb-nov23"
+        "mlb-nov23",
+        "fuzzy-manfred",
+        "trd-braves-investor"
       ],
       "issue": "salary-cap"
     },
@@ -2047,7 +2072,8 @@
       "support": [
         "Boras (SNY, Dec. 1): private equity values teams by predictable media-rights revenue, not by winning. \"They don't talk about championships.\"",
         "MLB was the first major U.S. league to let private equity funds buy team stakes (2019), and in 2026 raised the limit per fund from 15% to 20% (CNBC, Front Office Sports, Insider Sport).",
-        "PitchBook counts 18 of 30 MLB teams with some private equity connection (via CNBC). A law firm advising investors notes private capital is watching the cap fight."
+        "PitchBook counts 18 of 30 MLB teams with some private equity connection (via CNBC). A law firm advising investors notes private capital is watching the cap fight.",
+        "Manfred to Braves investors (June 2025): with more central media money, \"the higher multiple is applied to the revenues\" when franchises are valued, because buyers \"see it as more predictable.\""
       ],
       "complicate": [
         "Boras represents many of the top free agents and is paid a share of their contracts, so he has a direct stake in an uncapped market.",
@@ -2064,7 +2090,9 @@
         "cc-capdebate",
         "fansided-boras",
         "fos-rudolph",
-        "ap-spend"
+        "ap-spend",
+        "fuzzy-manfred",
+        "aa-manfred-nba"
       ],
       "issue": "salary-cap"
     },
@@ -2195,14 +2223,30 @@
       ]
     }
   ],
-  "video": {
-    "tweetId": "2128117789181571081",
-    "url": "https://x.com/_SportsBall_/status/2128117789181571081",
-    "author": "SportsBall",
-    "handle": "_SportsBall_",
-    "title": "What is a lockout?",
-    "date": "2026-12-02",
-    "length": "2:39",
-    "blurb": "A 2½-minute visual explainer: what the CBA is, how lockouts and strikes differ, how often they've happened across the major leagues, and the dates when pressure builds on each side."
-  }
+  "videos": [
+    {
+      "tweetId": "2128117789181571081",
+      "url": "https://x.com/_SportsBall_/status/2128117789181571081",
+      "author": "SportsBall",
+      "handle": "_SportsBall_",
+      "title": "What is a lockout?",
+      "date": "2026-12-02",
+      "length": "2:39",
+      "blurb": "A 2½-minute visual explainer: what the CBA is, how lockouts and strikes differ, how often they've happened across the major leagues, and the dates when pressure builds on each side.",
+      "section": "how",
+      "note": "Its key points are folded into the basics below."
+    },
+    {
+      "tweetId": "2128173695550325219",
+      "url": "https://x.com/fuzzyfromyt/status/2128173695550325219",
+      "author": "Fuzzy",
+      "handle": "fuzzyfromyt",
+      "title": "Manfred on what owners want (June 2025)",
+      "date": "2026-12-02",
+      "length": "6:57",
+      "section": "sides",
+      "blurb": "At Atlanta Braves Holdings' investor day in June 2025, Manfred named three goals of MLB's Committee on Economic Reform, all aimed at franchise values: a national media strategy, cost certainty in player pay, and less revenue sharing. Some of the clip is Braves executives speaking. The post's text, including its valuation figures and its view that the cap isn't about competitive balance, is the poster's opinion.",
+      "note": "Manfred's remarks are cited in the salary cap arguments below and in How it works."
+    }
+  ]
 }
