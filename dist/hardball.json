@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A. refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). video, if set, embeds one X post in How it works (tweetId, url, author, handle, title, date, length, blurb). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
   "lastUpdated": "2026-12-02",
   "visibility": "auto",
   "status": {
@@ -543,7 +543,10 @@
   "explainer": [
     {
       "q": "What is the CBA?",
-      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. The last one expired on December 1, 2026, and the owners' lockout began minutes later."
+      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. It runs to hundreds of pages; baseball's first was signed in 1968, and most have lasted about five years. The last one expired on December 1, 2026, and the owners' lockout began minutes later.",
+      "sources": [
+        "sportsball-lockout"
+      ]
     },
     {
       "q": "What happened on December 1?",
@@ -551,11 +554,28 @@
     },
     {
       "q": "What's the difference between a lockout and a strike?",
-      "a": "A lockout is the owners shutting the players out until there's a deal. A strike is the players refusing to work. In a lockout, teams can't sign, trade or even talk with players on their 40-man rosters."
+      "a": "A lockout is the owners shutting the players out until there's a deal. A strike is the players refusing to work. In a lockout, teams can't sign, trade or even talk with players on their 40-man rosters. Either side can stop the work once the old agreement expires. Baseball has had both: five player strikes, most recently 1994-95, and five owner lockouts counting this one (1973, 1976, 1990, 2021-22 and now). The chart under What it costs shows each one.",
+      "sources": [
+        "sportsball-lockout"
+      ]
+    },
+    {
+      "q": "Is this unusual for pro sports?",
+      "a": "No. The NFL, NBA and NHL have had work stoppages too, and the NHL lost its entire 2004-05 season. Since 1995, every work stoppage in those four leagues has been a lockout by the owners rather than a strike by the players.",
+      "sources": [
+        "sportsball-lockout"
+      ]
     },
     {
       "q": "What does the lockout freeze?",
       "a": "No major-league signings or trades, and teams can't talk to locked-out players. Players can't use team facilities, coaches, trainers or doctors. Minor-league deals can still happen. If it runs long, spring training (set to open Feb. 9) and Opening Day (March 24) are at risk."
+    },
+    {
+      "q": "When does the pressure build, and on whom?",
+      "a": "Nothing forces a deal by any date; a lockout can last as long as either side holds out. The calendar is what applies pressure: pitchers and catchers report in mid-February, spring training games follow about a week later, then Opening Day in late March. Once games are canceled both sides lose money, but players feel it first: they're paid only during the season, and a canceled game's pay isn't made up. SportsBall's explainer points to a later turning point for the owners: if about 60 games are lost, most of MLB's national TV deals would be pushed back a year, from 2028 to 2029, upsetting owners' plan to sell every team's TV rights together when those deals expire. On that reading, the early pressure falls mostly on the players and shifts toward the owners as cancellations approach 60 games. Either side can make a deal at any point.",
+      "sources": [
+        "sportsball-lockout"
+      ]
     },
     {
       "q": "What's a salary cap, and why is it the big fight?",
@@ -1922,6 +1942,10 @@
     "gv-elsayed": {
       "label": "GV Wire: El-Sayed wins Michigan Senate race (Nov 3)",
       "url": "https://gvwire.com/2026/11/03/democrat-abdul-el-sayed-claims-victory-in-michigan-senate-race/"
+    },
+    "sportsball-lockout": {
+      "label": "SportsBall on X: \"What is a lockout?\" (video, Dec 2, 2026)",
+      "url": "https://x.com/_SportsBall_/status/2128117789181571081"
     }
   },
   "arguments": [
@@ -2170,5 +2194,15 @@
         "free-agency"
       ]
     }
-  ]
+  ],
+  "video": {
+    "tweetId": "2128117789181571081",
+    "url": "https://x.com/_SportsBall_/status/2128117789181571081",
+    "author": "SportsBall",
+    "handle": "_SportsBall_",
+    "title": "What is a lockout?",
+    "date": "2026-12-02",
+    "length": "2:39",
+    "blurb": "A 2½-minute visual explainer: what the CBA is, how lockouts and strikes differ, how often they've happened across the major leagues, and the dates when pressure builds on each side."
+  }
 }
