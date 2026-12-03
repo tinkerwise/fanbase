@@ -1,25 +1,29 @@
 {
   "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A. refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
-    "headline": "Owners lock out the players over a salary cap",
-    "summary": "After two days of talks in Scottsdale, Ariz. ended without a deal, Commissioner Rob Manfred announced in a letter to fans that MLB will lock out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. Manfred wrote that the step is \"designed to motivate the parties to move towards each other\" and to avoid a repeat of the 1994 strike; he has said he can't imagine owners ratifying a deal without a cap and floor. Union head Bruce Meyer said owners \"want to make more money in profits and franchise values by artificially suppressing player salaries.\" No further meetings are scheduled. Signings and trades of major-league players are frozen until there's a deal.",
-    "asOf": "2026-12-01",
+    "headline": "Lockout begins; union says it won't be bullied into a cap",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal.",
+    "asOf": "2026-12-02",
     "sources": [
+      {
+        "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
+        "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+      },
+      {
+        "label": "Front Office Sports: union chief on the lockout (Dec 2)",
+        "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+      },
       {
         "label": "MLB.com: Manfred's letter (Dec 1)",
         "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
       },
       {
-        "label": "ESPN: MLB to lock out players (Dec 1)",
-        "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
-      },
-      {
-        "label": "CBS Sports: what the lockout means",
-        "url": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/"
+        "label": "CBS Sports timeline",
+        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
       }
     ]
   },
@@ -42,7 +46,7 @@
       "summary": "A hard limit on what each team can spend on players, and a minimum it must spend. MLB is the only major North American league without a cap.",
       "status": "open",
       "mlb": {
-        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs.",
+        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap.",
         "date": "2026-12-01",
         "sources": [
           {
@@ -60,16 +64,28 @@
           {
             "label": "ESPN: MLB to lock out players (Dec 1)",
             "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
+          },
+          {
+            "label": "Front Office Sports (Dec 2)",
+            "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+          },
+          {
+            "label": "Sports Illustrated (Dec 2)",
+            "url": "https://www.si.com/mlb/mlbpa-players-union-says-owners-lying-about-salary-cap-lockout"
           }
         ]
       },
       "mlbpa": {
-        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 1 he said owners \"want to make more money in profits and franchise values by artificially suppressing player salaries,\" and that the union \"has never been broken.\"",
-        "date": "2026-12-01",
+        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap.",
+        "date": "2026-12-02",
         "sources": [
           {
-            "label": "ESPN: MLB to lock out players (Dec 1)",
-            "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
+            "label": "ESPN/AP (Dec 2)",
+            "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+          },
+          {
+            "label": "Boston Globe (Dec 2)",
+            "url": "https://www.bostonglobe.com/2026/12/02/sports/mlb-mlbpa-lockout/"
           },
           {
             "label": "CBS Sports timeline",
@@ -486,12 +502,21 @@
         "label": "MLB.com",
         "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
       }
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Lockout begins; players respond",
+      "detail": "The lockout takes effect at 12:01 a.m. ET, freezing major-league signings, trades and team contact with players on 40-man rosters. In Scottsdale, Meyer and more than 30 players say owners are trying to break the union; subcommittee member Marcus Semien says players are being misled about how they'd fare under a cap. Meyer expects talks to resume, citing progress on some non-economic issues; no date is set.",
+      "source": {
+        "label": "ESPN/AP (Dec 2)",
+        "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+      }
     }
   ],
   "explainer": [
     {
       "q": "What is the CBA?",
-      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. The current one runs out on December 1, 2026."
+      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. The last one expired on December 1, 2026, and the owners' lockout began minutes later."
     },
     {
       "q": "What happened on December 1?",
@@ -724,7 +749,9 @@
       "confidence": "confirmed",
       "sources": [
         "espn-lockout",
-        "cbs-lockout"
+        "cbs-lockout",
+        "espn-mlbpa-dec2",
+        "fos-meyer-dec2"
       ],
       "since": "2026-12-02T00:01:00-05:00"
     }
@@ -1731,6 +1758,14 @@
     "cbs-june": {
       "label": "CBS Sports: CBA timeline (June incentive)",
       "url": "https://cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026"
+    },
+    "espn-mlbpa-dec2": {
+      "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
+      "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+    },
+    "fos-meyer-dec2": {
+      "label": "Front Office Sports: union chief on the lockout (Dec 2)",
+      "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
     }
   },
   "arguments": [
