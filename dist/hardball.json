@@ -1229,7 +1229,7 @@
     },
     "official": {
       "label": "Elected official",
-      "desc": "Holds public office: no seat at the bargaining table, but can use a public platform or change the law around it."
+      "desc": "Holds public office or has been elected to it: no seat at the bargaining table, but can use a public platform or change the law around it."
     }
   },
   "voices": [
@@ -1379,6 +1379,20 @@
         "s5714",
         "lee-amicus",
         "fos-manfred-2022"
+      ]
+    },
+    {
+      "id": "teixeira",
+      "type": "official",
+      "who": "Mark Teixeira (R-Texas)",
+      "role": "Representative-elect, Texas' 21st District; former Yankees first baseman and 2009 World Series champion",
+      "stake": "A former union member who takes office in January, in the House minority.",
+      "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground.",
+      "quote": "",
+      "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
+      "sources": [
+        "fox-teixeira",
+        "dw-teixeira"
       ]
     },
     {
@@ -1878,6 +1892,14 @@
     "fos-manfred-2022": {
       "label": "Front Office Sports: Manfred defends the exemption (Jul 2022)",
       "url": "https://frontofficesports.com/article/rob-manfred-defends-mlbs-antitrust-exemption-in-letter-to-senate/"
+    },
+    "fox-teixeira": {
+      "label": "Fox News video: Rep.-elect Teixeira on the lockout (Dec 2)",
+      "url": "https://www.foxnews.com/video/6409150558112"
+    },
+    "dw-teixeira": {
+      "label": "Daily Wire: Teixeira wins Texas' 21st District (Nov 4)",
+      "url": "https://www.dailywire.com/news/a-world-series-champ-is-heading-to-congress"
     }
   },
   "arguments": [
