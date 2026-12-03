@@ -342,6 +342,15 @@
       }
     },
     {
+      "date": "2026-03-02",
+      "title": "Supreme Court passes on the exemption",
+      "detail": "The Court declines to hear a challenge to baseball's antitrust exemption brought by a former Puerto Rico winter-league club owner, leaving the 1922 precedent in place.",
+      "source": {
+        "label": "Bloomberg Law",
+        "url": "https://news.bloomberglaw.com/antitrust/baseballs-antitrust-exemption-survives-us-supreme-court-appeal"
+      }
+    },
+    {
       "date": "2026-05-12",
       "title": "Formal talks open",
       "detail": "First official bargaining session, in New York. Both sides outline their positions; no proposals yet.",
@@ -366,6 +375,15 @@
       "source": {
         "label": "CBS Sports",
         "url": "https://www.cbssports.com/mlb/news/mlb-proposes-salary-cap-floor-cba-negotiations-mlbpa/"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "title": "Trump backs a salary cap",
+      "detail": "Asked aboard Air Force One, President Trump says baseball should have adopted a cap long ago. The union continues to call a cap a nonstarter.",
+      "source": {
+        "label": "CBS Sports",
+        "url": "https://www.cbssports.com/mlb/news/president-donald-trump-mlb-salary-cap/"
       }
     },
     {
@@ -438,6 +456,15 @@
       "source": {
         "label": "AP via MPR News",
         "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Senate bill targets the antitrust exemption",
+      "detail": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah) file the Competition in Professional Baseball Act to repeal baseball's remaining antitrust exemption. The union welcomes it on Nov. 19; MLB issues no formal statement.",
+      "source": {
+        "label": "Heavy",
+        "url": "https://heavy.com/sports/mlb/congress-targets-mlb-antitrust-exemption-as-lockout-looms/"
       }
     },
     {
@@ -549,6 +576,10 @@
     {
       "q": "What's service time, and why does it matter?",
       "a": "It's how long a player has been in the majors. Players reach salary arbitration after about three years and free agency after six. Changing those numbers changes when players can earn market salaries."
+    },
+    {
+      "q": "What's baseball's antitrust exemption, and why is it in the news?",
+      "a": "A 1922 Supreme Court ruling held that baseball wasn't interstate commerce, so federal antitrust law didn't apply to it. The Court later called that an anomaly but left any fix to Congress. The 1998 Curt Flood Act ended the exemption for major-league players' employment, so it doesn't cover big-league salaries or this lockout. It still covers the minor leagues, the amateur draft, franchise relocation and ownership sales. In March 2026 the Supreme Court declined to hear a new challenge. In November, Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah) filed a bill to repeal what's left; the union supports it, and MLB has argued the exemption helps it sustain minor-league baseball. Antitrust law also sits behind MLB's Nov. 25 lawsuit: if the union gave up its bargaining role, players could sue the owners under antitrust law, and MLB wants a court to rule out that path in advance."
     },
     {
       "q": "What happened last time?",
@@ -1195,6 +1226,10 @@
     "bystander": {
       "label": "Caught in between",
       "desc": "Loses income or access if games stop, with no say in the deal."
+    },
+    "official": {
+      "label": "Elected official",
+      "desc": "Holds public office: no seat at the bargaining table, but can use a public platform or change the law around it."
     }
   },
   "voices": [
@@ -1311,6 +1346,39 @@
       "think": "If market size drives the gaps, what besides a cap could change that?",
       "sources": [
         "iza"
+      ]
+    },
+    {
+      "id": "trump",
+      "type": "official",
+      "who": "Donald Trump",
+      "role": "President of the United States",
+      "stake": "No role in bargaining; speaks from the most visible platform in the country.",
+      "view": "Asked by reporters aboard Air Force One on June 5, he backed the owners' central demand, saying baseball should have adopted a salary cap long ago, as football did. In July, Manfred said the president is interested in the talks but the league isn't seeking his help.",
+      "quote": "If you don't have a salary cap, you don't have a sport.",
+      "think": "Can a president's opinion move a private labor dispute, and should it?",
+      "sources": [
+        "cbs-trump",
+        "fortune-trump",
+        "fox-manfred-trump"
+      ]
+    },
+    {
+      "id": "durbin-lee",
+      "type": "official",
+      "who": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah)",
+      "role": "Sponsors of the Competition in Professional Baseball Act (S. 5714)",
+      "stake": "No seat at the table; their bill would change the law the league operates under.",
+      "view": "Their bipartisan bill, filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
+      "quote": "",
+      "think": "Major-league players' pay has been outside the exemption since 1998. Who would a repeal actually affect?",
+      "sources": [
+        "wtvo-durbin",
+        "heavy-antitrust",
+        "afp-antitrust",
+        "s5714",
+        "lee-amicus",
+        "fos-manfred-2022"
       ]
     },
     {
@@ -1766,6 +1834,50 @@
     "fos-meyer-dec2": {
       "label": "Front Office Sports: union chief on the lockout (Dec 2)",
       "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+    },
+    "cbs-trump": {
+      "label": "CBS Sports: Trump on a salary cap (Jun 5)",
+      "url": "https://www.cbssports.com/mlb/news/president-donald-trump-mlb-salary-cap/"
+    },
+    "fortune-trump": {
+      "label": "Fortune: Trump on a salary cap (Jun 6)",
+      "url": "https://fortune.com/2026/06/06/trump-salary-cap-major-league-baseball-players-union-lockout-contract-talks/"
+    },
+    "fox-manfred-trump": {
+      "label": "Fox News: Manfred on Trump's interest (Jul 14)",
+      "url": "https://www.foxnews.com/sports/mlb-commissioner-says-trump-interested-mlb-cba-negotiations-will-pass-potential-help.amp"
+    },
+    "wtvo-durbin": {
+      "label": "WTVO via Yahoo Sports: Durbin bill (Nov 19)",
+      "url": "https://sports.yahoo.com/articles/sen-durbin-introduces-bill-end-221337272.html"
+    },
+    "heavy-antitrust": {
+      "label": "Heavy: Congress targets the exemption (Nov 19)",
+      "url": "https://heavy.com/sports/mlb/congress-targets-mlb-antitrust-exemption-as-lockout-looms/"
+    },
+    "afp-antitrust": {
+      "label": "AFP via Flashscore: union backs the bill (Nov 2026)",
+      "url": "https://www.flashscore.com/news/mlb-players-union-backs-new-bill-to-repeal-old-antitrust-exemption-ahead-of-lockout/AZLJ4JgB/"
+    },
+    "s5714": {
+      "label": "S. 5714 bill record (Quiver Quantitative)",
+      "url": "https://www.quiverquant.com/news/Senator+Richard+J.+Durbin+introduces+S.+5714%3A+Competition+in+Professional+Baseball+Act"
+    },
+    "lee-amicus": {
+      "label": "Sen. Mike Lee: amicus brief with Sen. Booker (Nov 2025)",
+      "url": "https://www.lee.senate.gov/2025/11/senator-mike-lee-leads-amicus-brief-urging-supreme-court-to-end-baseball-s-antitrust-exemption"
+    },
+    "bloomberg-scotus": {
+      "label": "Bloomberg Law: exemption survives Supreme Court appeal (Mar 2)",
+      "url": "https://news.bloomberglaw.com/antitrust/baseballs-antitrust-exemption-survives-us-supreme-court-appeal"
+    },
+    "sportico-scotus": {
+      "label": "Sportico: Supreme Court declines review (Mar 2026)",
+      "url": "https://www.sportico.com/law/analysis/2026/baseball-antitrust-exemption-supreme-court-mlb-1234886067/"
+    },
+    "fos-manfred-2022": {
+      "label": "Front Office Sports: Manfred defends the exemption (Jul 2022)",
+      "url": "https://frontofficesports.com/article/rob-manfred-defends-mlbs-antitrust-exemption-in-letter-to-senate/"
     }
   },
   "arguments": [
