@@ -1,25 +1,29 @@
 {
   "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A. refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
-    "headline": "Owners lock out the players over a salary cap",
-    "summary": "After two days of talks in Scottsdale, Ariz. ended without a deal, Commissioner Rob Manfred announced in a letter to fans that MLB will lock out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. Manfred wrote that the step is \"designed to motivate the parties to move towards each other\" and to avoid a repeat of the 1994 strike; he has said he can't imagine owners ratifying a deal without a cap and floor. Union head Bruce Meyer said owners \"want to make more money in profits and franchise values by artificially suppressing player salaries.\" No further meetings are scheduled. Signings and trades of major-league players are frozen until there's a deal.",
-    "asOf": "2026-12-01",
+    "headline": "Lockout begins; union says it won't be bullied into a cap",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal.",
+    "asOf": "2026-12-02",
     "sources": [
+      {
+        "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
+        "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+      },
+      {
+        "label": "Front Office Sports: union chief on the lockout (Dec 2)",
+        "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+      },
       {
         "label": "MLB.com: Manfred's letter (Dec 1)",
         "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
       },
       {
-        "label": "ESPN: MLB to lock out players (Dec 1)",
-        "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
-      },
-      {
-        "label": "CBS Sports: what the lockout means",
-        "url": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/"
+        "label": "CBS Sports timeline",
+        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
       }
     ]
   },
@@ -42,7 +46,7 @@
       "summary": "A hard limit on what each team can spend on players, and a minimum it must spend. MLB is the only major North American league without a cap.",
       "status": "open",
       "mlb": {
-        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs.",
+        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap.",
         "date": "2026-12-01",
         "sources": [
           {
@@ -60,16 +64,28 @@
           {
             "label": "ESPN: MLB to lock out players (Dec 1)",
             "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
+          },
+          {
+            "label": "Front Office Sports (Dec 2)",
+            "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+          },
+          {
+            "label": "Sports Illustrated (Dec 2)",
+            "url": "https://www.si.com/mlb/mlbpa-players-union-says-owners-lying-about-salary-cap-lockout"
           }
         ]
       },
       "mlbpa": {
-        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 1 he said owners \"want to make more money in profits and franchise values by artificially suppressing player salaries,\" and that the union \"has never been broken.\"",
-        "date": "2026-12-01",
+        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap.",
+        "date": "2026-12-02",
         "sources": [
           {
-            "label": "ESPN: MLB to lock out players (Dec 1)",
-            "url": "https://www.espn.com/mlb/story/_/id/50657752/mlb-lock-players-reaching-impasse-salary-cap"
+            "label": "ESPN/AP (Dec 2)",
+            "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+          },
+          {
+            "label": "Boston Globe (Dec 2)",
+            "url": "https://www.bostonglobe.com/2026/12/02/sports/mlb-mlbpa-lockout/"
           },
           {
             "label": "CBS Sports timeline",
@@ -326,6 +342,15 @@
       }
     },
     {
+      "date": "2026-03-02",
+      "title": "Supreme Court passes on the exemption",
+      "detail": "The Court declines to hear a challenge to baseball's antitrust exemption brought by a former Puerto Rico winter-league club owner, leaving the 1922 precedent in place.",
+      "source": {
+        "label": "Bloomberg Law",
+        "url": "https://news.bloomberglaw.com/antitrust/baseballs-antitrust-exemption-survives-us-supreme-court-appeal"
+      }
+    },
+    {
       "date": "2026-05-12",
       "title": "Formal talks open",
       "detail": "First official bargaining session, in New York. Both sides outline their positions; no proposals yet.",
@@ -350,6 +375,15 @@
       "source": {
         "label": "CBS Sports",
         "url": "https://www.cbssports.com/mlb/news/mlb-proposes-salary-cap-floor-cba-negotiations-mlbpa/"
+      }
+    },
+    {
+      "date": "2026-06-05",
+      "title": "Trump backs a salary cap",
+      "detail": "Asked aboard Air Force One, President Trump says baseball should have adopted a cap long ago. The union continues to call a cap a nonstarter.",
+      "source": {
+        "label": "CBS Sports",
+        "url": "https://www.cbssports.com/mlb/news/president-donald-trump-mlb-salary-cap/"
       }
     },
     {
@@ -425,6 +459,15 @@
       }
     },
     {
+      "date": "2026-11-10",
+      "title": "Senate bill targets the antitrust exemption",
+      "detail": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah) file the Competition in Professional Baseball Act to repeal baseball's remaining antitrust exemption. The union welcomes it on Nov. 19; MLB issues no formal statement.",
+      "source": {
+        "label": "Heavy",
+        "url": "https://heavy.com/sports/mlb/congress-targets-mlb-antitrust-exemption-as-lockout-looms/"
+      }
+    },
+    {
       "date": "2026-11-18",
       "title": "Manfred: no deal without a cap",
       "detail": "At the owners meetings Manfred says owners won't compromise on a cap and floor; Meyer calls it a \"lack of seriousness.\"",
@@ -486,12 +529,21 @@
         "label": "MLB.com",
         "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
       }
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Lockout begins; players respond",
+      "detail": "The lockout takes effect at 12:01 a.m. ET, freezing major-league signings, trades and team contact with players on 40-man rosters. In Scottsdale, Meyer and more than 30 players say owners are trying to break the union; subcommittee member Marcus Semien says players are being misled about how they'd fare under a cap. Meyer expects talks to resume, citing progress on some non-economic issues; no date is set.",
+      "source": {
+        "label": "ESPN/AP (Dec 2)",
+        "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+      }
     }
   ],
   "explainer": [
     {
       "q": "What is the CBA?",
-      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. The current one runs out on December 1, 2026."
+      "a": "The collective bargaining agreement is the contract between the owners and the players' union. It sets the rules for salaries, free agency, the draft, the luxury tax, revenue sharing and much more. The last one expired on December 1, 2026, and the owners' lockout began minutes later."
     },
     {
       "q": "What happened on December 1?",
@@ -524,6 +576,10 @@
     {
       "q": "What's service time, and why does it matter?",
       "a": "It's how long a player has been in the majors. Players reach salary arbitration after about three years and free agency after six. Changing those numbers changes when players can earn market salaries."
+    },
+    {
+      "q": "What's baseball's antitrust exemption, and why is it in the news?",
+      "a": "A 1922 Supreme Court ruling held that baseball wasn't interstate commerce, so federal antitrust law didn't apply to it. The Court later called that an anomaly but left any fix to Congress. The 1998 Curt Flood Act ended the exemption for major-league players' employment, so it doesn't cover big-league salaries or this lockout. It still covers the minor leagues, the amateur draft, franchise relocation and ownership sales. In March 2026 the Supreme Court declined to hear a new challenge. In November, Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah) filed a bill to repeal what's left; the union supports it, and MLB has argued the exemption helps it sustain minor-league baseball. Antitrust law also sits behind MLB's Nov. 25 lawsuit: if the union gave up its bargaining role, players could sue the owners under antitrust law, and MLB wants a court to rule out that path in advance."
     },
     {
       "q": "What happened last time?",
@@ -724,7 +780,9 @@
       "confidence": "confirmed",
       "sources": [
         "espn-lockout",
-        "cbs-lockout"
+        "cbs-lockout",
+        "espn-mlbpa-dec2",
+        "fos-meyer-dec2"
       ],
       "since": "2026-12-02T00:01:00-05:00"
     }
@@ -1168,6 +1226,10 @@
     "bystander": {
       "label": "Caught in between",
       "desc": "Loses income or access if games stop, with no say in the deal."
+    },
+    "official": {
+      "label": "Elected official",
+      "desc": "Holds public office or has been elected to it: no seat at the bargaining table, but can use a public platform or change the law around it."
     }
   },
   "voices": [
@@ -1284,6 +1346,67 @@
       "think": "If market size drives the gaps, what besides a cap could change that?",
       "sources": [
         "iza"
+      ]
+    },
+    {
+      "id": "trump",
+      "type": "official",
+      "who": "Donald Trump",
+      "role": "President of the United States",
+      "stake": "No role in bargaining; speaks from the most visible platform in the country.",
+      "view": "Asked by reporters aboard Air Force One on June 5, he backed the owners' central demand, saying baseball should have adopted a salary cap long ago, as football did. In July, Manfred said the president is interested in the talks but the league isn't seeking his help.",
+      "quote": "If you don't have a salary cap, you don't have a sport.",
+      "think": "Can a president's opinion move a private labor dispute, and should it?",
+      "sources": [
+        "cbs-trump",
+        "fortune-trump",
+        "fox-manfred-trump"
+      ]
+    },
+    {
+      "id": "durbin-lee",
+      "type": "official",
+      "who": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah)",
+      "role": "Sponsors of the Competition in Professional Baseball Act (S. 5714)",
+      "stake": "No seat at the table; their bill would change the law the league operates under.",
+      "view": "Their bipartisan bill, filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
+      "quote": "",
+      "think": "Major-league players' pay has been outside the exemption since 1998. Who would a repeal actually affect?",
+      "sources": [
+        "wtvo-durbin",
+        "heavy-antitrust",
+        "afp-antitrust",
+        "s5714",
+        "lee-amicus",
+        "fos-manfred-2022"
+      ]
+    },
+    {
+      "id": "teixeira",
+      "type": "official",
+      "who": "Mark Teixeira (R-Texas)",
+      "role": "Representative-elect, Texas' 21st District; former Yankees first baseman and 2009 World Series champion",
+      "stake": "A former union member who takes office in January, in the House minority.",
+      "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground.",
+      "quote": "",
+      "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
+      "sources": [
+        "fox-teixeira",
+        "dw-teixeira"
+      ]
+    },
+    {
+      "id": "el-sayed",
+      "type": "official",
+      "who": "Abdul El-Sayed (D-Mich.)",
+      "role": "U.S. senator-elect, Michigan",
+      "stake": "Takes office in January, when he could vote on the bill to repeal baseball's antitrust exemption.",
+      "view": "On the lockout's first day, he sided with the players: he said owners are trying to lock out their workforce for a season at fans' expense, called it a symptom of monopoly, and urged passage of the Durbin–Lee bill to end the antitrust exemption.",
+      "quote": "Capping worker earnings, however well paid they are, is anti-worker.",
+      "think": "Players' salaries are already outside the exemption. Would repealing it change this fight, or the ones around it?",
+      "sources": [
+        "x-elsayed",
+        "gv-elsayed"
       ]
     },
     {
@@ -1731,6 +1854,74 @@
     "cbs-june": {
       "label": "CBS Sports: CBA timeline (June incentive)",
       "url": "https://cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026"
+    },
+    "espn-mlbpa-dec2": {
+      "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
+      "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+    },
+    "fos-meyer-dec2": {
+      "label": "Front Office Sports: union chief on the lockout (Dec 2)",
+      "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+    },
+    "cbs-trump": {
+      "label": "CBS Sports: Trump on a salary cap (Jun 5)",
+      "url": "https://www.cbssports.com/mlb/news/president-donald-trump-mlb-salary-cap/"
+    },
+    "fortune-trump": {
+      "label": "Fortune: Trump on a salary cap (Jun 6)",
+      "url": "https://fortune.com/2026/06/06/trump-salary-cap-major-league-baseball-players-union-lockout-contract-talks/"
+    },
+    "fox-manfred-trump": {
+      "label": "Fox News: Manfred on Trump's interest (Jul 14)",
+      "url": "https://www.foxnews.com/sports/mlb-commissioner-says-trump-interested-mlb-cba-negotiations-will-pass-potential-help.amp"
+    },
+    "wtvo-durbin": {
+      "label": "WTVO via Yahoo Sports: Durbin bill (Nov 19)",
+      "url": "https://sports.yahoo.com/articles/sen-durbin-introduces-bill-end-221337272.html"
+    },
+    "heavy-antitrust": {
+      "label": "Heavy: Congress targets the exemption (Nov 19)",
+      "url": "https://heavy.com/sports/mlb/congress-targets-mlb-antitrust-exemption-as-lockout-looms/"
+    },
+    "afp-antitrust": {
+      "label": "AFP via Flashscore: union backs the bill (Nov 2026)",
+      "url": "https://www.flashscore.com/news/mlb-players-union-backs-new-bill-to-repeal-old-antitrust-exemption-ahead-of-lockout/AZLJ4JgB/"
+    },
+    "s5714": {
+      "label": "S. 5714 bill record (Quiver Quantitative)",
+      "url": "https://www.quiverquant.com/news/Senator+Richard+J.+Durbin+introduces+S.+5714%3A+Competition+in+Professional+Baseball+Act"
+    },
+    "lee-amicus": {
+      "label": "Sen. Mike Lee: amicus brief with Sen. Booker (Nov 2025)",
+      "url": "https://www.lee.senate.gov/2025/11/senator-mike-lee-leads-amicus-brief-urging-supreme-court-to-end-baseball-s-antitrust-exemption"
+    },
+    "bloomberg-scotus": {
+      "label": "Bloomberg Law: exemption survives Supreme Court appeal (Mar 2)",
+      "url": "https://news.bloomberglaw.com/antitrust/baseballs-antitrust-exemption-survives-us-supreme-court-appeal"
+    },
+    "sportico-scotus": {
+      "label": "Sportico: Supreme Court declines review (Mar 2026)",
+      "url": "https://www.sportico.com/law/analysis/2026/baseball-antitrust-exemption-supreme-court-mlb-1234886067/"
+    },
+    "fos-manfred-2022": {
+      "label": "Front Office Sports: Manfred defends the exemption (Jul 2022)",
+      "url": "https://frontofficesports.com/article/rob-manfred-defends-mlbs-antitrust-exemption-in-letter-to-senate/"
+    },
+    "fox-teixeira": {
+      "label": "Fox News video: Rep.-elect Teixeira on the lockout (Dec 2)",
+      "url": "https://www.foxnews.com/video/6409150558112"
+    },
+    "dw-teixeira": {
+      "label": "Daily Wire: Teixeira wins Texas' 21st District (Nov 4)",
+      "url": "https://www.dailywire.com/news/a-world-series-champ-is-heading-to-congress"
+    },
+    "x-elsayed": {
+      "label": "Abdul El-Sayed on X (Dec 2)",
+      "url": "https://x.com/abdulelsayed/status/2128265825542922498"
+    },
+    "gv-elsayed": {
+      "label": "GV Wire: El-Sayed wins Michigan Senate race (Nov 3)",
+      "url": "https://gvwire.com/2026/11/03/democrat-abdul-el-sayed-claims-victory-in-michigan-senate-race/"
     }
   },
   "arguments": [
