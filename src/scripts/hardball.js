@@ -166,18 +166,24 @@ function renderExplainer(data) {
   }).join('');
 }
 
-// One X post with a video (data.video), embedded with X's own widget. The
-// blockquote is a readable link on its own; widgets.js turns it into the
-// player, and loads only when the section nears the screen. data-dnt asks
-// X not to use the visit for personalization.
+// X posts with video (data.videos), each embedded with X's own widget in
+// its section (data-video-section). The blockquote is a readable link on
+// its own; widgets.js turns it into the player, and loads only when an
+// embed nears the screen. data-dnt asks X not to use the visit for
+// personalization.
 const X_WIDGETS = 'https://platform.twitter.com/widgets.js';
-function renderVideo(data) {
-  const v = data.video;
-  const wrap = $('hbVideo');
-  const url = safeUrl(v?.url);
-  if (!v || !/^\d+$/.test(v.tweetId ?? '') || !url) return;
-  const theme = ['light', 'city-connect'].includes(document.documentElement.dataset.theme) ? 'light' : 'dark';
-  wrap.innerHTML = `
+function loadXWidgets() {
+  if (document.querySelector(`script[src="${X_WIDGETS}"]`)) return;
+  const s = document.createElement('script');
+  s.src = X_WIDGETS;
+  s.async = true;
+  s.charset = 'utf-8';
+  document.head.append(s);
+}
+
+function videoHtml(v, theme) {
+  const url = safeUrl(v.url);
+  return `
     <h3 class="hx-subhead">Watch: ${esc(v.title)}</h3>
     ${v.blurb ? `<p class="hb-section-sub">${esc(v.blurb)}</p>` : ''}
     <div class="hb-video-embed">
@@ -187,24 +193,26 @@ function renderVideo(data) {
         <a href="${esc(url)}">${esc(formatDate(v.date))}</a>
       </blockquote>
     </div>
-    <p class="hb-video-credit">Video by <a href="${esc(url)}" target="_blank" rel="noopener">${esc(v.author)} on X</a>${v.length ? ` (${esc(v.length)})` : ''}. Its key points are folded into the basics below.</p>`;
-  wrap.hidden = false;
-  const load = () => {
-    if (document.querySelector(`script[src="${X_WIDGETS}"]`)) return;
-    const s = document.createElement('script');
-    s.src = X_WIDGETS;
-    s.async = true;
-    s.charset = 'utf-8';
-    document.head.append(s);
-  };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); load(); }
-    }, { rootMargin: '600px 0px' });
-    io.observe(wrap);
-  } else {
-    load();
-  }
+    <p class="hb-video-credit">Video posted by <a href="${esc(url)}" target="_blank" rel="noopener">${esc(v.author)} on X</a>${v.length ? ` (${esc(v.length)})` : ''}.${v.note ? ` ${esc(v.note)}` : ''}</p>`;
+}
+
+function renderVideos(data) {
+  const theme = ['light', 'city-connect'].includes(document.documentElement.dataset.theme) ? 'light' : 'dark';
+  const shown = [];
+  document.querySelectorAll('[data-video-section]').forEach(wrap => {
+    const list = (data.videos ?? []).filter(v =>
+      v.section === wrap.dataset.videoSection && /^\d+$/.test(v.tweetId ?? '') && safeUrl(v.url));
+    if (!list.length) return;
+    wrap.innerHTML = list.map(v => videoHtml(v, theme)).join('');
+    wrap.hidden = false;
+    shown.push(wrap);
+  });
+  if (!shown.length) return;
+  if (!('IntersectionObserver' in window)) { loadXWidgets(); return; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); loadXWidgets(); }
+  }, { rootMargin: '600px 0px' });
+  shown.forEach(w => io.observe(w));
 }
 
 function renderFootnote(data) {
@@ -256,7 +264,7 @@ async function init() {
   renderIssues(data);
   renderLatest(data);
   renderTimeline(data);
-  renderVideo(data);
+  renderVideos(data);
   renderExplainer(data);
   renderFootnote(data);
   initExplorer(data);
