@@ -11,6 +11,7 @@ import { $, esc, teamLogoSrc, cleanFeedText, extractThumbnail, renderNewsThumbCa
 import { extractVideoId, bindVideoClicks } from './videoTheater.js';
 import { getScoreChipStatus } from './scores.js';
 import { fetchStandings, fetchLeagueLeaders } from './mlbApi.js';
+import { WS_HISTORY, TEAM_OCTOBER } from './franchiseHistory.js';
 
 const ROUNDS = {
   F: { key: 'wc', label: 'Wild Card Series', short: 'Wild Card', bestOf: 3 },
@@ -821,27 +822,7 @@ async function loadMedia() {
 }
 
 // ── History ───────────────────────────────────────────────────────
-const WS_HISTORY = [
-  { year: 2025, result: 'Dodgers def. Blue Jays 4–3', mvp: 'Yoshinobu Yamamoto' },
-  { year: 2024, result: 'Dodgers def. Yankees 4–1', mvp: 'Freddie Freeman' },
-  { year: 2023, result: 'Rangers def. Diamondbacks 4–1', mvp: 'Corey Seager' },
-  { year: 2022, result: 'Astros def. Phillies 4–2', mvp: 'Jeremy Peña' },
-  { year: 2021, result: 'Braves def. Astros 4–2', mvp: 'Jorge Soler' },
-  { year: 2020, result: 'Dodgers def. Rays 4–2', mvp: 'Corey Seager' },
-];
-// Curated October results by team id; teams without a list skip the section.
-const TEAM_OCTOBER = {
-  110: [
-    { year: 2024, result: 'Lost AL Wild Card Series to Royals 0–2' },
-    { year: 2023, result: 'Lost ALDS to Rangers 0–3 (101-win AL East champs)' },
-    { year: 2016, result: 'Lost AL Wild Card Game at Toronto' },
-    { year: 2014, result: 'Swept Tigers in ALDS; lost ALCS to Royals 0–4' },
-    { year: 1983, result: 'World Series champions over the Phillies 4–1' },
-    { year: 1970, result: 'World Series champions over the Reds 4–1' },
-    { year: 1966, result: 'World Series champions, swept the Dodgers 4–0' },
-  ],
-};
-
+// WS_HISTORY and TEAM_OCTOBER live in franchiseHistory.js (shared with History)
 function loadHistory() {
   const el = $('psHistory');
   if (!el) return;

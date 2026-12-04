@@ -1,0 +1,34 @@
+---
+// One collapsible card section with an icon in its heading, like the
+// Hardball page's sections. collapsibleSections.js wires the button and
+// remembers which sections are closed. `icon` is a key into SECTION_ICONS
+// (24x24 stroke paths). Anything in the "head" slot (a filter, a link)
+// sits at the right of the heading and stays visible when closed.
+import { SECTION_ICONS } from '../scripts/sectionIcons.js';
+
+interface Props {
+  id: string;
+  title: string;
+  icon: string;
+  note?: string;
+  noteId?: string;
+  titleId?: string;
+}
+const { id, title, icon, note = '', noteId, titleId = `${id}-h` } = Astro.props;
+---
+<section class="cs-sec" id={id} aria-labelledby={titleId}>
+  <div class="cs-sec-head">
+    <h2 class="cs-sec-title">
+      <button type="button" class="cs-sec-btn" aria-expanded="true" aria-controls={`${id}-body`} id={titleId}>
+        <span class="cs-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={SECTION_ICONS[icon] ?? ''} /></span>
+        <span class="cs-sec-label">{title}</span>
+        {(note || noteId) && <span class="cs-sec-note" id={noteId}>{note}</span>}
+        <svg class="cs-sec-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </h2>
+    {Astro.slots.has('head') && <div class="cs-sec-extra"><slot name="head" /></div>}
+  </div>
+  <div class="cs-sec-body" id={`${id}-body`}>
+    <slot />
+  </div>
+</section>

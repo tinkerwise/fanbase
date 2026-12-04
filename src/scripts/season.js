@@ -169,14 +169,107 @@ function apply(on) {
   try { localStorage.setItem(PROMINENT_KEY, on ? '1' : '0'); } catch { /* storage blocked */ }
 }
 
-// Home's banner: the status headline and the next key date
+// ── Home's Hardball banner ──
+// A scoreboard-style strip: a big day counter on the left, a catchy tag
+// and the status headline, and a mini timeline from CBA expiry to Opening
+// Day with a "today" marker, plus a meter against the longest stoppage
+// ever. Catchy tags rotate by day so the banner doesn't read the same
+// every visit.
+const TAGS = {
+  lockout: ["Baseball's Cold War", 'The Big Freeze', 'Locked Out', 'No Deal, No Baseball', 'Showdown Over the Cap', 'Hot Stove, Cold Shoulder'],
+  expired: ["The Clock's Run Out", 'No Deal Yet', 'Working Without a Net'],
+  other: ['Labor Watch', 'Bargaining Season', 'Countdown to the CBA'],
+};
+
+function dayOfYear(now) {
+  return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / DAY);
+}
+
+/** The banner's catchy tag for a status code, stable for a day. */
+export function bannerTag(code, now = new Date()) {
+  const list = TAGS[code] ?? TAGS.other;
+  return list[dayOfYear(now) % list.length];
+}
+
+// Eastern, like the key dates themselves
+const shortDate = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+
+/**
+ * Milestones for the banner's timeline: the CBA's expiry, the stoppage's
+ * start, then spring games and Opening Day (key dates tagged hardball).
+ * [{ at, label, past }], oldest first, at most five.
+ */
+export function bannerMilestones(data, now = new Date()) {
+  const items = (data?.timeline ?? [])
+    .filter(t => t.key && t.date)
+    .map(t => ({ at: keyDateTime(t), label: t.title, off: t.off }));
+  const st = data?.status ?? {};
+  if (st.since && ['expired', 'lockout'].includes(st.code)) {
+    const at = new Date(st.since);
+    if (!Number.isNaN(at.getTime())) items.push({ at, label: st.code === 'lockout' ? 'Lockout begins' : 'CBA expires' });
+  }
+  // Stops within two days of each other (CBA expiry at midnight, the
+  // lockout a minute later) would sit on top of each other: keep the later
+  const sorted = items.filter(m => !Number.isNaN(m.at.getTime())).sort((a, b) => a.at - b.at);
+  return sorted
+    .filter((m, i) => !(sorted[i + 1] && sorted[i + 1].at - m.at < 2 * DAY))
+    .slice(-5)
+    .map(m => ({ ...m, past: m.at <= now }));
+}
+
+function renderTrack(el, milestones, now) {
+  if (!el || milestones.length < 2) return;
+  const start = milestones[0].at.getTime();
+  const span = milestones[milestones.length - 1].at.getTime() - start || 1;
+  const pos = t => Math.min(100, Math.max(0, ((t - start) / span) * 100));
+  const today = pos(now.getTime());
+  el.innerHTML = `<span class="hb2-rail"></span>
+    <span class="hb2-fill" style="width:${today.toFixed(1)}%"></span>
+    ${milestones.map((m, i) => `<span class="hb2-stop${m.past ? ' hb2-stop--past' : ''}${m.off ? ' hb2-stop--off' : ''}${i % 2 ? ' hb2-stop--low' : ''}${i === 0 ? ' hb2-stop--first' : ''}${i === milestones.length - 1 ? ' hb2-stop--last' : ''}" style="left:${pos(m.at.getTime()).toFixed(1)}%">
+      <span class="hb2-stop-label"><b>${shortDate(m.at)}</b> ${m.label.replace(/[<>&]/g, '')}</span>
+    </span>`).join('')}
+    <span class="hb2-today" style="left:${today.toFixed(1)}%"><span>Today</span></span>`;
+  el.hidden = false;
+}
+
 async function fillBanner() {
   const text = document.getElementById('hardballBannerText');
   if (!text) return;
   const data = await loadHardball();
+  const now = new Date();
   text.textContent = data.status?.headline ?? text.textContent;
+  const tag = document.getElementById('hardballBannerTag');
+  if (tag) tag.textContent = bannerTag(data.status?.code, now);
+
+  // The big number: days into the stoppage, or days to the next key date
+  const clock = stoppageClock(data, now);
+  const next = nextKeyDate(data, now);
+  const num = document.getElementById('hardballBannerDay');
+  const top = document.getElementById('hardballBannerDayLabel');
+  const sub = document.getElementById('hardballBannerDaySub');
+  if (num && clock?.started) {
+    num.textContent = String(clock.days + 1);
+    top.textContent = 'Day';
+    sub.textContent = clock.label === 'Lockout' ? 'of the lockout' : 'without a deal';
+  } else if (num && (clock || next)) {
+    num.textContent = String(clock ? clock.days : next.days);
+    top.textContent = 'Days to';
+    sub.textContent = clock ? clock.label.toLowerCase() : next.item.title;
+  }
   const count = document.getElementById('hardballBannerCount');
-  if (count) count.textContent = stoppageDayText(stoppageClock(data)) || countdownText(nextKeyDate(data));
+  if (count) count.textContent = next ? countdownText(next) : '';
+
+  renderTrack(document.getElementById('hardballBannerTrack'), bannerMilestones(data, now), now);
+
+  // Against the longest stoppage ever (1994–95), while one is on
+  const meter = document.getElementById('hardballBannerMeter');
+  const longest = [...(data.stoppages ?? [])].sort((a, b) => (b.days ?? 0) - (a.days ?? 0))[0];
+  if (meter && clock?.started && longest?.days) {
+    const pct = Math.min(100, ((clock.days + 1) / longest.days) * 100);
+    meter.innerHTML = `<span class="hb2-meter-bar"><span style="width:${Math.max(1.5, pct).toFixed(1)}%"></span></span>
+      <span class="hb2-meter-text">${clock.days + 1} of ${longest.days} days, the record (${longest.years})</span>`;
+    meter.hidden = false;
+  }
 }
 
 isOffseason().then(on => {
@@ -187,3 +280,15 @@ isHardballProminent().then(on => {
   apply(on);
   if (on) fillBanner().catch(() => { /* keep the static banner text */ });
 });
+
+// Home's Postseason highlight: during October it points at the live
+// bracket instead of last year's champion
+(function postseasonHighlight() {
+  const el = document.querySelector('.ps-highlight');
+  if (!el || new Date().getMonth() !== 9) return;
+  el.querySelector('.ps-highlight-kicker').textContent = 'Postseason · live now';
+  const result = el.querySelector('.ps-highlight-result');
+  const meta = el.querySelector('.ps-highlight-meta');
+  meta.textContent = `Last champions: ${result.textContent}`;
+  result.textContent = 'Bracket, scores and series';
+}());
