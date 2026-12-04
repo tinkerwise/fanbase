@@ -9,7 +9,7 @@
 // plus ballpark, eraRecord and recentDraftClasses, which
 // `npm run refresh-front-office` refreshes from the MLB Stats API.
 import { TEAM_SLUG } from './teamConfig.js';
-import { PROXY } from './config.js';
+import { PROXY, MLB, SEASON } from './config.js';
 import { esc, relativeDate, safeUrl } from './utils.js';
 
 // One small chunk per team, fetched only when a page asks for it
@@ -129,4 +129,35 @@ export async function loadGoogleNews(wrap, query, max = 10) {
   } catch {
     wrap.innerHTML = '<span class="sidebar-msg">News unavailable. Try refreshing.</span>';
   }
+}
+
+// ── Coaching staff ──
+// The third level of a club's leadership, under the manager: MLB's live
+// coaching staff list (/teams/{id}/coaches). The curated files stop at the
+// manager, so this fills in bench, pitching and hitting coaches for any club.
+// Key jobs come first, in this order; everyone else follows.
+const COACH_ORDER = ['bench coach', 'pitching coach', 'hitting coach', 'assistant hitting coach', 'assistant pitching coach', 'bullpen coach', 'first base coach', 'third base coach'];
+const coachCache = new Map();
+
+/** A club's coaches (not the manager): [{ name, job }], key jobs first. [] if unavailable. */
+export function loadCoaches(teamId) {
+  if (!coachCache.has(teamId)) {
+    coachCache.set(teamId, fetch(`${MLB}/teams/${teamId}/coaches?season=${SEASON}`)
+      .then(r => (r.ok ? r.json() : { roster: [] }))
+      .then(data => {
+        const rank = job => {
+          const i = COACH_ORDER.indexOf(job.toLowerCase());
+          return i === -1 ? COACH_ORDER.length : i;
+        };
+        return (data.roster ?? [])
+          .map(c => ({ name: c.person?.fullName, job: String(c.job ?? c.title ?? '') }))
+          .filter(c => c.name && c.job && c.job.toLowerCase() !== 'manager')
+          .sort((a, b) => rank(a.job) - rank(b.job));
+      })
+      .catch(() => {
+        coachCache.delete(teamId);
+        return [];
+      }));
+  }
+  return coachCache.get(teamId);
 }

@@ -1,24 +1,26 @@
 ---
 // The Front Office for the selected team (or the ?view= team), in groups
-// (#40): who runs it (the chain of command), how it's done, its roster and
-// pipeline, its moves and money, and its news. How a front office works is
-// its own page, /front-office/explainer/ (#43); popovers here give short
-// answers and link into it (FoLearnPopovers.astro).
-// The separate Front Office site (frontoffice/) was folded in here (#38):
-// its team pages became this page, its home and league pages became
-// /front-office/league/.
+// (#40): the Roster, Trades, Draft, History, League (and offseason
+// Cleanup) pages up top, then who runs the club (owner → baseball ops →
+// manager → coaching staff), the roster and pipeline, moves and money, and
+// news. Every group is a collapsible section with an icon, like Hardball
+// (collapsibleSections.js remembers which are closed). Track Record and
+// Draft History moved to the History page (/history/).
+// How a front office works is its own page, /front-office/explainer/
+// (#43); popovers here give short answers and link into it
+// (FoLearnPopovers.astro).
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import FrontOfficeWidgets from '../../components/FrontOfficeWidgets.astro';
 import FrontOfficeLinks from '../../components/FrontOfficeLinks.astro';
 import FoLearnPopovers from '../../components/FoLearnPopovers.astro';
+import CollapsibleSection from '../../components/CollapsibleSection.astro';
 import { LEARN_PATH, learnButton } from '../../scripts/foLearn.js';
 
 const base = import.meta.env.BASE_URL;
 // Section tabs: jump links, in page order
 const TABS = [
   ['fo-brass', 'Who Runs It'],
-  ['fo-record', 'Track Record'],
   ['fo-players', 'Roster & Pipeline'],
   ['fo-moves', 'Moves & Money'],
   ['fo-news', 'News'],
@@ -33,73 +35,62 @@ const TABS = [
       <img class="fo-hero-logo" id="foLogo" src={`${base}logo.png`} alt="" width="56" height="56" />
       <div class="fo-hero-text">
         <h1 class="fo-page-title"><span data-team-text="nick">Team</span> Front Office</h1>
-        <p class="fo-page-sub" id="foMeta">The people running the club, their record, and every move, dollar and roster spot.</p>
+        <p class="fo-page-sub" id="foMeta">The people running the club, and every move, dollar and roster spot.</p>
       </div>
     </div>
+
+    <FrontOfficeLinks variant="cards" />
 
     <nav class="fo-tabs" aria-label="Front Office sections">
       {TABS.map(([id, label]) => <a class="fo-tab" href={`#${id}`}>{label}</a>)}
       <a class="fo-tab fo-tab--learn" href={`${base}${LEARN_PATH}`}>Explainer →</a>
-      <a class="fo-tab fo-tab--league" href={`${base}front-office/league/`}>All 30 teams →</a>
+      <button type="button" class="fo-tab fo-tab--toggle" id="foToggleAll">Collapse all</button>
     </nav>
 
-    <section class="fo-section" id="fo-brass" aria-labelledby="foBrassTitle">
-      <div class="fo-section-head">
-        <h2 class="fo-section-title" id="foBrassTitle">Who Runs the Club <span class="fo-section-note" id="foAsOf"></span></h2>
+    <CollapsibleSection id="fo-brass" title="Who Runs the Club" icon="org" noteId="foAsOf" titleId="foBrassTitle">
+      <div class="fo-section-head fo-section-head--inline">
+        <p class="fo-section-lede">From the owner down to the coaches. Each job answers to the one above it.</p>
         <a class="fo-section-link" href={`${base}${LEARN_PATH}`}>New to front offices? Read the explainer →</a>
       </div>
-      <p class="fo-section-lede">From the owner down to the dugout. Each job answers to the one above it.</p>
       <div id="foBrass"><span class="sidebar-msg">Loading…</span></div>
-    </section>
+    </CollapsibleSection>
 
-    <section class="fo-section" id="fo-record" aria-labelledby="foRecordTitle">
-      <h2 class="fo-section-title" id="foRecordTitle">Track Record <span class="fo-section-note" id="foRecordNote"></span></h2>
-      <div id="foRecord"><span class="sidebar-msg">Loading…</span></div>
-    </section>
-
-    <section class="fo-group" id="fo-players" aria-labelledby="foPlayersTitle">
-      <div class="fo-group-head">
-        <h2 class="fo-group-title" id="foPlayersTitle">Roster &amp; Pipeline</h2>
-        <p class="fo-group-sub">The players the front office has to work with: today's roster, who's hurt, and who's coming up. <Fragment set:html={learnButton('development', 'How player development works')} /></p>
-      </div>
+    <CollapsibleSection id="fo-players" title="Roster & Pipeline" icon="roster" titleId="foPlayersTitle">
+      <p class="fo-group-sub">The players the front office has to work with: today's roster, who's hurt, and who's coming up. <Fragment set:html={learnButton('development', 'How player development works')} /></p>
       <div class="fo-widgets">
         <FrontOfficeWidgets only={['roster', 'il']} learn />
       </div>
-      <section class="fo-section" id="fo-drafts" aria-labelledby="foDraftsTitle">
-        <h3 class="fo-section-title" id="foDraftsTitle">Draft History <Fragment set:html={learnButton('scouting')} /> <span class="fo-section-note">top picks from the last five drafts</span></h3>
-        <div id="foDrafts"><span class="sidebar-msg">Loading…</span></div>
-        <a class="widget-link" href={`${base}draft/`}>This year's draft: picks, prospects and news →</a>
-      </section>
-    </section>
+      <a class="widget-link" href={`${base}history/#hi-drafts`}>Draft history: top picks from the last five drafts →</a>
+    </CollapsibleSection>
 
-    <section class="fo-group" id="fo-moves" aria-labelledby="foMovesTitle">
-      <div class="fo-group-head">
-        <h2 class="fo-group-title" id="foMovesTitle">Moves &amp; Money</h2>
-        <p class="fo-group-sub">What the front office does with it: every roster move, and what the club is paying. <Fragment set:html={learnButton('owner', 'Who sets the payroll')} /></p>
-      </div>
+    <CollapsibleSection id="fo-moves" title="Moves & Money" icon="money" titleId="foMovesTitle">
+      <p class="fo-group-sub">What the front office does with it: every roster move, and what the club is paying. <Fragment set:html={learnButton('owner', 'Who sets the payroll')} /></p>
       <div class="fo-widgets">
         <FrontOfficeWidgets only={['transactions', 'contracts']} learn />
       </div>
-    </section>
+    </CollapsibleSection>
 
-    <section class="fo-section" id="fo-news" aria-labelledby="foNewsTitle">
-      <h2 class="fo-section-title" id="foNewsTitle">Front Office News <Fragment set:html={learnButton('calendar')} /></h2>
+    <CollapsibleSection id="fo-news" title="Front Office News" icon="news" titleId="foNewsTitle">
       <div id="foNews"><span class="sidebar-msg">Loading…</span></div>
-    </section>
-
-    <FrontOfficeLinks variant="cards" />
+    </CollapsibleSection>
   </main>
   <FoLearnPopovers />
 </Layout>
 
 <script>
-  // Old links into Front Office 101 (#fo-learn-gm) go to the new page
+  // Old links into Front Office 101 (#fo-learn-gm) go to the new page;
+  // Track Record and Draft History moved to History
   const hash = location.hash;
   if (hash === '#fo-learn' || hash.startsWith('#fo-learn-')) {
     const learn = new URL(`${import.meta.env.BASE_URL}front-office/explainer/`, location.href);
     learn.search = location.search;
     if (hash !== '#fo-learn') learn.hash = hash;
     location.replace(learn.href);
+  } else if (hash === '#fo-record' || hash === '#fo-drafts') {
+    const hist = new URL(`${import.meta.env.BASE_URL}history/`, location.href);
+    hist.search = location.search;
+    hist.hash = hash === '#fo-record' ? '#hi-seasons' : '#hi-drafts';
+    location.replace(hist.href);
   }
 </script>
 
