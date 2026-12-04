@@ -407,6 +407,7 @@
     {
       "date": "2026-05-12",
       "title": "Formal talks open",
+      "banner": "Talks open",
       "detail": "First official bargaining session, in New York. Both sides outline their positions; no proposals yet.",
       "source": {
         "label": "MLB Trade Rumors",
@@ -569,6 +570,7 @@
     {
       "date": "2026-11-30",
       "title": "Scottsdale talks, day 1",
+      "banner": "Last talks",
       "detail": "Nearly three hours on international play and minor economics; no movement on the cap. Players elect their executive subcommittee at the union's annual board meeting.",
       "source": {
         "label": "CBS Sports timeline",

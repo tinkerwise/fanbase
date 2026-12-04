@@ -4680,8 +4680,16 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   .hb2-clock-num { font-size: 1.6rem; }
   .hb2-main { flex: 1 1 0; }
   .hb2-clock { padding: 8px 4px; align-self: flex-start; }
-  .hb2-track { margin: 4px 4px 0; }
-  .hb2-stop-label { font-size: 0.58rem; }
+  /* Six stops on a phone: stack each label as date over name so
+     neighbours don't run into each other */
+  .hb2-track { margin: 4px 4px 0; height: 60px; }
+  .hb2-rail, .hb2-fill { top: 28px; }
+  .hb2-stop { top: 24px; }
+  .hb2-today { top: 20px; }
+  .hb2-stop-label { font-size: 0.58rem; white-space: normal; width: max-content; max-width: 76px; text-align: center; }
+  .hb2-stop-label b { display: block; }
+  .hb2-stop--first .hb2-stop-label { text-align: left; }
+  .hb2-stop--last .hb2-stop-label { text-align: right; }
   .hb2-cta { flex-basis: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
   .hardball-banner-count { text-align: left; max-width: none; }
 }
