@@ -53,8 +53,31 @@ import { TAILGATE_URL, FOOTBALL_ICON } from '../scripts/siblings.js';
     </div>
   </div>
 
-  <!-- Hardball (#20): shown in the offseason or a lockout (season.js) -->
-  <a class="hardball-banner" href={`${import.meta.env.BASE_URL}hardball/`} data-offseason-only>
+  <!-- Hardball lockout desk: replaces the banner while there's a lockout
+       or the CBA has expired (season.js sets <html data-lockout> and fills it) -->
+  <section class="lockout-desk" id="lockoutDesk" data-lockout-only aria-labelledby="lockoutDeskHead">
+    <div class="ld-top">
+      <div class="ld-clock"><span class="ld-k" id="lockoutDeskLabel">Lockout</span><span class="ld-n" id="lockoutDeskDay">–</span><span class="ld-u">day</span></div>
+      <div class="ld-body">
+        <p class="ld-kick">Hardball · MLB labor</p>
+        <h2 class="ld-head" id="lockoutDeskHead">The MLB lockout</h2>
+        <p class="ld-sum" id="lockoutDeskSum"></p>
+        <p class="ld-latest" id="lockoutDeskLatest"></p>
+      </div>
+      <div class="ld-mini"><h3>Where the issues stand</h3><ul id="lockoutDeskIssues"></ul></div>
+    </div>
+    <div class="ld-links">
+      <span class="ld-slim" id="lockoutDeskSlim"></span>
+      <a class="ld-go" href={`${import.meta.env.BASE_URL}hardball/`}>Explore</a>
+      <a href={`${import.meta.env.BASE_URL}hardball/#issues`}>Issues</a>
+      <a href={`${import.meta.env.BASE_URL}hardball/#stakes`}>At Stake</a>
+      <a href={`${import.meta.env.BASE_URL}hardball/#timeline`}>Timeline</a>
+      <button type="button" class="ld-fold" id="lockoutDeskFold" aria-expanded="true" aria-controls="lockoutDesk">Collapse</button>
+    </div>
+  </section>
+
+  <!-- Hardball (#20): shown in the offseason when there's no stoppage (season.js) -->
+  <a class="hardball-banner" href={`${import.meta.env.BASE_URL}hardball/`} data-offseason-only data-lockout-hide>
     <span class="hardball-banner-kicker">Hardball</span>
     <span class="hardball-banner-text" id="hardballBannerText">MLB labor talks: the CBA expires December 1</span>
     <span class="hardball-banner-count" id="hardballBannerCount"></span>

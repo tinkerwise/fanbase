@@ -10,9 +10,10 @@ import './theme.js';
 import { esc, safeUrl, renderNewsThumbCard, cleanFeedText, extractThumbnail, storyByline, mixSources } from './utils.js';
 import { fetchFeedItems } from './feedSources.js';
 import { orgMark } from './orgMarks.js';
-import { loadHardball, nextKeyDate, countdownText, stoppageClock } from './season.js';
+import { loadHardball, nextKeyDate, countdownText, stoppageClock, localDate } from './season.js';
 import { initExplorer } from './hardballExplore.js';
-import { initSections } from './hardballSections.js';
+import { initNav } from './hardballNav.js';
+import { initTake } from './hardballTake.js';
 
 const STATUS = {
   talks: { label: 'Negotiating', tone: 'talks' },
@@ -41,29 +42,23 @@ function sourceLinks(sources = []) {
     .join(' · ');
 }
 
-// The lockout clock (status.since): ticks every second, counting down to
-// the start and then up from it.
 const pad = n => String(n).padStart(2, '0');
-function clockHtml(c) {
-  const units = `${c.days}<small>d</small> ${pad(c.h)}<small>h</small> ${pad(c.m)}<small>m</small> ${pad(c.s)}<small>s</small>`;
-  return c.started
-    ? `<span class="hb-clock-label">${esc(c.label)}: day ${c.days + 1}</span><span class="hb-clock-time">${units}</span>`
-    : `<span class="hb-clock-label">${esc(c.label)} begins in</span><span class="hb-clock-time">${units}</span>`;
-}
-let clockTimer = null;
-function startClock(data) {
-  const el = $('hbClock');
-  if (!el) return;
-  const since = new Date(data.status.since);
-  el.setAttribute('aria-label', `${data.status.code === 'lockout' ? 'Lockout' : 'CBA expired'} since ${since.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET`);
-  const tick = () => {
-    const c = stoppageClock(data);
-    if (c) el.innerHTML = clockHtml(c);
-  };
-  tick();
-  clearInterval(clockTimer);
-  clockTimer = setInterval(tick, 1000);
-}
+
+// Issue names in lists, and a small icon for each
+export const ISSUE_ICONS = {
+  'salary-cap': '<path d="M4 4h16M12 20V9M8 13l4-4 4 4"/>',
+  'revenue-sharing': '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  'free-agency': '<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>',
+  'early-career-pay': '<path d="M12 3v18M16.5 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/>',
+  draft: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+  'luxury-tax': '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  schedule: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  rosters: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+};
+export const GAP = { apart: 'Apart', partial: 'Partial', overlap: 'Overlap', agreed: 'Agreed' };
+export const issueIcon = id => `<svg class="hb2-iic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ISSUE_ICONS[id] ?? '<circle cx="12" cy="12" r="4"/>'}</svg>`;
+const shortName = i => i.short ?? i.title;
+const tick = u => `<span class="hb2-tick" data-tick="${esc(u)}">✓</span>`;
 
 function renderStatus(data) {
   const s = data.status ?? {};
@@ -75,95 +70,255 @@ function renderStatus(data) {
       <span class="hb-badge hb-badge--${meta.tone}">${esc(meta.label)}</span>
       ${next ? `<span class="hb-countdown">${esc(countdownText(next))}</span>` : ''}
     </div>
-    ${clock ? `<div class="hb-clock" id="hbClock" role="timer"></div>` : ''}
-    <h2 class="hb-status-headline">${esc(s.headline ?? '')}</h2>
-    <p class="hb-status-summary">${esc(s.summary ?? '')}</p>
+    <h2 class="hb-status-headline">${esc(s.headline ?? '')}${tick('now:status')}</h2>
+    <p class="hb-status-summary">${esc(s.short ?? s.summary ?? '')}</p>
+    ${s.short ? `<details class="hb2-more" data-unit="now:summary"><summary>Read the full summary${tick('now:summary')}</summary>
+      <p class="hb-status-summary">${esc(s.summary ?? '')}</p></details>` : ''}
     <p class="hb-status-meta">As of ${esc(formatDate(s.asOf ?? data.lastUpdated))}${s.sources?.length ? ` · ${sourceLinks(s.sources)}` : ''}</p>`;
+  $('hbStatus').dataset.unit = 'now:status';
+  $('hbStatus').toggleAttribute('data-unit-auto', true);
+  const stopped = ['lockout', 'expired'].includes(s.code);
+  $('hbFrozen').innerHTML = stopped ? [
+    ['Frozen', 'Signings and trades of major-league players'],
+    ['Still on', 'Minor leagues (their own agreement)'],
+    ['Next session', s.nextSession ?? 'Not announced'],
+    ['Updated', formatDate(data.lastUpdated)],
+  ].map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join('') : '';
 }
 
 function renderSide(key, side, party) {
   return `<div class="hb-side hb-side--${key}">
     <div class="hb-side-name hb-side-name--mark" title="${esc(party?.full ?? '')}">${orgMark(key, { size: 'md' }) || esc(party?.name ?? key.toUpperCase())}</div>
-    <p class="hb-side-position">${esc(side?.position ?? 'No position reported yet.')}</p>
-    ${side?.date ? `<p class="hb-side-source">Reported ${esc(formatDate(side.date))}${side.sources?.length ? ` · ${sourceLinks(side.sources)}` : ''}</p>` : ''}
+    <p class="hb2-side-short">${esc(side?.short ?? side?.position ?? 'No position reported yet.')}</p>
+    ${side?.short ? `<details class="hb2-more hb2-more--sm"><summary>Full position</summary>
+      <p class="hb-side-position">${esc(side.position)}</p>
+      ${side?.date ? `<p class="hb-side-source">Reported ${esc(formatDate(side.date))}${side.sources?.length ? ` · ${sourceLinks(side.sources)}` : ''}</p>` : ''}
+    </details>` : ''}
   </div>`;
 }
 
+// The Issues: folding rows, biggest first (the order in hardball.json),
+// with a filter by how far apart the sides are and a "furthest apart" sort
 function renderIssues(data) {
-  $('hbIssues').innerHTML = (data.issues ?? []).map(issue => `
-    <article class="hb-issue" id="issue-${esc(issue.id)}">
-      <header class="hb-issue-head">
-        <h3 class="hb-issue-title">${esc(issue.title)}</h3>
-        ${issue.status && issue.status !== 'open' ? `<span class="hb-issue-status">${esc(issue.status === 'agreed' ? 'Agreed' : issue.status)}</span>` : ''}
-      </header>
-      <p class="hb-issue-summary">${esc(issue.summary ?? '')}</p>
-      <div class="hb-sides">
-        ${renderSide('mlb', issue.mlb, data.parties?.mlb)}
-        ${renderSide('mlbpa', issue.mlbpa, data.parties?.mlbpa)}
+  const issues = data.issues ?? [];
+  $('hbIssues').innerHTML = issues.map(issue => `
+    <article class="hb2-issue" id="issue-${esc(issue.id)}" data-gap="${esc(issue.gap ?? '')}" data-unit="issues:${esc(issue.id)}">
+      <button type="button" class="hb2-issue-btn" aria-expanded="false" aria-controls="issue-${esc(issue.id)}-b">
+        <span class="hb2-issue-t">${issueIcon(issue.id)}${esc(issue.title)}${tick(`issues:${issue.id}`)}</span>
+        ${issue.tiedToCap ? '<span class="hb2-capflag">MLB: tied to a cap</span>' : '<span></span>'}
+        ${issue.gap ? `<span class="hb2-pill hb2-g-${esc(issue.gap)}">${esc(GAP[issue.gap] ?? issue.gap)}</span>` : '<span></span>'}
+        <span class="hb2-issue-s">${esc(issue.summary ?? '')}</span>
+      </button>
+      <div class="hb2-issue-b" id="issue-${esc(issue.id)}-b" hidden>
+        <div class="hb-sides">
+          ${renderSide('mlb', issue.mlb, data.parties?.mlb)}
+          ${renderSide('mlbpa', issue.mlbpa, data.parties?.mlbpa)}
+        </div>
+        <div class="hb-issue-args" data-issue="${esc(issue.id)}"></div>
       </div>
-      <div class="hb-issue-args" data-issue="${esc(issue.id)}"></div>
     </article>`).join('');
+  const gaps = [...new Set(issues.map(i => i.gap).filter(Boolean))];
+  const order = ['apart', 'partial', 'overlap', 'agreed'];
+  $('hbIssueFilter').innerHTML = [['all', 'All'], ...order.filter(g => gaps.includes(g)).map(g => [g, GAP[g]])]
+    .map(([g, l]) => `<button type="button" class="hb2-chip" data-filter="${g}" aria-pressed="${g === 'all'}">${esc(l)}</button>`).join('');
+  $('hbIssueFilter').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    $('hbIssueFilter').querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.hb2-issue').forEach(el => { el.hidden = b.dataset.filter !== 'all' && el.dataset.gap !== b.dataset.filter; });
+  });
+  document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const ids = issues.map(i => i.id);
+    const sorted = b.dataset.sort === 'gap'
+      ? [...issues].sort((a, c) => order.indexOf(a.gap) - order.indexOf(c.gap) || ids.indexOf(a.id) - ids.indexOf(c.id))
+      : issues;
+    sorted.forEach(i => $('hbIssues').appendChild($(`issue-${i.id}`)));
+  }));
+  $('hbIssues').addEventListener('click', e => {
+    const b = e.target.closest('.hb2-issue-btn');
+    if (b) openIssue(b.closest('.hb2-issue'), b.getAttribute('aria-expanded') !== 'true');
+  });
+  $('hbRailIssues').innerHTML = issues.map(i => `<li><a href="#issue-${esc(i.id)}">${issueIcon(i.id)}<span>${esc(shortName(i))}</span></a></li>`).join('');
 }
 
-// Timeline: the latest few events and anything upcoming stay open; the
-// rest collapse under "Earlier" so the page doesn't scroll forever.
-const TIMELINE_RECENT = 4;
-function renderTimeline(data) {
+export function openIssue(el, open = true) {
+  if (!el) return;
+  const b = el.querySelector('.hb2-issue-btn');
+  b.setAttribute('aria-expanded', String(open));
+  el.querySelector('.hb2-issue-b').hidden = !open;
+  if (open) el.dispatchEvent(new CustomEvent('hb:read', { bubbles: true, detail: el.dataset.unit }));
+}
+
+// At a glance: the stoppage clock, the next pressure points, the issue
+// line score. Desktop shows it in the right rail; narrower screens above
+// the chapters.
+function renderGlance(data) {
+  const clock = stoppageClock(data);
   const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const items = [...(data.timeline ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  const row = t => {
-    const upcoming = t.date > today;
-    // A key date that moved or was called off says so (key-dates.json, #42)
-    const tag = t.note ? `<span class="hb-event-tag hb-event-tag--note">${esc(t.note)}</span>` : (upcoming ? '<span class="hb-event-tag">Upcoming</span>' : '');
-    return `<li class="hb-event${upcoming ? ' hb-event--upcoming' : ''}${t.key ? ' hb-event--key' : ''}${t.off ? ' hb-event--off' : ''}">
-      <time class="hb-event-date" datetime="${esc(t.date)}">${esc(formatDate(t.date))}</time>
-      <div class="hb-event-body">
-        <span class="hb-event-title">${esc(t.title)}${tag ? ` ${tag}` : ''}</span>
-        ${t.detail ? `<span class="hb-event-detail">${esc(t.detail)}</span>` : ''}
-        ${t.source && safeUrl(t.source.url) ? `<a class="hb-event-source" href="${esc(safeUrl(t.source.url))}" target="_blank" rel="noopener">${esc(t.source.label)}</a>` : ''}
-      </div>
-    </li>`;
+  const stages = (data.ripple?.stages ?? []).filter(s => new Date(`${s.date}T00:00:00-05:00`) > now);
+  const keys = (data.timeline ?? []).filter(t => t.key && !t.off && new Date(`${t.date}T12:00:00`) > now);
+  const points = stages.length
+    ? stages.map(s => [s.title, s.label])
+    : keys.slice(0, 3).map(k => [k.title, formatDate(k.date, { year: false })]);
+  const html = `
+    ${clock ? `<div class="hb2-card hb2-clockcard"><div class="hb-clock" data-clock role="timer"></div></div>` : ''}
+    ${points.length ? `<div class="hb2-card"><h3 class="hb2-card-h">Next pressure points</h3>${points.map(([t, d]) => `<div class="hb2-row"><span>${esc(t)}</span><span>${esc(d)}</span></div>`).join('')}</div>` : ''}
+    <div class="hb2-card"><h3 class="hb2-card-h">Where the issues stand</h3><div class="hb2-ls">${(data.issues ?? []).map(i => `
+      <a href="#issue-${esc(i.id)}">${issueIcon(i.id)}<span>${esc(shortName(i))}</span><em class="hb2-g-${esc(i.gap ?? '')}">${esc(GAP[i.gap] ?? '')}</em></a>`).join('')}</div></div>`;
+  $('hbGlance').innerHTML = html;
+  $('hbGlanceTop').innerHTML = html;
+}
+
+// The lockout clock (status.since) in every glance card: day count big,
+// the running time under it
+let clockTimer = null;
+function startClock(data) {
+  const els = document.querySelectorAll('[data-clock]');
+  if (!els.length) return;
+  const since = new Date(data.status.since);
+  const label = `${data.status.code === 'lockout' ? 'Lockout' : 'CBA expired'} since ${since.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET`;
+  const tick = () => {
+    const c = stoppageClock(data);
+    if (!c) return;
+    const units = `${c.days}<small>d</small> ${pad(c.h)}<small>h</small> ${pad(c.m)}<small>m</small> ${pad(c.s)}<small>s</small>`;
+    const html = c.started
+      ? `<span class="hb-clock-label">${esc(c.label)}</span><span class="hb2-day">Day ${c.days + 1}</span><span class="hb-clock-time">${units}</span>`
+      : `<span class="hb-clock-label">${esc(c.label)} begins in</span><span class="hb-clock-time">${units}</span>`;
+    els.forEach(el => { el.innerHTML = html; el.setAttribute('aria-label', label); });
   };
-  const past = items.filter(t => t.date <= today);
-  const upcoming = items.filter(t => t.date > today).slice(0, 3);
-  const earlier = past.slice(0, Math.max(0, past.length - TIMELINE_RECENT));
-  const recent = past.slice(-TIMELINE_RECENT);
-  $('hbTimeline').innerHTML = `
-    ${earlier.length ? `<details class="hb-timeline-earlier">
-      <summary>Earlier: ${earlier.length} events since ${esc(formatDate(earlier[0].date))}</summary>
-      <ol class="hb-timeline hb-timeline--compact">${earlier.map(row).join('')}</ol>
-    </details>` : ''}
-    <ol class="hb-timeline hb-timeline--compact">${recent.map(row).join('')}${upcoming.map(row).join('')}</ol>`;
+  tick();
+  clearInterval(clockTimer);
+  clockTimer = setInterval(tick, 1000);
 }
 
-// The three most recent developments, for "Where things stand"
-function renderLatest(data) {
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const items = [...(data.timeline ?? [])].filter(t => t.date <= today && !t.key).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  $('hbLatest').innerHTML = items.map(t => `
-    <li class="hb-event">
-      <time class="hb-event-date" datetime="${esc(t.date)}">${esc(formatDate(t.date))}</time>
-      <div class="hb-event-body">
-        <span class="hb-event-title">${esc(t.title)}</span>
-        ${t.detail ? `<span class="hb-event-detail">${esc(t.detail)}</span>` : ''}
-        ${t.source && safeUrl(t.source.url) ? `<a class="hb-event-source" href="${esc(safeUrl(t.source.url))}" target="_blank" rel="noopener">${esc(t.source.label)}</a>` : ''}
-      </div>
-    </li>`).join('') + `<li class="hb-latest-more"><a href="#timeline">Full timeline and news →</a></li>`;
+// Timeline: one horizontal line of dots (wrapping into rows), oldest to
+// newest, upcoming key dates hollow. Each dot is a button; hovering,
+// focusing or tapping opens a popover with the full entry and source.
+const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const shortDate = iso => `${MON[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
+const shortTitle = t => {
+  if (t.short) return t.short;
+  const s = t.title.split(/[;:]/)[0].trim();
+  if (s.length <= 26) return s;
+  let o = '';
+  for (const w of s.split(' ')) { if (`${o} ${w}`.trim().length > 24) break; o = `${o} ${w}`.trim(); }
+  return `${o}…`;
+};
+function renderTimeline(data) {
+  const el = $('hbTimeline');
+  const today = localDate();
+  const items = [...(data.timeline ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+  const draw = () => {
+    const W = el.clientWidth;
+    if (!W) return;
+    const maxPer = Math.max(3, Math.floor((W - 40) / 96));
+    const rows = Math.ceil(items.length / maxPer);
+    const per = Math.ceil(items.length / rows);
+    const lw = Math.min(130, W / per - 10);
+    const pad0 = lw / 2 + 2;
+    const step = per > 1 ? (W - 2 * pad0) / (per - 1) : 0;
+    let prevYear = '';
+    let k = 0;
+    const out = [];
+    for (let r = 0; r < items.length; r += per) {
+      out.push(`<div class="hb2-ht-row">${items.slice(r, r + per).map((it, j) => {
+        const x = pad0 + j * step;
+        const y = it.date.slice(0, 4);
+        const yy = y !== prevYear ? `, ${y}` : '';
+        prevYear = y;
+        const cls = [it.date > today ? 'up' : '', /lockout/i.test(it.title) ? 'key' : '', it.off ? 'off' : ''].filter(Boolean).join(' ');
+        return `<button type="button" class="hb2-dot ${cls}" style="left:${x}px" data-k="${k++}" aria-expanded="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
+          <span class="hb2-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}</span>`;
+      }).join('')}</div>`);
+    }
+    el.innerHTML = `${out.join('')}<div class="hb2-pop" hidden role="dialog"></div>`;
+    wireDots(el, items, W, today);
+  };
+  draw();
+  new ResizeObserver(() => draw()).observe(el);
 }
+function wireDots(el, items, W, today) {
+  const pop = el.querySelector('.hb2-pop');
+  const dots = [...el.querySelectorAll('.hb2-dot')];
+  const rows = [...el.querySelectorAll('.hb2-ht-row')];
+  let pinned = null;
+  const show = (b, pin) => {
+    const it = items[Number(b.dataset.k)];
+    dots.forEach(d => d.setAttribute('aria-expanded', String(d === b)));
+    const tag = it.note ? ` <span class="hb-event-tag hb-event-tag--note">${esc(it.note)}</span>` : (it.date > today ? ' <span class="hb-event-tag">Upcoming</span>' : '');
+    pop.innerHTML = `<time>${esc(formatDate(it.date))}</time><b>${esc(it.title)}${tag}</b>${it.detail ? `<p>${esc(it.detail)}</p>` : ''}${it.source && safeUrl(it.source.url) ? `<a href="${esc(safeUrl(it.source.url))}" target="_blank" rel="noopener">${esc(it.source.label)}</a>` : ''}`;
+    pop.hidden = false;
+    const row = b.parentElement;
+    const last = row === rows[rows.length - 1] && rows.length > 1;
+    pop.style.left = `${Math.min(Math.max(b.offsetLeft - pop.offsetWidth / 2, 0), W - pop.offsetWidth)}px`;
+    pop.style.top = `${last ? row.offsetTop - pop.offsetHeight + 2 : row.offsetTop + 92}px`;
+    if (pin) pinned = b;
+  };
+  const hide = () => {
+    if (pinned) return;
+    pop.hidden = true;
+    dots.forEach(d => d.setAttribute('aria-expanded', 'false'));
+  };
+  dots.forEach((b, i) => {
+    b.addEventListener('mouseenter', () => { if (!pinned) show(b); });
+    b.addEventListener('mouseleave', () => setTimeout(() => { if (!pop.matches(':hover')) hide(); }, 120));
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', () => { if (pinned === b) { pinned = null; hide(); } else { pinned = null; show(b, true); } });
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); dots[(i + d + dots.length) % dots.length].focus(); }
+      if (e.key === 'Escape') { pinned = null; hide(); b.blur(); }
+    });
+  });
+  pop.addEventListener('mouseleave', hide);
+  el.unpin = () => { pinned = null; hide(); };
+}
+document.addEventListener('click', e => {
+  const el = $('hbTimeline');
+  if (el?.unpin && !el.contains(e.target)) el.unpin();
+});
 
 function renderExplainer(data) {
   const refs = data.refs ?? {};
-  $('hbExplainer').innerHTML = (data.explainer ?? []).map(e => {
+  $('hbExplainer').innerHTML = (data.explainer ?? []).map((e, n) => {
     const src = sourceLinks((e.sources ?? []).map(k => refs[k]).filter(Boolean));
     return `
-    <details class="hb-faq">
-      <summary>${esc(e.q)}</summary>
+    <details class="hb-faq" data-unit="basics:faq${n}">
+      <summary>${esc(e.q)}${tick(`basics:faq${n}`)}</summary>
       <p>${esc(e.a)}</p>
       ${src ? `<p class="hb-faq-src">Source: ${src}</p>` : ''}
     </details>`;
   }).join('');
+  $('hbFaqFilter')?.addEventListener('input', ev => {
+    const q = ev.target.value.trim().toLowerCase();
+    $('hbExplainer').querySelectorAll('.hb-faq').forEach(d => {
+      const m = !q || d.textContent.toLowerCase().includes(q);
+      d.hidden = !m;
+    });
+  });
+}
+
+// One Socratic question per chapter (data.think), and each chapter's
+// one-line summary for when it's folded
+function renderChapterText(data) {
+  document.querySelectorAll('[data-think]').forEach(p => {
+    const q = data.think?.[p.dataset.think];
+    if (q) { p.innerHTML = `<b>Think</b><span>${esc(q)}</span>`; p.hidden = false; }
+  });
+  const issues = data.issues ?? [];
+  const apart = issues.filter(i => i.gap === 'apart').length;
+  const clock = stoppageClock(data);
+  const sub = {
+    now: clock?.started ? `Day ${clock.days + 1} of the ${clock.label === 'Lockout' ? 'lockout' : 'stoppage'}. ${data.status?.nextSession ? `Next session: ${data.status.nextSession.toLowerCase()}.` : ''}` : (data.status?.headline ?? ''),
+    issues: `${issues.length} issues: ${apart} apart, ${issues.length - apart} with some movement. Plus who's saying what.`,
+    numbers: 'Payrolls against the proposed cap and floor, what players make, and the 50-50 question.',
+    stakes: 'When pressure builds, and every work stoppage since 1972.',
+    basics: `How a player's pay works, and ${data.explainer?.length ?? 0} plain-English answers.`,
+    take: `${data.take?.length ?? 0} statements, where your answers lean, and the case you may not have heard.`,
+    timeline: `${data.timeline?.length ?? 0} moments from the 2021 lockout to what's next.`,
+  };
+  document.querySelectorAll('[data-sub]').forEach(s => { s.textContent = sub[s.dataset.sub] ?? ''; });
 }
 
 // X posts with video (data.videos), each embedded with X's own widget in
@@ -256,20 +411,18 @@ async function init() {
     data = await loadHardball();
   } catch {
     $('hbStatus').innerHTML = '<span class="sidebar-msg">Hardball is unavailable right now.</span>';
-    initSections();
+    initNav();
     return;
   }
-  renderStatus(data);
+  const parts = [renderStatus, renderIssues, renderGlance, renderExplainer, renderChapterText, renderVideos, renderFootnote, initExplorer, initTake];
+  for (const part of parts) {
+    try { part(data); } catch (err) { console.error('Hardball:', part.name, err); }
+  }
   if (stoppageClock(data)) startClock(data);
-  renderIssues(data);
-  renderLatest(data);
-  renderTimeline(data);
-  renderVideos(data);
-  renderExplainer(data);
-  renderFootnote(data);
-  initExplorer(data);
-  const sections = initSections();
-  sections.reveal(location.hash);
+  const nav = initNav();
+  // The timeline measures its width, so draw it once its chapter can show
+  try { renderTimeline(data); } catch (err) { console.error('Hardball: timeline', err); }
+  nav.reveal(location.hash);
   loadNews(data);
 }
 

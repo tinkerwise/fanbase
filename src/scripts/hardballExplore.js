@@ -1,8 +1,7 @@
 // ── Hardball interactive parts (#20) ──────────────────────────────
 // Renders the interactive sections of the one-page Hardball explainer:
 // career stages, the arguments under each issue, the numbers (payrolls,
-// player pay, revenue split), voices, what it costs, and "where do you
-// land?". Everything comes from public/hardball.json, passed in by
+// player pay, revenue split), voices and what it costs. Everything comes from public/hardball.json, passed in by
 // hardball.js. Each side's positions live only in data.issues; career
 // stages, priorities and arguments point at issues by id. Every figure
 // is sourced (data.refs) and labeled for confidence. Plain HTML/SVG charts.
@@ -11,7 +10,6 @@ import { PICKED_TEAM_ID } from './config.js';
 import { orgMark } from './orgMarks.js';
 
 const $ = id => document.getElementById(id);
-const PRIS_KEY = 'fb_hx_priorities';
 const SIDE = { mlb: 'MLB', mlbpa: 'MLBPA', neutral: 'Independent', both: 'Both', agent: 'Player agent' };
 const CONF_LABEL = { confirmed: 'Confirmed', method: 'Method varies', party: 'Party source', disputed: 'Disputed', single: 'One source' };
 
@@ -41,14 +39,6 @@ function segmented(el, attr, onPick) {
     el.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
     onPick(b.dataset[attr]);
   });
-}
-
-function store(key, value) {
-  try {
-    if (value === undefined) return JSON.parse(localStorage.getItem(key) ?? 'null');
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch { /* storage blocked: picks just won't persist */ }
-  return null;
 }
 
 function renderLegend() {
@@ -162,14 +152,20 @@ function renderRipple(id) {
 function wireRipple() {
   const R = D.ripple;
   $('hxRippleIntro').textContent = R.intro;
-  $('hxRippleSteps').innerHTML = R.stages.map(s => `<button type="button" role="tab" data-stage="${esc(s.id)}" aria-selected="false">${esc(s.label)}</button>`).join('');
+  $('hxRippleSteps').innerHTML = R.stages.map(s => `<button type="button" role="tab" data-stage="${esc(s.id)}" aria-selected="false">${esc(s.label)}<span class="hb2-tick" data-tick="stakes:${esc(s.id)}">✓</span></button>`).join('');
   // Open on the latest milestone already reached
   const now = new Date();
   const current = [...R.stages].reverse().find(s => now >= new Date(`${s.date}T00:00:00-05:00`)) ?? R.stages[0];
   renderRipple(current.id);
+  // Read marks (hardballNav.js): the stage it opens on counts once the
+  // chapter is opened; others when picked
+  $('hx-ripple').dataset.unit = `stakes:${current.id}`;
+  $('hx-ripple').toggleAttribute('data-unit-auto', true);
   $('hxRippleSteps').addEventListener('click', e => {
     const b = e.target.closest('button');
-    if (b) renderRipple(b.dataset.stage);
+    if (!b) return;
+    renderRipple(b.dataset.stage);
+    b.dispatchEvent(new CustomEvent('hb:read', { bubbles: true, detail: `stakes:${b.dataset.stage}` }));
   });
 }
 
@@ -366,56 +362,12 @@ function renderHistory() {
     <p class="hx-note"><span class="hx-sw hx-hist-bar--strike"></span> Strike (players stop work) <span class="hx-sw hx-hist-bar--lockout"></span> Lockout (owners shut players out)</p>`;
 }
 
-// ── Your view ─────────────────────────────────────────────────────
-function sidesFor(mlb, mlbpa) {
-  return `<div class="hb-sides">
-        <div class="hb-side hb-side--mlb"><div class="hb-side-name hb-side-name--mark">${orgMark('mlb', { size: 'md' })}</div><p class="hb-side-position">${esc(mlb ?? 'No position reported yet.')}</p></div>
-        <div class="hb-side hb-side--mlbpa"><div class="hb-side-name hb-side-name--mark">${orgMark('mlbpa', { size: 'md' })}</div><p class="hb-side-position">${esc(mlbpa ?? 'No position reported yet.')}</p></div>
-      </div>`;
-}
-
-function renderView(picked) {
-  $('hxPris').innerHTML = D.priorities.map(p => {
-    const rank = picked.indexOf(p.id);
-    return `<button type="button" class="hx-pri" data-id="${esc(p.id)}" aria-pressed="${rank >= 0}">${rank >= 0 ? `<b>${rank + 1}</b> ` : ''}${esc(p.label)}</button>`;
-  }).join('');
-  if (!picked.length) {
-    $('hxView').innerHTML = '<p class="hx-note">Pick a priority above to compare the two sides on it.</p>';
-    return;
-  }
-  $('hxView').innerHTML = picked.map((id, i) => {
-    const p = D.priorities.find(x => x.id === id);
-    if (!p) return '';
-    const issues = (p.issues ?? []).map(iid => D.issues.find(x => x.id === iid)).filter(Boolean);
-    const body = issues.length
-      ? issues.map(is => `<div class="hx-pick-issue"><h4>${issueLink(is.id)}</h4>${sidesFor(is.mlb?.position, is.mlbpa?.position)}</div>`).join('')
-      : sidesFor(p.mlb, p.mlbpa);
-    return `<article class="hx-pick">
-      <h3><b>${i + 1}</b> ${esc(p.label)}</h3>
-      ${body}
-      <p class="hx-tradeoff"><strong>The tradeoff:</strong> ${esc(p.tradeoff)}</p>
-    </article>`;
-  }).join('') + `<p class="hx-note">Neither plan is final, and each side's offer is a package: many MLB items depend on a cap being accepted. Positions are the same ones shown under "What each side wants," updated as they change.</p>`;
-}
-
-function wireView() {
-  let picked = (store(PRIS_KEY) ?? []).filter(id => D.priorities.some(p => p.id === id));
-  renderView(picked);
-  $('hxPris').addEventListener('click', e => {
-    const b = e.target.closest('.hx-pri');
-    if (!b) return;
-    const id = b.dataset.id;
-    picked = picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id].slice(-3);
-    store(PRIS_KEY, picked);
-    renderView(picked);
-  });
-  $('hxCheck').innerHTML = D.checkIt.map(c => `<li>${esc(c)}</li>`).join('');
-}
+// Your view moved to Your Take (hardballTake.js), Dec 2026
 
 // ── Init (called by hardball.js with the loaded hardball.json) ────
 export function initExplorer(data) {
   D = data;
-  const parts = [renderLegend, wireCareer, renderArgs, wireVoices, wireRipple, wirePayroll, renderSalaries, renderSplit, renderHistory, wireView];
+  const parts = [renderLegend, wireCareer, renderArgs, wireVoices, wireRipple, wirePayroll, renderSalaries, renderSplit, renderHistory];
   // One broken part shouldn't take the rest of the page down
   for (const part of parts) {
     try { part(); } catch (err) { console.error('Hardball:', part.name, err); }

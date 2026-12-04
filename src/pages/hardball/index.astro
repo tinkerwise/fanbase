@@ -2,174 +2,205 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 
-// One page for everything Hardball, in the order a newcomer learns it.
-// Every section can be collapsed (hardballSections.js remembers which).
-const SECTIONS = [
-  { id: 'now', title: 'Where things stand' },
-  { id: 'how', title: 'How it works' },
-  { id: 'sides', title: 'What each side wants' },
-  { id: 'numbers', title: 'The numbers' },
-  { id: 'voices', title: 'Voices' },
-  { id: 'costs', title: 'What it costs' },
-  { id: 'view', title: 'Where do you land?' },
-  { id: 'timeline', title: 'Timeline and news' },
+// Hardball as a scorebook (Dec 2026 redesign): a chapter rail on the
+// left, folding chapters in the middle, an "at a glance" rail on the
+// right. Phones get a row of chapter chips and the glance cards above the
+// chapters. Folding, scrollspy and read marks: hardballNav.js. Every
+// chapter starts folded except Current Status; old anchors (#sides,
+// #costs, #how, #view, #voices) are redirected there.
+const CHAPTERS = [
+  { id: 'now', title: 'Current Status', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { id: 'issues', title: 'The Issues', icon: '<path d="M4 6h16M4 12h16M4 18h10"/>' },
+  { id: 'numbers', title: 'The Numbers', icon: '<path d="M5 20V10M12 20V4M19 20v-7"/>' },
+  { id: 'stakes', title: 'At Stake', icon: '<path d="M12 3 2 21h20z"/><path d="M12 10v5"/>' },
+  { id: 'basics', title: 'The Basics', icon: '<path d="M4 5h11a4 4 0 0 1 4 4v10H8a4 4 0 0 1-4-4z"/>' },
+  { id: 'take', title: 'Your Take', icon: '<path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/>' },
+  { id: 'timeline', title: 'Timeline', icon: '<path d="M12 3v18M7 7h5M12 12h5M7 17h5"/>' },
 ];
+const icon = (paths: string, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const chev = '<path d="m6 9 6 6 6-6"/>';
 ---
 
 <Layout title="Hardball | Fanbase">
   <PageHeader current="Hardball" />
 
-  <main class="hb-page hx-page">
-    <header class="hb-head">
-      <p class="hb-kicker">MLB labor and the CBA</p>
-      <h1 class="hb-title">Hardball</h1>
-      <p class="hb-lede">The owners have locked out the players in a fight over a salary cap. Here's where things stand, how the system works, what each side wants and why, and what's at stake, with every figure sourced so you can make up your own mind. Fanbase doesn't take a side.</p>
-    </header>
-
-    <nav class="hb-jump" id="hbJump" aria-label="Sections">
-      {SECTIONS.map(s => <a href={`#${s.id}`} data-sec={s.id}>{s.title}</a>)}
-      <button type="button" class="hb-jump-toggle" id="hbToggleAll">Collapse all</button>
+  <main class="hb2 hx-page" id="hbMain">
+    <nav class="hb2-rail" aria-label="Hardball chapters">
+      <h2 class="hb2-rail-h">Chapters</h2>
+      <ol class="hb2-rail-list">
+        {CHAPTERS.map(c => (
+          <li><a href={`#${c.id}`} data-ch={c.id}><Fragment set:html={icon(c.icon, 18)} /><span>{c.title}</span><span class="hb2-prog" data-prog={c.id}></span></a></li>
+        ))}
+      </ol>
+      <div class="hb2-tools">
+        <button type="button" class="hb2-chip" id="hbExpandAll">Expand all</button>
+        <button type="button" class="hb2-chip" id="hbCollapseAll">Collapse all</button>
+      </div>
+      <button type="button" class="hb2-clear" id="hbClearRead">Clear read marks</button>
+      <h2 class="hb2-rail-h">Jump to an issue</h2>
+      <ol class="hb2-rail-issues" id="hbRailIssues"></ol>
     </nav>
 
-    <!-- 1. Where things stand -->
-    <section class="hb-sec" id="now" aria-labelledby="now-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="now-body" id="now-h">Where things stand</button></h2>
-      <div class="hb-sec-body" id="now-body">
-        <div class="hb-status" id="hbStatus" aria-live="polite"><span class="sidebar-msg">Loading…</span></div>
-        <div class="hx-legend" id="hxLegend"></div>
-        <h3 class="hx-subhead">Latest developments</h3>
-        <ol class="hb-timeline hb-timeline--compact" id="hbLatest"></ol>
-        <div id="hxLockoutArg"></div>
-      </div>
-    </section>
+    <div class="hb2-main">
+      <nav class="hb2-chips" aria-label="Chapters">
+        {CHAPTERS.map(c => (<a class="hb2-chip" href={`#${c.id}`} data-ch={c.id}>{c.title}<span class="hb2-tick" data-chk={c.id} aria-hidden="true">✓</span></a>))}
+      </nav>
+      <header class="hb2-head">
+        <p class="hb2-kicker">MLB labor and the CBA</p>
+        <h1 class="hb2-title">Hardball</h1>
+        <p class="hb2-lede">The owners have locked out the players in a fight over a salary cap. Every figure here is sourced so you can make up your own mind. Fanbase doesn't take a side.</p>
+      </header>
 
-    <!-- 2. How it works -->
-    <section class="hb-sec" id="how" aria-labelledby="how-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="how-body" id="how-h">How it works</button></h2>
-      <div class="hb-sec-body" id="how-body">
-        <p class="hb-section-sub">How a player's pay works today, stage by stage. Tap a stage; each one links to what the two sides propose.</p>
-        <ol class="hx-career" id="hxCareer"></ol>
-        <div class="hb-video" data-video-section="how" hidden></div>
-        <h3 class="hx-subhead">The basics</h3>
-        <div class="hb-explainer" id="hbExplainer"></div>
-      </div>
-    </section>
+      <div class="hb2-glance hb2-glance--top" id="hbGlanceTop" aria-label="At a glance"></div>
 
-    <!-- 3. What each side wants -->
-    <section class="hb-sec" id="sides" aria-labelledby="sides-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="sides-body" id="sides-h">What each side wants</button></h2>
-      <div class="hb-sec-body" id="sides-body">
-        <p class="hb-section-sub">Each side's position on every issue as it stated or proposed it, dated and sourced. Open "The arguments" under an issue for each side's case and the evidence for and against it.</p>
-        <div class="hb-video" data-video-section="sides" hidden></div>
-        <div class="hb-issues" id="hbIssues"></div>
-      </div>
-    </section>
+      {CHAPTERS.map((c, i) => (
+        <section class="hb2-ch" id={c.id} aria-labelledby={`${c.id}-h`}>
+          <h2 class="hb2-ch-title">
+            <button type="button" class="hb2-ch-btn" id={`${c.id}-h`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${c.id}-body`}>
+              <span class="hb2-ch-ic"><Fragment set:html={icon(c.icon)} /></span>
+              <span class="hb2-ch-t">{c.title}<span class="hb2-hp" data-hp={c.id}></span></span>
+              <span class="hb2-ch-s" data-sub={c.id}></span>
+              <span class="hb2-ch-chev"><Fragment set:html={icon(chev)} /></span>
+            </button>
+          </h2>
+          <div class="hb2-ch-body" id={`${c.id}-body`} hidden={i !== 0}>
+            <p class="hb2-think" data-think={c.id} hidden></p>
 
-    <!-- 4. The numbers -->
-    <section class="hb-sec" id="numbers" aria-labelledby="numbers-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="numbers-body" id="numbers-h">The numbers</button></h2>
-      <div class="hb-sec-body" id="numbers-body">
-        <div id="hx-payroll">
-          <h3 class="hx-subhead hx-subhead--lg">Team payrolls vs. a cap and floor</h3>
-          <p class="hb-section-sub">2026 payrolls with each proposal drawn on top. Teams past a line would have to cut or add payroll.</p>
-          <div class="hx-controls">
-            <div class="hx-seg" role="tablist" id="hxLines">
-              <button type="button" role="tab" data-line="tax2026" aria-selected="false">Today's tax line</button>
-              <button type="button" role="tab" data-line="mlb2027" aria-selected="false">MLB, May</button>
-              <button type="button" role="tab" data-line="mlb2028" aria-selected="true">MLB, Nov. 3</button>
-            </div>
-            <label class="hx-select">Sort
-              <select id="hxSort">
-                <option value="payroll">Payroll</option>
-                <option value="wins">2026 wins</option>
-              </select>
-            </label>
+            {c.id === 'now' && (
+              <Fragment>
+                <div class="hb-status" id="hbStatus" aria-live="polite"><span class="sidebar-msg">Loading…</span></div>
+                <div class="hb2-frozen" id="hbFrozen"></div>
+                <div id="hxLockoutArg"></div>
+                <details class="hb2-more" data-unit="now:legend"><summary>How solid is each figure?<span class="hb2-tick" data-tick="now:legend">✓</span></summary><div class="hx-legend" id="hxLegend"></div></details>
+              </Fragment>
+            )}
+
+            {c.id === 'issues' && (
+              <Fragment>
+                <p class="hb-section-sub">Each side's position as it stated or proposed it, dated and sourced. Labels mark how far apart the two offers are. Open an issue for the full positions and each side's case.</p>
+                <div class="hb2-filters">
+                  <div class="hb2-group" role="group" aria-label="Filter issues" id="hbIssueFilter"></div>
+                  <div class="hb2-group hb2-sort" role="group" aria-label="Sort issues">
+                    <span>Sort</span>
+                    <button type="button" class="hb2-chip" data-sort="big" aria-pressed="true">Biggest first</button>
+                    <button type="button" class="hb2-chip" data-sort="gap" aria-pressed="false">Furthest apart</button>
+                  </div>
+                </div>
+                <div class="hb-issues" id="hbIssues"></div>
+                <div class="hb-video" data-video-section="sides" hidden></div>
+                <details class="hb2-more" data-unit="issues:voices">
+                  <summary>Voices: perspectives from inside and outside the talks<span class="hb2-tick" data-tick="issues:voices">✓</span></summary>
+                  <p class="hb-section-sub">Each one says who's speaking and what they stand to gain or lose, with a question to think about.</p>
+                  <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
+                  <div class="hx-voices" id="hxVoices"></div>
+                </details>
+              </Fragment>
+            )}
+
+            {c.id === 'numbers' && (
+              <Fragment>
+                <div id="hx-payroll" data-unit="numbers:payroll" data-unit-auto>
+                  <h3 class="hx-subhead hx-subhead--lg">Team payrolls vs. a cap and floor<span class="hb2-tick" data-tick="numbers:payroll">✓</span></h3>
+                  <p class="hb-section-sub">2026 payrolls with each proposal drawn on top. Teams past a line would have to cut or add payroll.</p>
+                  <div class="hx-controls">
+                    <div class="hx-seg" role="tablist" id="hxLines">
+                      <button type="button" role="tab" data-line="tax2026" aria-selected="false">Today's tax line</button>
+                      <button type="button" role="tab" data-line="mlb2027" aria-selected="false">MLB, May</button>
+                      <button type="button" role="tab" data-line="mlb2028" aria-selected="true">MLB, Nov. 3</button>
+                    </div>
+                    <label class="hx-select">Sort
+                      <select id="hxSort">
+                        <option value="payroll">Payroll</option>
+                        <option value="wins">2026 wins</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p class="hx-readout" id="hxPayReadout" aria-live="polite"></p>
+                  <div class="hx-chart" id="hxPayChart"></div>
+                  <div class="hx-facts" id="hxPayFacts"></div>
+                  <details class="hb2-more" data-unit="numbers:scatter">
+                    <summary>Did spending buy wins in 2026?<span class="hb2-tick" data-tick="numbers:scatter">✓</span></summary>
+                    <p class="hb-section-sub" id="hxScatterSub"></p>
+                    <div class="hx-chart" id="hxScatter"></div>
+                    <p class="hx-note" id="hxPayNote"></p>
+                  </details>
+                </div>
+                <details class="hb2-more" id="hx-salary" data-unit="numbers:salaries">
+                  <summary>What players make<span class="hb2-tick" data-tick="numbers:salaries">✓</span></summary>
+                  <p class="hb-section-sub">The average is pulled up by a small group of stars. Most players earn far less.</p>
+                  <div class="hx-chart" id="hxLadder"></div>
+                  <h3 class="hx-subhead">Who gets the money</h3>
+                  <div class="hx-chart" id="hxConc"></div>
+                  <p class="hx-note" id="hxSalNote"></p>
+                </details>
+                <details class="hb2-more" id="hx-split" data-unit="numbers:split">
+                  <summary>The 50-50 question<span class="hb2-tick" data-tick="numbers:split">✓</span></summary>
+                  <p class="hb-section-sub">How much of baseball's revenue goes to players now? The two sides give different answers. Drag to see what each share means in dollars.</p>
+                  <div class="hx-split" id="hxSplit"></div>
+                </details>
+              </Fragment>
+            )}
+
+            {c.id === 'stakes' && (
+              <Fragment>
+                <div id="hx-ripple">
+                  <h3 class="hx-subhead hx-subhead--lg">If there's still no deal: who else pays</h3>
+                  <p class="hb-section-sub" id="hxRippleIntro"></p>
+                  <div class="hx-seg hx-ripple-steps" role="tablist" id="hxRippleSteps"></div>
+                  <div class="hx-ripple" id="hxRipple" aria-live="polite"></div>
+                </div>
+                <div id="hx-history" data-unit="stakes:history" data-unit-auto>
+                  <h3 class="hx-subhead hx-subhead--lg">Every work stoppage since 1972<span class="hb2-tick" data-tick="stakes:history">✓</span></h3>
+                  <p class="hb-section-sub">Bar length is days. The current lockout's bar grows each day.</p>
+                  <div class="hx-chart" id="hxHistory"></div>
+                </div>
+              </Fragment>
+            )}
+
+            {c.id === 'basics' && (
+              <Fragment>
+                <div data-unit="basics:career" data-unit-auto>
+                  <h3 class="hx-subhead hx-subhead--lg">How a player's pay works today<span class="hb2-tick" data-tick="basics:career">✓</span></h3>
+                  <p class="hb-section-sub">Stage by stage. Tap a stage; each one links to what the two sides propose.</p>
+                  <ol class="hx-career" id="hxCareer"></ol>
+                </div>
+                <div class="hb-video" data-video-section="how" hidden></div>
+                <h3 class="hx-subhead">Questions</h3>
+                <label class="hb2-sr" for="hbFaqFilter">Filter questions</label>
+                <input class="hb2-filter" id="hbFaqFilter" type="search" placeholder="Filter questions, e.g. escrow" autocomplete="off" />
+                <div class="hb-explainer" id="hbExplainer"></div>
+              </Fragment>
+            )}
+
+            {c.id === 'take' && (
+              <Fragment>
+                <p class="hb-section-sub">Eight statements from the fight, four that MLB would agree with and four the players would. Answer honestly; "Not sure" is a fine answer. Your answers stay on this device.</p>
+                <ol class="hb2-tq" id="hbTake"></ol>
+                <div class="hb2-tres" id="hbTakeResult" aria-live="polite"></div>
+              </Fragment>
+            )}
+
+            {c.id === 'timeline' && (
+              <Fragment>
+                <p class="hb2-hint">Hover or tap a dot for the full story. Arrow keys step through.</p>
+                <div class="hb2-ht" id="hbTimeline" data-unit="timeline:all" data-unit-auto></div>
+              </Fragment>
+            )}
           </div>
-          <p class="hx-readout" id="hxPayReadout" aria-live="polite"></p>
-          <div class="hx-chart" id="hxPayChart"></div>
-          <div class="hx-facts" id="hxPayFacts"></div>
-          <h3 class="hx-subhead">Did spending buy wins in 2026?</h3>
-          <p class="hb-section-sub" id="hxScatterSub"></p>
-          <div class="hx-chart" id="hxScatter"></div>
-          <p class="hx-note" id="hxPayNote"></p>
-        </div>
-        <div id="hx-salary">
-          <h3 class="hx-subhead hx-subhead--lg">What players make</h3>
-          <p class="hb-section-sub">The average is pulled up by a small group of stars. Most players earn far less.</p>
-          <div class="hx-chart" id="hxLadder"></div>
-          <h3 class="hx-subhead">Who gets the money</h3>
-          <div class="hx-chart" id="hxConc"></div>
-          <p class="hx-note" id="hxSalNote"></p>
-        </div>
-        <div id="hx-split">
-          <h3 class="hx-subhead hx-subhead--lg">The 50-50 question</h3>
-          <p class="hb-section-sub">How much of baseball's revenue goes to players now? The two sides give different answers. Drag to see what each share means in dollars.</p>
-          <div class="hx-split" id="hxSplit"></div>
-        </div>
-      </div>
-    </section>
+        </section>
+      ))}
 
-    <!-- 5. Voices -->
-    <section class="hb-sec" id="voices" aria-labelledby="voices-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="voices-body" id="voices-h">Voices</button></h2>
-      <div class="hb-sec-body" id="voices-body">
-        <p class="hb-section-sub">Perspectives from inside and outside the talks. Each one says who's speaking and what they stand to gain or lose, with a question to think about. Filter by who's talking.</p>
-        <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
-        <div class="hx-voices" id="hxVoices"></div>
-      </div>
-    </section>
+      <p class="hb-footnote" id="hbFootnote"></p>
+    </div>
 
-    <!-- 6. What it costs -->
-    <section class="hb-sec" id="costs" aria-labelledby="costs-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="costs-body" id="costs-h">What it costs</button></h2>
-      <div class="hb-sec-body" id="costs-body">
-        <div id="hx-ripple">
-          <h3 class="hx-subhead hx-subhead--lg">If there's still no deal: who else pays</h3>
-          <p class="hb-section-sub" id="hxRippleIntro"></p>
-          <div class="hx-seg hx-ripple-steps" role="tablist" id="hxRippleSteps"></div>
-          <div class="hx-ripple" id="hxRipple" aria-live="polite"></div>
-        </div>
-        <div id="hx-history">
-          <h3 class="hx-subhead hx-subhead--lg">Every work stoppage since 1972</h3>
-          <p class="hb-section-sub">Bar length is days. The current lockout's bar grows each day.</p>
-          <div class="hx-chart" id="hxHistory"></div>
-        </div>
+    <aside class="hb2-side" aria-label="At a glance">
+      <h2 class="hb2-rail-h">At a glance</h2>
+      <div class="hb2-glance" id="hbGlance"></div>
+      <div class="hb2-card hb2-news">
+        <h3 class="hb2-card-h">Latest labor news</h3>
+        <div class="hb-news" id="hbNews"><span class="sidebar-msg">Loading…</span></div>
       </div>
-    </section>
-
-    <!-- 7. Where do you land? -->
-    <section class="hb-sec" id="view" aria-labelledby="view-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="view-body" id="view-h">Where do you land?</button></h2>
-      <div class="hb-sec-body" id="view-body">
-        <p class="hb-section-sub">Pick what matters most to you, up to three. You'll see where each side stands on the issues behind it, and the tradeoff. Your picks stay on this device.</p>
-        <div class="hx-pris" id="hxPris"></div>
-        <div class="hx-view" id="hxView" aria-live="polite"></div>
-        <div class="hx-check">
-          <h3 class="hx-subhead">Before you decide: check it yourself</h3>
-          <ul id="hxCheck"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Timeline and news -->
-    <section class="hb-sec" id="timeline" aria-labelledby="timeline-h">
-      <h2 class="hb-sec-title"><button type="button" class="hb-sec-btn" aria-expanded="true" aria-controls="timeline-body" id="timeline-h">Timeline and news</button></h2>
-      <div class="hb-sec-body" id="timeline-body">
-        <div class="hb-columns">
-          <div>
-            <h3 class="hx-subhead">Timeline</h3>
-            <div id="hbTimeline"></div>
-            <p class="hb-footnote key-dates-foot">Key dates are updated weekly from MLB and as news breaks.</p>
-          </div>
-          <div>
-            <h3 class="hx-subhead">Latest labor news</h3>
-            <div class="hb-news" id="hbNews"><span class="sidebar-msg">Loading…</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <p class="hb-footnote" id="hbFootnote"></p>
+    </aside>
   </main>
 </Layout>
 

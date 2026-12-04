@@ -29,7 +29,7 @@ const pathname = Astro.url.pathname;
 const NAV_LINKS = [
   { href: base, label: 'Home', icon: 'home', group: 'today', tab: true },
   { href: `${base}dugout/`, label: 'Dugout', description: "All of your team's latest news and stories in one feed.", icon: 'dugout', group: 'today', tab: true },
-  { href: `${base}schedule/`, label: 'Schedule', description: "Your team's full game calendar, results and record.", icon: 'schedule', group: 'team', tab: true },
+  { href: `${base}schedule/`, label: 'Schedule', description: "Your team's full game calendar, results and record.", icon: 'schedule', group: 'team', tab: true, lockoutHide: true },
   { href: `${base}depth-chart/`, label: 'Roster', description: "The depth chart: lineup, rotation, bullpen and injured list.", icon: 'roster', group: 'team', tab: true },
   { href: `${base}front-office/`, label: 'Front Office', description: "Who runs the club, plus injuries, transactions, payroll, trades and the draft.", icon: 'frontOffice', group: 'team', covers: [`${base}trades/`, `${base}draft/`] },
   { href: `${base}trades/`, label: 'Trades', icon: 'trades', group: 'team', desktop: false, parent: 'Front Office' },
@@ -67,7 +67,10 @@ function isActiveSection(link: { href: string; covers?: string[] }) {
   return isActiveLink(link.href) || (link.covers ?? []).some(isActiveLink);
 }
 const DESKTOP_LINKS = NAV_LINKS.filter(l => l.desktop !== false);
-const TAB_LINKS = NAV_LINKS.filter(l => l.tab);
+// During a lockout (<html data-lockout>) Hardball takes Schedule's tab:
+// both are rendered and CSS shows one
+const HARDBALL_LINK = NAV_LINKS.find(l => l.icon === 'hardball')!;
+const TAB_LINKS = NAV_LINKS.filter(l => l.tab).flatMap(l => (l.lockoutHide ? [{ ...HARDBALL_LINK, lockoutOnly: true }, l] : [l]));
 // More: offseason pages (Hardball, Cleanup) first while they're shown, then the rest
 const MORE_LINKS = [...NAV_LINKS.filter(l => !l.tab && (l.offseason || l.cleanup)), ...NAV_LINKS.filter(l => !l.tab && !l.offseason && !l.cleanup)];
 const moreActive = MORE_LINKS.some(l => isActiveLink(l.href));
@@ -150,6 +153,8 @@ const styleVersion = Math.floor(statSync(stylePath).mtimeMs);
           var now = new Date(), mo = now.getMonth();
           var offseason = mo >= 10 || mo <= 1 || (mo === 2 && now.getDate() < 25);
           if (hb === '1' || (hb === null && offseason)) root.setAttribute('data-hardball', '');
+          // Lockout (season.js): Home's desk and the Hardball tab
+          if (localStorage.getItem('fb_lockout') === '1') root.setAttribute('data-lockout', '');
           // Cleanup (#22) follows the calendar alone
           var os = localStorage.getItem('fb_offseason');
           if (os === '1' || (os === null && offseason)) root.setAttribute('data-offseason', '');
@@ -225,7 +230,7 @@ const styleVersion = Math.floor(statSync(stylePath).mtimeMs);
     <!-- Phones and tablets: bottom tab bar; More opens a sheet with the rest -->
     <nav class="tab-bar" aria-label="Site navigation">
       {TAB_LINKS.map(link => (
-        <a href={link.href} title={link.description} class={`tab-bar-link${isActiveLink(link.href) ? ' tab-bar-link--active' : ''}`} aria-current={isActiveLink(link.href) ? 'page' : undefined}>
+        <a href={link.href} title={link.description} data-lockout-only={link.lockoutOnly ? '' : undefined} data-lockout-hide={link.lockoutHide ? '' : undefined} class={`tab-bar-link${isActiveLink(link.href) ? ' tab-bar-link--active' : ''}`} aria-current={isActiveLink(link.href) ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={NAV_ICONS[link.icon]} />
           <span>{link.label}</span>
         </a>

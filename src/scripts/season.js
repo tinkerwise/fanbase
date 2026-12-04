@@ -169,6 +169,58 @@ function apply(on) {
   try { localStorage.setItem(PROMINENT_KEY, on ? '1' : '0'); } catch { /* storage blocked */ }
 }
 
+// <html data-lockout> while status.code is lockout or expired: Home's
+// lockout desk replaces the banner, and Hardball takes Schedule's place
+// in the phone tab bar (Layout.astro reads the last answer early)
+const LOCKOUT_KEY = 'fb_lockout';
+function applyLockout(on) {
+  document.documentElement.toggleAttribute('data-lockout', on);
+  try { localStorage.setItem(LOCKOUT_KEY, on ? '1' : '0'); } catch { /* storage blocked */ }
+}
+
+const GAP_LABEL = { apart: 'Apart', partial: 'Partial', overlap: 'Overlap', agreed: 'Agreed' };
+const FOLD_KEY = 'fb_lockout_desk_folded';
+const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const deskDate = iso => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
+const escText = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Home's lockout desk. Folding is remembered until hardball.json's
+// lastUpdated changes, so a new development always reopens it.
+async function fillDesk() {
+  const desk = document.getElementById('lockoutDesk');
+  if (!desk) return;
+  const data = await loadHardball();
+  const clock = stoppageClock(data);
+  const $d = id => document.getElementById(id);
+  if (clock) {
+    $d('lockoutDeskLabel').textContent = clock.started ? clock.label : `${clock.label} in`;
+    $d('lockoutDeskDay').textContent = clock.started ? String(clock.days + 1) : String(clock.days);
+    desk.querySelector('.ld-u').textContent = clock.started ? 'day' : 'days';
+  }
+  $d('lockoutDeskHead').textContent = data.status?.headline ?? 'The MLB lockout';
+  $d('lockoutDeskSum').textContent = data.status?.short ?? data.status?.summary ?? '';
+  const today = localDate();
+  const latest = [...(data.timeline ?? [])].filter(t => !t.key && t.date <= today).sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (latest) $d('lockoutDeskLatest').innerHTML = `<time datetime="${escText(latest.date)}">${escText(deskDate(latest.date))}</time> · ${escText(latest.title)}`;
+  $d('lockoutDeskIssues').innerHTML = (data.issues ?? []).map(i =>
+    `<li><a href="${import.meta.env.BASE_URL}hardball/#issue-${escText(i.id)}">${escText(i.short ?? i.title)}</a><span class="ld-g ld-g--${escText(i.gap ?? '')}">${escText(GAP_LABEL[i.gap] ?? '')}</span></li>`).join('');
+  $d('lockoutDeskSlim').textContent = clock?.started ? `${clock.label}, day ${clock.days + 1}: ${data.status?.headline ?? ''}` : (data.status?.headline ?? '');
+  const btn = $d('lockoutDeskFold');
+  const fold = on => {
+    desk.classList.toggle('lockout-desk--folded', on);
+    btn.textContent = on ? 'Expand' : 'Collapse';
+    btn.setAttribute('aria-expanded', String(!on));
+  };
+  let folded = false;
+  try { folded = localStorage.getItem(FOLD_KEY) === data.lastUpdated; } catch { /* storage blocked */ }
+  fold(folded);
+  btn.addEventListener('click', () => {
+    const on = !desk.classList.contains('lockout-desk--folded');
+    fold(on);
+    try { if (on) localStorage.setItem(FOLD_KEY, data.lastUpdated ?? '1'); else localStorage.removeItem(FOLD_KEY); } catch { /* storage blocked */ }
+  });
+}
+
 // Home's banner: the status headline and the next key date
 async function fillBanner() {
   const text = document.getElementById('hardballBannerText');
@@ -187,3 +239,8 @@ isHardballProminent().then(on => {
   apply(on);
   if (on) fillBanner().catch(() => { /* keep the static banner text */ });
 });
+loadHardball().then(data => {
+  const stopped = ['lockout', 'expired'].includes(data?.status?.code);
+  applyLockout(stopped);
+  if (stopped) fillDesk().catch(err => console.error('Lockout desk:', err));
+}).catch(() => applyLockout(false));
