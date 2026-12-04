@@ -56,9 +56,9 @@ export const ISSUE_ICONS = {
   rosters: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
 };
 export const GAP = { apart: 'Apart', partial: 'Partial', overlap: 'Overlap', agreed: 'Agreed' };
-export const issueIcon = id => `<svg class="hb2-iic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ISSUE_ICONS[id] ?? '<circle cx="12" cy="12" r="4"/>'}</svg>`;
+export const issueIcon = id => `<svg class="hbs-iic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ISSUE_ICONS[id] ?? '<circle cx="12" cy="12" r="4"/>'}</svg>`;
 const shortName = i => i.short ?? i.title;
-const tick = u => `<span class="hb2-tick" data-tick="${esc(u)}">✓</span>`;
+const tick = u => `<span class="hbs-tick" data-tick="${esc(u)}">✓</span>`;
 
 function renderStatus(data) {
   const s = data.status ?? {};
@@ -72,7 +72,7 @@ function renderStatus(data) {
     </div>
     <h2 class="hb-status-headline">${esc(s.headline ?? '')}${tick('now:status')}</h2>
     <p class="hb-status-summary">${esc(s.short ?? s.summary ?? '')}</p>
-    ${s.short ? `<details class="hb2-more" data-unit="now:summary"><summary>Read the full summary${tick('now:summary')}</summary>
+    ${s.short ? `<details class="hbs-more" data-unit="now:summary"><summary>Read the full summary${tick('now:summary')}</summary>
       <p class="hb-status-summary">${esc(s.summary ?? '')}</p></details>` : ''}
     <p class="hb-status-meta">As of ${esc(formatDate(s.asOf ?? data.lastUpdated))}${s.sources?.length ? ` · ${sourceLinks(s.sources)}` : ''}</p>`;
   $('hbStatus').dataset.unit = 'now:status';
@@ -89,8 +89,8 @@ function renderStatus(data) {
 function renderSide(key, side, party) {
   return `<div class="hb-side hb-side--${key}">
     <div class="hb-side-name hb-side-name--mark" title="${esc(party?.full ?? '')}">${orgMark(key, { size: 'md' }) || esc(party?.name ?? key.toUpperCase())}</div>
-    <p class="hb2-side-short">${esc(side?.short ?? side?.position ?? 'No position reported yet.')}</p>
-    ${side?.short ? `<details class="hb2-more hb2-more--sm"><summary>Full position</summary>
+    <p class="hbs-side-short">${esc(side?.short ?? side?.position ?? 'No position reported yet.')}</p>
+    ${side?.short ? `<details class="hbs-more hbs-more--sm"><summary>Full position</summary>
       <p class="hb-side-position">${esc(side.position)}</p>
       ${side?.date ? `<p class="hb-side-source">Reported ${esc(formatDate(side.date))}${side.sources?.length ? ` · ${sourceLinks(side.sources)}` : ''}</p>` : ''}
     </details>` : ''}
@@ -102,14 +102,14 @@ function renderSide(key, side, party) {
 function renderIssues(data) {
   const issues = data.issues ?? [];
   $('hbIssues').innerHTML = issues.map(issue => `
-    <article class="hb2-issue" id="issue-${esc(issue.id)}" data-gap="${esc(issue.gap ?? '')}" data-unit="issues:${esc(issue.id)}">
-      <button type="button" class="hb2-issue-btn" aria-expanded="false" aria-controls="issue-${esc(issue.id)}-b">
-        <span class="hb2-issue-t">${issueIcon(issue.id)}${esc(issue.title)}${tick(`issues:${issue.id}`)}</span>
-        ${issue.tiedToCap ? '<span class="hb2-capflag">MLB: tied to a cap</span>' : '<span></span>'}
-        ${issue.gap ? `<span class="hb2-pill hb2-g-${esc(issue.gap)}">${esc(GAP[issue.gap] ?? issue.gap)}</span>` : '<span></span>'}
-        <span class="hb2-issue-s">${esc(issue.summary ?? '')}</span>
+    <article class="hbs-issue" id="issue-${esc(issue.id)}" data-gap="${esc(issue.gap ?? '')}" data-unit="issues:${esc(issue.id)}">
+      <button type="button" class="hbs-issue-btn" aria-expanded="false" aria-controls="issue-${esc(issue.id)}-b">
+        <span class="hbs-issue-t">${issueIcon(issue.id)}${esc(issue.title)}${tick(`issues:${issue.id}`)}</span>
+        ${issue.tiedToCap ? '<span class="hbs-capflag">MLB: tied to a cap</span>' : '<span></span>'}
+        ${issue.gap ? `<span class="hbs-pill hbs-g-${esc(issue.gap)}">${esc(GAP[issue.gap] ?? issue.gap)}</span>` : '<span></span>'}
+        <span class="hbs-issue-s">${esc(issue.summary ?? '')}</span>
       </button>
-      <div class="hb2-issue-b" id="issue-${esc(issue.id)}-b" hidden>
+      <div class="hbs-issue-b" id="issue-${esc(issue.id)}-b" hidden>
         <div class="hb-sides">
           ${renderSide('mlb', issue.mlb, data.parties?.mlb)}
           ${renderSide('mlbpa', issue.mlbpa, data.parties?.mlbpa)}
@@ -120,12 +120,12 @@ function renderIssues(data) {
   const gaps = [...new Set(issues.map(i => i.gap).filter(Boolean))];
   const order = ['apart', 'partial', 'overlap', 'agreed'];
   $('hbIssueFilter').innerHTML = [['all', 'All'], ...order.filter(g => gaps.includes(g)).map(g => [g, GAP[g]])]
-    .map(([g, l]) => `<button type="button" class="hb2-chip" data-filter="${g}" aria-pressed="${g === 'all'}">${esc(l)}</button>`).join('');
+    .map(([g, l]) => `<button type="button" class="hbs-chip" data-filter="${g}" aria-pressed="${g === 'all'}">${esc(l)}</button>`).join('');
   $('hbIssueFilter').addEventListener('click', e => {
     const b = e.target.closest('[data-filter]');
     if (!b) return;
     $('hbIssueFilter').querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll('.hb2-issue').forEach(el => { el.hidden = b.dataset.filter !== 'all' && el.dataset.gap !== b.dataset.filter; });
+    document.querySelectorAll('.hbs-issue').forEach(el => { el.hidden = b.dataset.filter !== 'all' && el.dataset.gap !== b.dataset.filter; });
   });
   document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -136,17 +136,17 @@ function renderIssues(data) {
     sorted.forEach(i => $('hbIssues').appendChild($(`issue-${i.id}`)));
   }));
   $('hbIssues').addEventListener('click', e => {
-    const b = e.target.closest('.hb2-issue-btn');
-    if (b) openIssue(b.closest('.hb2-issue'), b.getAttribute('aria-expanded') !== 'true');
+    const b = e.target.closest('.hbs-issue-btn');
+    if (b) openIssue(b.closest('.hbs-issue'), b.getAttribute('aria-expanded') !== 'true');
   });
   $('hbRailIssues').innerHTML = issues.map(i => `<li><a href="#issue-${esc(i.id)}">${issueIcon(i.id)}<span>${esc(shortName(i))}</span></a></li>`).join('');
 }
 
 export function openIssue(el, open = true) {
   if (!el) return;
-  const b = el.querySelector('.hb2-issue-btn');
+  const b = el.querySelector('.hbs-issue-btn');
   b.setAttribute('aria-expanded', String(open));
-  el.querySelector('.hb2-issue-b').hidden = !open;
+  el.querySelector('.hbs-issue-b').hidden = !open;
   if (open) el.dispatchEvent(new CustomEvent('hb:read', { bubbles: true, detail: el.dataset.unit }));
 }
 
@@ -162,10 +162,10 @@ function renderGlance(data) {
     ? stages.map(s => [s.title, s.label])
     : keys.slice(0, 3).map(k => [k.title, formatDate(k.date, { year: false })]);
   const html = `
-    ${clock ? `<div class="hb2-card hb2-clockcard"><div class="hb-clock" data-clock role="timer"></div></div>` : ''}
-    ${points.length ? `<div class="hb2-card"><h3 class="hb2-card-h">Next pressure points</h3>${points.map(([t, d]) => `<div class="hb2-row"><span>${esc(t)}</span><span>${esc(d)}</span></div>`).join('')}</div>` : ''}
-    <div class="hb2-card"><h3 class="hb2-card-h">Where the issues stand</h3><div class="hb2-ls">${(data.issues ?? []).map(i => `
-      <a href="#issue-${esc(i.id)}">${issueIcon(i.id)}<span>${esc(shortName(i))}</span><em class="hb2-g-${esc(i.gap ?? '')}">${esc(GAP[i.gap] ?? '')}</em></a>`).join('')}</div></div>`;
+    ${clock ? `<div class="hbs-card hbs-clockcard"><div class="hb-clock" data-clock role="timer"></div></div>` : ''}
+    ${points.length ? `<div class="hbs-card"><h3 class="hbs-card-h">Next pressure points</h3>${points.map(([t, d]) => `<div class="hbs-row"><span>${esc(t)}</span><span>${esc(d)}</span></div>`).join('')}</div>` : ''}
+    <div class="hbs-card"><h3 class="hbs-card-h">Where the issues stand</h3><div class="hbs-ls">${(data.issues ?? []).map(i => `
+      <a href="#issue-${esc(i.id)}">${issueIcon(i.id)}<span>${esc(shortName(i))}</span><em class="hbs-g-${esc(i.gap ?? '')}">${esc(GAP[i.gap] ?? '')}</em></a>`).join('')}</div></div>`;
   $('hbGlance').innerHTML = html;
   $('hbGlanceTop').innerHTML = html;
 }
@@ -183,7 +183,7 @@ function startClock(data) {
     if (!c) return;
     const units = `${c.days}<small>d</small> ${pad(c.h)}<small>h</small> ${pad(c.m)}<small>m</small> ${pad(c.s)}<small>s</small>`;
     const html = c.started
-      ? `<span class="hb-clock-label">${esc(c.label)}</span><span class="hb2-day">Day ${c.days + 1}</span><span class="hb-clock-time">${units}</span>`
+      ? `<span class="hb-clock-label">${esc(c.label)}</span><span class="hbs-day">Day ${c.days + 1}</span><span class="hb-clock-time">${units}</span>`
       : `<span class="hb-clock-label">${esc(c.label)} begins in</span><span class="hb-clock-time">${units}</span>`;
     els.forEach(el => { el.innerHTML = html; el.setAttribute('aria-label', label); });
   };
@@ -222,26 +222,26 @@ function renderTimeline(data) {
     let k = 0;
     const out = [];
     for (let r = 0; r < items.length; r += per) {
-      out.push(`<div class="hb2-ht-row">${items.slice(r, r + per).map((it, j) => {
+      out.push(`<div class="hbs-ht-row">${items.slice(r, r + per).map((it, j) => {
         const x = pad0 + j * step;
         const y = it.date.slice(0, 4);
         const yy = y !== prevYear ? `, ${y}` : '';
         prevYear = y;
         const cls = [it.date > today ? 'up' : '', /lockout/i.test(it.title) ? 'key' : '', it.off ? 'off' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="hb2-dot ${cls}" style="left:${x}px" data-k="${k++}" aria-expanded="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
-          <span class="hb2-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}</span>`;
+        return `<button type="button" class="hbs-dot ${cls}" style="left:${x}px" data-k="${k++}" aria-expanded="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
+          <span class="hbs-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}</span>`;
       }).join('')}</div>`);
     }
-    el.innerHTML = `${out.join('')}<div class="hb2-pop" hidden role="dialog"></div>`;
+    el.innerHTML = `${out.join('')}<div class="hbs-pop" hidden role="dialog"></div>`;
     wireDots(el, items, W, today);
   };
   draw();
   new ResizeObserver(() => draw()).observe(el);
 }
 function wireDots(el, items, W, today) {
-  const pop = el.querySelector('.hb2-pop');
-  const dots = [...el.querySelectorAll('.hb2-dot')];
-  const rows = [...el.querySelectorAll('.hb2-ht-row')];
+  const pop = el.querySelector('.hbs-pop');
+  const dots = [...el.querySelectorAll('.hbs-dot')];
+  const rows = [...el.querySelectorAll('.hbs-ht-row')];
   let pinned = null;
   const show = (b, pin) => {
     const it = items[Number(b.dataset.k)];

@@ -22,7 +22,7 @@ function save(set) {
 }
 
 export function initNav() {
-  const chapters = [...document.querySelectorAll('.hb2-ch')];
+  const chapters = [...document.querySelectorAll('.hbs-ch')];
   const done = load();
 
   const unitsOf = ch => [...new Set([
@@ -53,12 +53,12 @@ export function initNav() {
   };
 
   const setOpen = (ch, open) => {
-    ch.querySelector('.hb2-ch-btn').setAttribute('aria-expanded', String(open));
-    ch.querySelector('.hb2-ch-body').hidden = !open;
+    ch.querySelector('.hbs-ch-btn').setAttribute('aria-expanded', String(open));
+    ch.querySelector('.hbs-ch-body').hidden = !open;
     if (open) ch.querySelectorAll('[data-unit][data-unit-auto]').forEach(el => mark(el.dataset.unit));
   };
   chapters.forEach(ch => {
-    ch.querySelector('.hb2-ch-btn').addEventListener('click', () => setOpen(ch, ch.querySelector('.hb2-ch-btn').getAttribute('aria-expanded') !== 'true'));
+    ch.querySelector('.hbs-ch-btn').addEventListener('click', () => setOpen(ch, ch.querySelector('.hbs-ch-btn').getAttribute('aria-expanded') !== 'true'));
   });
   document.getElementById('hbExpandAll')?.addEventListener('click', () => chapters.forEach(ch => setOpen(ch, true)));
   document.getElementById('hbCollapseAll')?.addEventListener('click', () => chapters.forEach(ch => setOpen(ch, false)));
@@ -76,13 +76,13 @@ export function initNav() {
     let id = decodeURIComponent(hash.slice(1));
     id = OLD[id] ?? id;
     const el = document.getElementById(id);
-    const ch = el?.closest('.hb2-ch');
+    const ch = el?.closest('.hbs-ch');
     if (!ch) return;
     setOpen(ch, true);
-    if (el.classList.contains('hb2-issue')) {
+    if (el.classList.contains('hbs-issue')) {
       el.hidden = false;
-      el.querySelector('.hb2-issue-btn')?.setAttribute('aria-expanded', 'true');
-      const body = el.querySelector('.hb2-issue-b');
+      el.querySelector('.hbs-issue-btn')?.setAttribute('aria-expanded', 'true');
+      const body = el.querySelector('.hbs-issue-b');
       if (body) body.hidden = false;
       mark(el.dataset.unit);
     }
@@ -94,7 +94,7 @@ export function initNav() {
     if (!a) return;
     const hash = a.getAttribute('href');
     const id = OLD[hash.slice(1)] ?? hash.slice(1);
-    if (!document.getElementById(id)?.closest('.hb2-ch')) return;
+    if (!document.getElementById(id)?.closest('.hbs-ch')) return;
     e.preventDefault();
     history.replaceState(null, '', `#${id}`);
     reveal(`#${id}`);
@@ -111,7 +111,7 @@ export function initNav() {
     chapters.forEach(ch => spy.observe(ch));
   }
 
-  chapters.filter(ch => ch.querySelector('.hb2-ch-btn').getAttribute('aria-expanded') === 'true').forEach(ch => setOpen(ch, true));
+  chapters.filter(ch => ch.querySelector('.hbs-ch-btn').getAttribute('aria-expanded') === 'true').forEach(ch => setOpen(ch, true));
   paint();
   return { reveal, mark };
 }

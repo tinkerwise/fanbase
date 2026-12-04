@@ -152,7 +152,7 @@ function renderRipple(id) {
 function wireRipple() {
   const R = D.ripple;
   $('hxRippleIntro').textContent = R.intro;
-  $('hxRippleSteps').innerHTML = R.stages.map(s => `<button type="button" role="tab" data-stage="${esc(s.id)}" aria-selected="false">${esc(s.label)}<span class="hb2-tick" data-tick="stakes:${esc(s.id)}">✓</span></button>`).join('');
+  $('hxRippleSteps').innerHTML = R.stages.map(s => `<button type="button" role="tab" data-stage="${esc(s.id)}" aria-selected="false">${esc(s.label)}<span class="hbs-tick" data-tick="stakes:${esc(s.id)}">✓</span></button>`).join('');
   // Open on the latest milestone already reached
   const now = new Date();
   const current = [...R.stages].reverse().find(s => now >= new Date(`${s.date}T00:00:00-05:00`)) ?? R.stages[0];

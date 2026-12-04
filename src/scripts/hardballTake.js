@@ -30,9 +30,9 @@ export function initTake(data) {
 
   list.innerHTML = T.map((s, n) => `
     <li>
-      <p class="hb2-tq-q">${n + 1}. ${esc(s.q)}<span class="hb2-tq-tag">${esc(name(s.issue))}</span></p>
-      <div class="hb2-group" role="group" aria-label="Your answer to statement ${n + 1}">
-        ${ANSWERS.map(([a, l]) => `<button type="button" class="hb2-chip" data-q="${n}" data-a="${a}" aria-pressed="false">${l}</button>`).join('')}
+      <p class="hbs-tq-q">${n + 1}. ${esc(s.q)}<span class="hbs-tq-tag">${esc(name(s.issue))}</span></p>
+      <div class="hbs-group" role="group" aria-label="Your answer to statement ${n + 1}">
+        ${ANSWERS.map(([a, l]) => `<button type="button" class="hbs-chip" data-q="${n}" data-a="${a}" aria-pressed="false">${l}</button>`).join('')}
       </div>
     </li>`).join('');
 
@@ -59,31 +59,31 @@ export function initTake(data) {
       const s = T[k];
       const c = ans[k] === 'agree' ? s.ifAgree : s.ifDisagree;
       const other = toward(k) === 'mlb' ? 'mlbpa' : 'mlb';
-      return `<div class="hb2-con hb2-con--${other}">
-        <p class="hb2-con-w">On "${esc(s.q.replace(/\.$/, ''))}": ${esc(c.who)}</p>
+      return `<div class="hbs-con hbs-con--${other}">
+        <p class="hbs-con-w">On "${esc(s.q.replace(/\.$/, ''))}": ${esc(c.who)}</p>
         <p>${esc(c.text)}</p>
-        <p class="hb2-con-q">${esc(s.ask)}</p>
+        <p class="hbs-con-q">${esc(s.ask)}</p>
         <p class="hx-src">${links(c.sources)}</p>
       </div>`;
     });
     const unsure = keys.filter(k => ans[k] === 'unsure').map(k => T[k]);
     out.innerHTML = `
-      <h3 class="hb2-tres-h">${esc(label)}<span class="hb2-tick" data-tick="take:done">✓</span></h3>
+      <h3 class="hbs-tres-h">${esc(label)}<span class="hbs-tick" data-tick="take:done">✓</span></h3>
       <p class="hb-section-sub">On these ${keys.length} statements, ${firm.length ? `${m} of your firm answers line up with MLB's positions and ${p} with the players'.` : 'you were unsure on all of them.'} That's a starting point, not a verdict.</p>
-      <div class="hb2-meter" role="img" aria-label="${esc(label)}"><i style="left:${pos}%"></i></div>
-      <div class="hb2-meter-l"><span class="hb2-mlb">MLB</span><span>In between</span><span class="hb2-pa">Players</span></div>
+      <div class="hbs-meter" role="img" aria-label="${esc(label)}"><i style="left:${pos}%"></i></div>
+      <div class="hbs-meter-l"><span class="hbs-mlb">MLB</span><span>In between</span><span class="hbs-pa">Players</span></div>
       ${cards.length ? `<h3 class="hx-subhead">Before you settle: the case you may not have heard</h3>
         <p class="hb-section-sub">For each firm answer, the strongest point from the side you didn't pick, starting with the ones behind your lean.</p>
-        <div class="hb2-cons" id="hbCons">${cards.slice(0, 3).join('')}</div>
-        ${cards.length > 3 ? `<button type="button" class="hb2-chip" id="hbConsMore">Show ${cards.length - 3} more</button>` : ''}` : ''}
+        <div class="hbs-cons" id="hbCons">${cards.slice(0, 3).join('')}</div>
+        ${cards.length > 3 ? `<button type="button" class="hbs-chip" id="hbConsMore">Show ${cards.length - 3} more</button>` : ''}` : ''}
       ${unsure.length ? `<h3 class="hx-subhead">Still deciding?</h3>
         <p class="hb-section-sub">You marked these "Not sure." A question to start with on each:</p>
-        ${unsure.map(s => `<p class="hb2-think"><b>Ask</b><span>${esc(s.ask)}</span></p>`).join('')}` : ''}
+        ${unsure.map(s => `<p class="hbs-think"><b>Ask</b><span>${esc(s.ask)}</span></p>`).join('')}` : ''}
       <h3 class="hx-subhead">Before you decide: check it yourself</h3>
-      <ul class="hb2-check">${(data.checkIt ?? []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-      <div class="hb2-tools">
-        <button type="button" class="hb2-chip hb2-chip--go" id="hbTakeCopy">Copy my take to share</button>
-        <button type="button" class="hb2-chip" id="hbTakeReset">Start over</button>
+      <ul class="hbs-check">${(data.checkIt ?? []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <div class="hbs-tools">
+        <button type="button" class="hbs-chip hbs-chip--go" id="hbTakeCopy">Copy my take to share</button>
+        <button type="button" class="hbs-chip" id="hbTakeReset">Start over</button>
       </div>
       <div id="hbTakeOut"></div>`;
     $('hbConsMore')?.addEventListener('click', e => { $('hbCons').innerHTML = cards.join(''); e.target.remove(); });
@@ -97,7 +97,7 @@ export function initTake(data) {
         + (withPa.length ? `Where I side with the players: ${[...new Set(withPa)].join(', ')}.\n` : '')
         + `A question I'm still thinking about: ${q}\nWhat's yours? ${location.origin}${location.pathname}#take`;
       const show = () => {
-        $('hbTakeOut').innerHTML = '<label class="hb-section-sub" for="hbTakeText">Copy this text:</label><textarea id="hbTakeText" class="hb2-takeText" readonly></textarea>';
+        $('hbTakeOut').innerHTML = '<label class="hb-section-sub" for="hbTakeText">Copy this text:</label><textarea id="hbTakeText" class="hbs-takeText" readonly></textarea>';
         $('hbTakeText').value = text;
         $('hbTakeText').select();
       };

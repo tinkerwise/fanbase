@@ -24,72 +24,72 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
 <Layout title="Hardball | Fanbase">
   <PageHeader current="Hardball" />
 
-  <main class="hb2 hx-page" id="hbMain">
-    <nav class="hb2-rail" aria-label="Hardball chapters">
-      <h2 class="hb2-rail-h">Chapters</h2>
-      <ol class="hb2-rail-list">
+  <main class="hbs hx-page" id="hbMain">
+    <nav class="hbs-rail" aria-label="Hardball chapters">
+      <h2 class="hbs-rail-h">Chapters</h2>
+      <ol class="hbs-rail-list">
         {CHAPTERS.map(c => (
-          <li><a href={`#${c.id}`} data-ch={c.id}><Fragment set:html={icon(c.icon, 18)} /><span>{c.title}</span><span class="hb2-prog" data-prog={c.id}></span></a></li>
+          <li><a href={`#${c.id}`} data-ch={c.id}><Fragment set:html={icon(c.icon, 18)} /><span>{c.title}</span><span class="hbs-prog" data-prog={c.id}></span></a></li>
         ))}
       </ol>
-      <div class="hb2-tools">
-        <button type="button" class="hb2-chip" id="hbExpandAll">Expand all</button>
-        <button type="button" class="hb2-chip" id="hbCollapseAll">Collapse all</button>
+      <div class="hbs-tools">
+        <button type="button" class="hbs-chip" id="hbExpandAll">Expand all</button>
+        <button type="button" class="hbs-chip" id="hbCollapseAll">Collapse all</button>
       </div>
-      <button type="button" class="hb2-clear" id="hbClearRead">Clear read marks</button>
-      <h2 class="hb2-rail-h">Jump to an issue</h2>
-      <ol class="hb2-rail-issues" id="hbRailIssues"></ol>
+      <button type="button" class="hbs-clear" id="hbClearRead">Clear read marks</button>
+      <h2 class="hbs-rail-h">Jump to an issue</h2>
+      <ol class="hbs-rail-issues" id="hbRailIssues"></ol>
     </nav>
 
-    <div class="hb2-main">
-      <nav class="hb2-chips" aria-label="Chapters">
-        {CHAPTERS.map(c => (<a class="hb2-chip" href={`#${c.id}`} data-ch={c.id}>{c.title}<span class="hb2-tick" data-chk={c.id} aria-hidden="true">✓</span></a>))}
+    <div class="hbs-main">
+      <nav class="hbs-chips" aria-label="Chapters">
+        {CHAPTERS.map(c => (<a class="hbs-chip" href={`#${c.id}`} data-ch={c.id}>{c.title}<span class="hbs-tick" data-chk={c.id} aria-hidden="true">✓</span></a>))}
       </nav>
-      <header class="hb2-head">
-        <p class="hb2-kicker">MLB labor and the CBA</p>
-        <h1 class="hb2-title">Hardball</h1>
-        <p class="hb2-lede">The owners have locked out the players in a fight over a salary cap. Every figure here is sourced so you can make up your own mind. Fanbase doesn't take a side.</p>
+      <header class="hbs-head">
+        <p class="hbs-kicker">MLB labor and the CBA</p>
+        <h1 class="hbs-title">Hardball</h1>
+        <p class="hbs-lede">The owners have locked out the players in a fight over a salary cap. Every figure here is sourced so you can make up your own mind. Fanbase doesn't take a side.</p>
       </header>
 
-      <div class="hb2-glance hb2-glance--top" id="hbGlanceTop" aria-label="At a glance"></div>
+      <div class="hbs-glance hbs-glance--top" id="hbGlanceTop" aria-label="At a glance"></div>
 
       {CHAPTERS.map((c, i) => (
-        <section class="hb2-ch" id={c.id} aria-labelledby={`${c.id}-h`}>
-          <h2 class="hb2-ch-title">
-            <button type="button" class="hb2-ch-btn" id={`${c.id}-h`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${c.id}-body`}>
-              <span class="hb2-ch-ic"><Fragment set:html={icon(c.icon)} /></span>
-              <span class="hb2-ch-t">{c.title}<span class="hb2-hp" data-hp={c.id}></span></span>
-              <span class="hb2-ch-s" data-sub={c.id}></span>
-              <span class="hb2-ch-chev"><Fragment set:html={icon(chev)} /></span>
+        <section class="hbs-ch" id={c.id} aria-labelledby={`${c.id}-h`}>
+          <h2 class="hbs-ch-title">
+            <button type="button" class="hbs-ch-btn" id={`${c.id}-h`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${c.id}-body`}>
+              <span class="hbs-ch-ic"><Fragment set:html={icon(c.icon)} /></span>
+              <span class="hbs-ch-t">{c.title}<span class="hbs-hp" data-hp={c.id}></span></span>
+              <span class="hbs-ch-s" data-sub={c.id}></span>
+              <span class="hbs-ch-chev"><Fragment set:html={icon(chev)} /></span>
             </button>
           </h2>
-          <div class="hb2-ch-body" id={`${c.id}-body`} hidden={i !== 0}>
-            <p class="hb2-think" data-think={c.id} hidden></p>
+          <div class="hbs-ch-body" id={`${c.id}-body`} hidden={i !== 0}>
+            <p class="hbs-think" data-think={c.id} hidden></p>
 
             {c.id === 'now' && (
               <Fragment>
                 <div class="hb-status" id="hbStatus" aria-live="polite"><span class="sidebar-msg">Loading…</span></div>
-                <div class="hb2-frozen" id="hbFrozen"></div>
+                <div class="hbs-frozen" id="hbFrozen"></div>
                 <div id="hxLockoutArg"></div>
-                <details class="hb2-more" data-unit="now:legend"><summary>How solid is each figure?<span class="hb2-tick" data-tick="now:legend">✓</span></summary><div class="hx-legend" id="hxLegend"></div></details>
+                <details class="hbs-more" data-unit="now:legend"><summary>How solid is each figure?<span class="hbs-tick" data-tick="now:legend">✓</span></summary><div class="hx-legend" id="hxLegend"></div></details>
               </Fragment>
             )}
 
             {c.id === 'issues' && (
               <Fragment>
                 <p class="hb-section-sub">Each side's position as it stated or proposed it, dated and sourced. Labels mark how far apart the two offers are. Open an issue for the full positions and each side's case.</p>
-                <div class="hb2-filters">
-                  <div class="hb2-group" role="group" aria-label="Filter issues" id="hbIssueFilter"></div>
-                  <div class="hb2-group hb2-sort" role="group" aria-label="Sort issues">
+                <div class="hbs-filters">
+                  <div class="hbs-group" role="group" aria-label="Filter issues" id="hbIssueFilter"></div>
+                  <div class="hbs-group hbs-sort" role="group" aria-label="Sort issues">
                     <span>Sort</span>
-                    <button type="button" class="hb2-chip" data-sort="big" aria-pressed="true">Biggest first</button>
-                    <button type="button" class="hb2-chip" data-sort="gap" aria-pressed="false">Furthest apart</button>
+                    <button type="button" class="hbs-chip" data-sort="big" aria-pressed="true">Biggest first</button>
+                    <button type="button" class="hbs-chip" data-sort="gap" aria-pressed="false">Furthest apart</button>
                   </div>
                 </div>
                 <div class="hb-issues" id="hbIssues"></div>
                 <div class="hb-video" data-video-section="sides" hidden></div>
-                <details class="hb2-more" data-unit="issues:voices">
-                  <summary>Voices: perspectives from inside and outside the talks<span class="hb2-tick" data-tick="issues:voices">✓</span></summary>
+                <details class="hbs-more" data-unit="issues:voices">
+                  <summary>Voices: perspectives from inside and outside the talks<span class="hbs-tick" data-tick="issues:voices">✓</span></summary>
                   <p class="hb-section-sub">Each one says who's speaking and what they stand to gain or lose, with a question to think about.</p>
                   <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
                   <div class="hx-voices" id="hxVoices"></div>
@@ -100,7 +100,7 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
             {c.id === 'numbers' && (
               <Fragment>
                 <div id="hx-payroll" data-unit="numbers:payroll" data-unit-auto>
-                  <h3 class="hx-subhead hx-subhead--lg">Team payrolls vs. a cap and floor<span class="hb2-tick" data-tick="numbers:payroll">✓</span></h3>
+                  <h3 class="hx-subhead hx-subhead--lg">Team payrolls vs. a cap and floor<span class="hbs-tick" data-tick="numbers:payroll">✓</span></h3>
                   <p class="hb-section-sub">2026 payrolls with each proposal drawn on top. Teams past a line would have to cut or add payroll.</p>
                   <div class="hx-controls">
                     <div class="hx-seg" role="tablist" id="hxLines">
@@ -118,23 +118,23 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                   <p class="hx-readout" id="hxPayReadout" aria-live="polite"></p>
                   <div class="hx-chart" id="hxPayChart"></div>
                   <div class="hx-facts" id="hxPayFacts"></div>
-                  <details class="hb2-more" data-unit="numbers:scatter">
-                    <summary>Did spending buy wins in 2026?<span class="hb2-tick" data-tick="numbers:scatter">✓</span></summary>
+                  <details class="hbs-more" data-unit="numbers:scatter">
+                    <summary>Did spending buy wins in 2026?<span class="hbs-tick" data-tick="numbers:scatter">✓</span></summary>
                     <p class="hb-section-sub" id="hxScatterSub"></p>
                     <div class="hx-chart" id="hxScatter"></div>
                     <p class="hx-note" id="hxPayNote"></p>
                   </details>
                 </div>
-                <details class="hb2-more" id="hx-salary" data-unit="numbers:salaries">
-                  <summary>What players make<span class="hb2-tick" data-tick="numbers:salaries">✓</span></summary>
+                <details class="hbs-more" id="hx-salary" data-unit="numbers:salaries">
+                  <summary>What players make<span class="hbs-tick" data-tick="numbers:salaries">✓</span></summary>
                   <p class="hb-section-sub">The average is pulled up by a small group of stars. Most players earn far less.</p>
                   <div class="hx-chart" id="hxLadder"></div>
                   <h3 class="hx-subhead">Who gets the money</h3>
                   <div class="hx-chart" id="hxConc"></div>
                   <p class="hx-note" id="hxSalNote"></p>
                 </details>
-                <details class="hb2-more" id="hx-split" data-unit="numbers:split">
-                  <summary>The 50-50 question<span class="hb2-tick" data-tick="numbers:split">✓</span></summary>
+                <details class="hbs-more" id="hx-split" data-unit="numbers:split">
+                  <summary>The 50-50 question<span class="hbs-tick" data-tick="numbers:split">✓</span></summary>
                   <p class="hb-section-sub">How much of baseball's revenue goes to players now? The two sides give different answers. Drag to see what each share means in dollars.</p>
                   <div class="hx-split" id="hxSplit"></div>
                 </details>
@@ -150,7 +150,7 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                   <div class="hx-ripple" id="hxRipple" aria-live="polite"></div>
                 </div>
                 <div id="hx-history" data-unit="stakes:history" data-unit-auto>
-                  <h3 class="hx-subhead hx-subhead--lg">Every work stoppage since 1972<span class="hb2-tick" data-tick="stakes:history">✓</span></h3>
+                  <h3 class="hx-subhead hx-subhead--lg">Every work stoppage since 1972<span class="hbs-tick" data-tick="stakes:history">✓</span></h3>
                   <p class="hb-section-sub">Bar length is days. The current lockout's bar grows each day.</p>
                   <div class="hx-chart" id="hxHistory"></div>
                 </div>
@@ -160,14 +160,14 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
             {c.id === 'basics' && (
               <Fragment>
                 <div data-unit="basics:career" data-unit-auto>
-                  <h3 class="hx-subhead hx-subhead--lg">How a player's pay works today<span class="hb2-tick" data-tick="basics:career">✓</span></h3>
+                  <h3 class="hx-subhead hx-subhead--lg">How a player's pay works today<span class="hbs-tick" data-tick="basics:career">✓</span></h3>
                   <p class="hb-section-sub">Stage by stage. Tap a stage; each one links to what the two sides propose.</p>
                   <ol class="hx-career" id="hxCareer"></ol>
                 </div>
                 <div class="hb-video" data-video-section="how" hidden></div>
                 <h3 class="hx-subhead">Questions</h3>
-                <label class="hb2-sr" for="hbFaqFilter">Filter questions</label>
-                <input class="hb2-filter" id="hbFaqFilter" type="search" placeholder="Filter questions, e.g. escrow" autocomplete="off" />
+                <label class="hbs-sr" for="hbFaqFilter">Filter questions</label>
+                <input class="hbs-filter" id="hbFaqFilter" type="search" placeholder="Filter questions, e.g. escrow" autocomplete="off" />
                 <div class="hb-explainer" id="hbExplainer"></div>
               </Fragment>
             )}
@@ -175,15 +175,15 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
             {c.id === 'take' && (
               <Fragment>
                 <p class="hb-section-sub">Eight statements from the fight, four that MLB would agree with and four the players would. Answer honestly; "Not sure" is a fine answer. Your answers stay on this device.</p>
-                <ol class="hb2-tq" id="hbTake"></ol>
-                <div class="hb2-tres" id="hbTakeResult" aria-live="polite"></div>
+                <ol class="hbs-tq" id="hbTake"></ol>
+                <div class="hbs-tres" id="hbTakeResult" aria-live="polite"></div>
               </Fragment>
             )}
 
             {c.id === 'timeline' && (
               <Fragment>
-                <p class="hb2-hint">Hover or tap a dot for the full story. Arrow keys step through.</p>
-                <div class="hb2-ht" id="hbTimeline" data-unit="timeline:all" data-unit-auto></div>
+                <p class="hbs-hint">Hover or tap a dot for the full story. Arrow keys step through.</p>
+                <div class="hbs-ht" id="hbTimeline" data-unit="timeline:all" data-unit-auto></div>
               </Fragment>
             )}
           </div>
@@ -193,11 +193,11 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
       <p class="hb-footnote" id="hbFootnote"></p>
     </div>
 
-    <aside class="hb2-side" aria-label="At a glance">
-      <h2 class="hb2-rail-h">At a glance</h2>
-      <div class="hb2-glance" id="hbGlance"></div>
-      <div class="hb2-card hb2-news">
-        <h3 class="hb2-card-h">Latest labor news</h3>
+    <aside class="hbs-side" aria-label="At a glance">
+      <h2 class="hbs-rail-h">At a glance</h2>
+      <div class="hbs-glance" id="hbGlance"></div>
+      <div class="hbs-card hbs-news">
+        <h3 class="hbs-card-h">Latest labor news</h3>
         <div class="hb-news" id="hbNews"><span class="sidebar-msg">Loading…</span></div>
       </div>
     </aside>
