@@ -17,9 +17,9 @@ const PAGES = [
   ['Home', '', 'scores standings leaders dashboard'],
   ['Dugout', 'dugout/', 'news articles stories headlines feed'],
   ['Schedule', 'schedule/', 'games calendar record'],
-  ['Front Office', 'front-office/', 'injury report il transactions moves payroll contracts luxury tax salary 40-man roster gm general manager president owner brass executives track record draft history who runs chain of command'],
+  ['Front Office', 'front-office/', 'injury report il transactions moves payroll contracts luxury tax salary 40-man roster gm general manager president owner brass executives coaches coaching staff who runs chain of command'],
   ['Front Office Explainer', 'front-office/explainer/', 'explainer learn how a front office works front office 101 explained org chart gm general manager president of baseball operations scouting analytics player development manager payroll budget luxury tax calendar rules 40-man roster options dfa designated for assignment rule 5 injured list service time arbitration free agency'],
-  ['League Front Offices', 'front-office/league/', 'gm general managers presidents executives all teams league transactions executive moves hired fired'],
+  ['League Front Offices', 'front-office/league/', 'club executives gm general managers presidents owners coaches all teams league transactions executive moves hired fired'],
   ['Roster', 'depth-chart/', 'depth chart lineup rotation bullpen injured list il'],
   ['Around the Horn', 'around-the-horn/', 'league news stories'],
   ['Hardball', 'hardball/', 'labor cba collective bargaining lockout strike union mlbpa salary cap negotiations'],
@@ -27,6 +27,7 @@ const PAGES = [
   ['Trades', 'trades/', 'transactions trade deadline rumors signings'],
   ['Draft', 'draft/', 'prospects picks amateur'],
   ['Postseason', 'postseason/', 'playoffs bracket wild card world series'],
+  ['History', 'history/', 'franchise history world series titles championships former names cities track record seasons records october draft history'],
 ];
 const PLAYERS_URL = `${MLB}/sports/1/players?season=${SEASON}`
   + '&fields=people,id,fullName,primaryNumber,currentTeam,primaryPosition,abbreviation';

@@ -3,7 +3,7 @@
 // public/hardball.json (hand-curated, every position sourced and dated):
 // this file renders status, issues, timeline, basics and news;
 // hardballExplore.js renders the interactive parts (career stages,
-// arguments, numbers, voices, costs, your view); hardballSections.js makes
+// arguments, numbers, voices, costs, your view); hardballNav.js makes
 // the sections collapsible. League-wide only, so it works before a team
 // is picked.
 import './theme.js';
@@ -198,7 +198,7 @@ function startClock(data) {
 const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
 const shortDate = iso => `${MON[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
 const shortTitle = t => {
-  if (t.short) return t.short;
+  if (t.short ?? t.banner) return t.short ?? t.banner;
   const s = t.title.split(/[;:]/)[0].trim();
   if (s.length <= 26) return s;
   let o = '';

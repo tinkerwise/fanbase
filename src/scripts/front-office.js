@@ -1,8 +1,9 @@
 // ── Front Office page ─────────────────────────────────────────────
 // The selected team's front office (#38): its chain of command (owner →
-// president → GM → manager, #40) and track record from its curated file
-// (frontOfficeData.js), Home's four team widgets, open (sidebars.js), its
-// last five drafts and front office news. Each job in the chain opens a
+// president → GM → manager, #40) from its curated file
+// (frontOfficeData.js), then the manager's coaching staff live from MLB,
+// Home's four team widgets, open (sidebars.js), and front office news.
+// Track Record and Draft History live on the History page (history.js). Each job in the chain opens a
 // popover (foLearn.js, #43) that links into the Front Office Explainer
 // (/front-office/explainer/). Links to Roster, Trades, Draft and the
 // league page are FrontOfficeLinks.astro.
@@ -11,7 +12,8 @@ import { requireTeam } from './teamPicker.js';
 import { TEAM } from './config.js';
 import { $, esc, teamLogoSrc } from './utils.js';
 import { loadInjuryReport, loadTransactions, loadContracts, loadRoster } from './sidebars.js';
-import { loadTeamFile, asOfLabel, chainOfCommand, loadGoogleNews } from './frontOfficeData.js';
+import { loadTeamFile, asOfLabel, chainOfCommand, loadGoogleNews, loadCoaches } from './frontOfficeData.js';
+import { initCollapsible } from './collapsibleSections.js';
 import { learnButton } from './foLearn.js';
 
 function renderHero(team, file) {
@@ -54,6 +56,11 @@ const RUNGS = {
     label: 'General Manager',
     does: 'The top baseball executive here, reporting straight to ownership. Sets the plan and builds the roster: trades, contracts, scouting, analytics and player development.',
     learn: 'gm',
+  },
+  staff: {
+    label: 'Coaching Staff',
+    does: 'Works under the manager. The bench coach is the right hand; the pitching and hitting coaches run their halves of the game day to day.',
+    learn: 'manager',
   },
   manager: {
     label: 'Manager',
@@ -106,63 +113,46 @@ function renderChain(team, file) {
     else if (chain.president) rungs.push(rung('gm', null, `No general manager listed. The ${chain.president.title.toLowerCase()} and staff cover the job.`));
   }
   if (chain.manager) rungs.push(rung('manager', chain.manager));
+  // Level three: the coaching staff, filled in from MLB below
+  rungs.push(`<li class="fo-rung fo-rung--staff">
+    <div class="fo-rung-role">
+      <span class="fo-rung-label">${esc(RUNGS.staff.label)}</span>
+      <p class="fo-rung-does">${esc(RUNGS.staff.does)}</p>
+    </div>
+    <div class="fo-rung-people" id="foStaff"><span class="sidebar-msg">Loading…</span></div>
+  </li>`);
   // Anyone whose title fits none of the rungs still gets a card
   const placed = new Set([chain.president, chain.gm, chain.manager]);
   const others = (file?.brass ?? []).filter(p => !placed.has(p));
   wrap.innerHTML = `<ol class="fo-chain">${rungs.join('')}</ol>`
     + (others.length ? `<div class="fo-brass fo-brass--others">${others.map(personCard).join('')}</div>` : '');
+  renderStaff(team);
 }
 
-function renderRecord(file) {
-  const wrap = $('foRecord');
-  const rows = file?.eraRecord ?? [];
-  if (!rows.length) {
-    wrap.innerHTML = '<span class="sidebar-msg">Season records aren\'t available yet.</span>';
+// The coaching staff as a compact grid: key jobs first (bench, pitching,
+// hitting), the rest behind "More coaches"
+async function renderStaff(team) {
+  const wrap = $('foStaff');
+  if (!wrap) return;
+  const coaches = await loadCoaches(team.id);
+  if (!coaches.length) {
+    wrap.innerHTML = '<p class="fo-rung-gap">The coaching staff isn\'t listed right now.</p>';
     return;
   }
-  $('foRecordNote').textContent = `last ${rows.length} seasons`;
-  const body = [...rows].reverse().map(r => {
-    const winning = r.w > r.l;
-    return `<tr>
-      <th scope="row">${esc(r.year)}</th>
-      <td class="fo-num${winning ? ' fo-win' : ''}">${esc(r.w)}</td>
-      <td class="fo-num">${esc(r.l)}</td>
-      <td class="fo-num">${esc(r.pct)}</td>
-      <td>${esc(r.finish)}</td>
-      <td class="fo-record-note">${esc(r.note)}</td>
-    </tr>`;
-  }).join('');
-  wrap.innerHTML = `<div class="fo-table-wrap"><table class="fo-record">
-    <thead><tr><th scope="col">Year</th><th scope="col" class="fo-num">W</th><th scope="col" class="fo-num">L</th><th scope="col" class="fo-num">Pct</th><th scope="col">Finish</th><th scope="col">Postseason</th></tr></thead>
-    <tbody>${body}</tbody>
-  </table></div>`;
-}
-
-function renderDrafts(file) {
-  const wrap = $('foDrafts');
-  const classes = (file?.recentDraftClasses ?? []).filter(c => c.picks?.length);
-  if (!classes.length) {
-    wrap.innerHTML = '<span class="sidebar-msg">Draft history isn\'t available yet.</span>';
-    return;
-  }
-  wrap.innerHTML = `<div class="fo-drafts">${[...classes].reverse().map(c => `
-    <div class="fo-draft-class">
-      <span class="fo-draft-year">${esc(c.year)}</span>
-      ${c.picks.map(p => `<div class="fo-draft-pick">
-        <span class="fo-draft-slot">Rd ${esc(p.round)} · #${esc(p.overall)}</span>
-        <span class="fo-draft-name">${esc(p.name)} <span class="fo-draft-pos">${esc(p.pos)}</span></span>
-        <span class="fo-draft-status">${esc(p.status)}</span>
-      </div>`).join('')}
-    </div>`).join('')}</div>`;
+  const cell = c => `<div class="fo-staff-item"><span class="fo-staff-job">${esc(c.job)}</span><span class="fo-staff-name">${esc(c.name)}</span></div>`;
+  const key = coaches.slice(0, 4);
+  const rest = coaches.slice(4);
+  wrap.innerHTML = `<div class="fo-staff">${key.map(cell).join('')}</div>`
+    + (rest.length ? `<details class="fo-staff-more"><summary>More coaches (${rest.length})</summary><div class="fo-staff">${rest.map(cell).join('')}</div></details>` : '');
 }
 
 async function loadCurated() {
   const file = await loadTeamFile(TEAM.id);
   renderHero(TEAM, file);
   renderChain(TEAM, file);
-  renderRecord(file);
-  renderDrafts(file);
 }
+
+const sections = initCollapsible({ key: 'fb_fo_collapsed', toggleId: 'foToggleAll' });
 
 if (requireTeam()) {
   Promise.allSettled([
@@ -176,6 +166,7 @@ if (requireTeam()) {
   ]).then(() => {
     // A link to a section (#fo-drafts) jumped before the sections above it
     // filled in and pushed it down; jump again now they're in place
-    if (location.hash.startsWith('#fo-')) document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' });
+    // (opening its section first if it's collapsed)
+    if (location.hash.startsWith('#fo-')) sections.reveal(location.hash);
   });
 }
