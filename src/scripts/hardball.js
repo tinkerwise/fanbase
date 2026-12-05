@@ -229,7 +229,7 @@ function renderTimeline(data) {
         prevYear = y;
         const cls = [it.date > today ? 'up' : '', /lockout/i.test(it.title) ? 'key' : '', it.off ? 'off' : ''].filter(Boolean).join(' ');
         return `<button type="button" class="hbs-dot ${cls}" style="left:${x}px" data-k="${k++}" aria-expanded="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
-          <span class="hbs-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}</span>`;
+          <span class="hbs-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}${it.note ? ` (${esc(it.note.toLowerCase())})` : ''}</span>`;
       }).join('')}</div>`);
     }
     el.innerHTML = `${out.join('')}<div class="hbs-pop" hidden role="dialog"></div>`;
