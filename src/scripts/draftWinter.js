@@ -182,7 +182,7 @@ async function renderRule5(plan, links) {
     protectBody = `<p class="dw-text">Prospects the ${esc(nick)} added to the 40-man roster ahead of the deadline, so other clubs can't take them:</p>`
       + list(added.map(t => `<li><span class="dw-pos">${esc(position(t))}</span> ${playerLink(t)}</li>`), 'No additions reported.');
   } else {
-    protectBody = `<p class="dw-text">Minor leaguers become eligible after four or five seasons, depending on how old they were when they signed. A club protects one by adding him to its 40-man roster; anyone left off can be taken.</p>`;
+    protectBody = `<p class="dw-text">Minor leaguers become eligible after four or five seasons, depending on how old they were when they signed. A club protects a prospect by adding the player to its 40-man roster; anyone left off can be taken.</p>`;
   }
   if (count != null) {
     protectBody += `<p class="dw-text dw-count"><strong>${count} of 40</strong> spots filled on the ${esc(nick)}' 40-man roster${count < 40 ? `, room for ${40 - count} more` : ', full'}. <a href="${BASE}front-office/#fo-players">See the roster</a></p>`;
@@ -202,10 +202,10 @@ async function renderRule5(plan, links) {
     const lost = r5.filter(t => t.fromTeam?.id === TEAM_ID).map(t => row(t, `to the ${esc(teamName(t.toTeam?.id))}`));
     draftBody = `<h4 class="dw-sub">Picked by the ${esc(nick)}</h4>${list(taken, 'No picks.')}
       <h4 class="dw-sub">Taken from the ${esc(nick)}</h4>${list(lost, 'Nobody taken.')}
-      <p class="dw-text dw-note">A major league pick has to stay on his new team's big-league roster all season, or be offered back to his old club.</p>`;
+      <p class="dw-text dw-note">A major league pick has to stay on the new team's big-league roster all season, or be offered back to the original club.</p>`;
   } else {
     draftBody = `<p class="dw-text">Held on the last day of the Winter Meetings. Clubs with an open 40-man spot pick, in reverse order of last season's standings.</p>
-      <p class="dw-text">A major league pick has to stay on his new team's big-league roster all season, or be offered back to his old club. A Triple-A phase follows, with no such rule.</p>`;
+      <p class="dw-text">A major league pick has to stay on the new team's big-league roster all season, or be offered back to the original club. A Triple-A phase follows, with no such rule.</p>`;
   }
   const draftWhen = rule5
     ? `${esc(fmtDay(rule5))} · ${esc(whenText(rule5))}${noteHtml(plan.rule5Entry)}${sourceHtml(plan.rule5Source)}`
