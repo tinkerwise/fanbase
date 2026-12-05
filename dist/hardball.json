@@ -1,13 +1,13 @@
 {
   "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference.",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-05",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
     "headline": "Lockout begins; union says it won't be bullied into a cap",
-    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal.",
-    "asOf": "2026-12-02",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal. The major-league portion of the Winter Meetings (Dec. 7–9, San Diego) is canceled and the Rule 5 Draft is on hold; the Cubs canceled their January fan convention. On Dec. 4 Manfred said he's optimistic about a deal before any 2027 games are lost.",
+    "asOf": "2026-12-05",
     "sources": [
       {
         "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
@@ -18,6 +18,14 @@
         "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
       },
       {
+        "label": "Front Office Sports via Yahoo (Dec 4)",
+        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
+      },
+      {
+        "label": "MLB Trade Rumors: Manfred on SiriusXM (Dec 4)",
+        "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
+      },
+      {
         "label": "MLB.com: Manfred's letter (Dec 1)",
         "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
       },
@@ -26,7 +34,7 @@
         "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
       }
     ],
-    "short": "Owners locked out the players at 12:01 a.m. ET Dec. 2 after talks ended without a deal; the fight is over a salary cap. Signings and trades of major-league players are frozen, and no new session is scheduled.",
+    "short": "Owners locked out the players at 12:01 a.m. ET Dec. 2 after talks ended without a deal; the fight is over a salary cap. Signings and trades are frozen, the Winter Meetings are canceled, and no new session is scheduled.",
     "nextSession": "None scheduled"
   },
   "parties": {
@@ -594,6 +602,26 @@
         "label": "ESPN/AP (Dec 2)",
         "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
       }
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Winter Meetings and fanfests canceled",
+      "detail": "The major-league portion of the Winter Meetings, set for Dec. 7–9 in San Diego, is canceled (USA Today first reported it Dec. 1); a limited minor-league portion goes on. The Rule 5 Draft is on hold indefinitely, and the Cubs cancel their 2027 fan convention, citing the lack of current players.",
+      "source": {
+        "label": "Front Office Sports via Yahoo (Dec 4)",
+        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
+      },
+      "short": "Meetings canceled"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Manfred: reform matters more than TV money",
+      "detail": "On SiriusXM's Mad Dog Sports Radio, Manfred repeats that a cap and floor would be good for the game and says he's optimistic about a deal before 2027 games are canceled. Asked about broadcast deals that would extend a year if 60 or more games are missed, he says reform is many times more important.",
+      "source": {
+        "label": "MLB Trade Rumors: Manfred on SiriusXM (Dec 4)",
+        "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
+      },
+      "short": "Manfred on TV money"
     }
   ],
   "explainer": [

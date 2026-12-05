@@ -1,6 +1,6 @@
 {
-  "_readme": "Baseball's key dates, shared by every calendar (#42): Schedule (tag schedule: markers on the calendar), Cleanup (cleanup), Hardball's timeline (hardball) and the Draft page (draft). Each entry has a stable id (kind-year). Entries with from: 'api' are MLB's season dates as first announced. The site merges in MLB's current dates live (src/scripts/keyDates.js, re-checked once a week) and shows MLB's date when they differ, adds seasons MLB has scheduled and drops entries 14 days past; `npm run refresh-key-dates` writes the same changes into this file. The rest are hand-curated with a source and updated from the news. A date that moves keeps the old one in `history` [{date, dateEnd?, recorded, source}]; pages show only the current date, with a footnote under each list saying dates are kept current. `status` is 'postponed' or 'canceled' when that's what happened (default: scheduled). Optional: time (Eastern, HH:MM), dateText + sort for a date without a fixed day, teamNotes keyed by team id, link ('hardball'), hardballDetail/hardballSource for Hardball's timeline, bannerLabel (a short name for Home's Hardball banner timeline).",
-  "updated": "2026-12-01",
+  "_readme": "Baseball's key dates, shared by every calendar (#42): Schedule (tag schedule: markers on the calendar), Cleanup (cleanup), Hardball's timeline (hardball) and the Draft page (draft). Each entry has a stable id (kind-year). Entries with from: 'api' are MLB's season dates as first announced. The site merges in MLB's current dates live (src/scripts/keyDates.js, re-checked once a week) and shows MLB's date when they differ, adds seasons MLB has scheduled and drops entries 14 days past; `npm run refresh-key-dates` writes the same changes into this file. The rest are hand-curated with a source and updated from the news. A date that moves keeps the old one in `history` [{date, dateEnd?, recorded, source}]; pages show only the current date, with a footnote under each list saying dates are kept current. `status` is 'postponed' or 'canceled' when that's what happened (default: scheduled), with `statusSource` saying who reported it. Optional: time (Eastern, HH:MM), dateText + sort for a date without a fixed day, teamNotes keyed by team id, link ('hardball'), hardballDetail/hardballSource for Hardball's timeline, bannerLabel (a short name for Home's Hardball banner timeline).",
+  "updated": "2026-12-05",
   "dates": [
     {
       "id": "ws-ends-2026",
@@ -118,8 +118,8 @@
       "date": "2026-12-07",
       "dateEnd": "2026-12-09",
       "title": "Winter Meetings",
-      "detail": "San Diego.",
-      "hardballDetail": "San Diego, Dec. 7–9. Usually the offseason's busiest week of signings and trades; under the lockout, deals for players on 40-man rosters are frozen. No bargaining session is scheduled.",
+      "detail": "San Diego. The major-league portion is canceled because of the lockout; a limited minor-league portion goes on.",
+      "hardballDetail": "San Diego, Dec. 7–9. Usually the offseason's busiest week of signings and trades. The major-league portion is canceled because of the lockout (first reported by USA Today on Dec. 1); a limited minor-league portion goes on.",
       "bannerLabel": "Winter Meetings",
       "tags": [
         "cleanup",
@@ -129,13 +129,22 @@
       "source": {
         "label": "Just Baseball: 2026-27 offseason key dates",
         "url": "https://www.justbaseball.com/mlb/offseason-schedule-key-dates-lockout/"
+      },
+      "status": "canceled",
+      "hardballSource": {
+        "label": "Front Office Sports via Yahoo (Dec 4)",
+        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
+      },
+      "statusSource": {
+        "label": "Front Office Sports via Yahoo (Dec 4)",
+        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
       }
     },
     {
       "id": "rule5-draft-2026",
       "date": "2026-12-09",
       "title": "Rule 5 Draft",
-      "detail": "The last day of the Winter Meetings.",
+      "detail": "Normally the last day of the Winter Meetings. On hold indefinitely under the lockout.",
       "tags": [
         "cleanup",
         "schedule",
@@ -144,6 +153,11 @@
       "source": {
         "label": "MLive/Yahoo: 2026-27 offseason calendar",
         "url": "https://sports.yahoo.com/articles/mlb-2026-27-offseason-calendar-173640717.html"
+      },
+      "status": "postponed",
+      "statusSource": {
+        "label": "Front Office Sports via Yahoo (Dec 4)",
+        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
       }
     },
     {
