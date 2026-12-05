@@ -60,7 +60,7 @@
       "tiedToCap": true,
       "mlb": {
         "short": "$258.2M cap and $180.2M floor from 2028, 50-50 revenue split; escrow dropped Nov. 24.",
-        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap. On low spenders, MLB's answer is the floor; spokesman Glen Caplin said the union's alternative would \"exacerbate\" competitive balance problems.",
+        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap. On low spenders, MLB's answer is the floor; spokesperson Glen Caplin said the union's alternative would \"exacerbate\" competitive balance problems.",
         "date": "2026-12-01",
         "sources": [
           {
@@ -2402,7 +2402,7 @@
       }
     },
     {
-      "q": "If an owner can afford a star, he should be free to pay him any amount, for any length.",
+      "q": "If an owner can afford a star, they should be free to pay that player any amount, for any length.",
       "lean": "mlbpa",
       "issue": "free-agency",
       "ask": "Do the biggest contracts lift pay for everyone, or only for the few who get them?",
