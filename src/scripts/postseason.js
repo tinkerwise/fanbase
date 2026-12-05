@@ -582,8 +582,7 @@ function renderSpotlight() {
     ${logo}
     <div class="postseason-spot-body">
       <div class="event-spotlight-kicker">${esc(TEAM_NICK)}</div>
-      <div class="postseason-spot-line">Watching from home this October</div>
-      <div class="postseason-spot-sub">Finished ${rec.wins}–${rec.losses}${gb}</div>
+      <div class="postseason-spot-line">Finished ${rec.wins}–${rec.losses}${gb}</div>
       <a class="postseason-spot-link" href="${import.meta.env.BASE_URL}schedule/">Season results →</a>
     </div>
   </div>`;
@@ -594,7 +593,8 @@ function renderInfo() {
   const el = $('psInfo');
   if (!el) return;
   const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const rows = ROUND_ORDER.map(type => {
+  // Newest round first, so the latest results sit at the top of the sidebar.
+  const rows = [...ROUND_ORDER].reverse().map(type => {
     const games = state.games.filter(g => g.gameType === type);
     if (!games.length) return '';
     const first = new Date(games[0].gameDate);

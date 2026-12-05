@@ -74,11 +74,10 @@ import{F as e,G as t,H as n,J as r,K as i,N as a,O as o,V as s,_ as c,c as l,i a
     ${s}
     <div class="postseason-spot-body">
       <div class="event-spotlight-kicker">${f(r)}</div>
-      <div class="postseason-spot-line">Watching from home this October</div>
-      <div class="postseason-spot-sub">Finished ${o.wins}–${o.losses}${c}</div>
+      <div class="postseason-spot-line">Finished ${o.wins}–${o.losses}${c}</div>
       <a class="postseason-spot-link" href="/fanbase/schedule/">Season results →</a>
     </div>
-  </div>`}function we(){let e=p(`psInfo`);if(!e)return;let t=e=>e.toLocaleDateString(`en-US`,{month:`short`,day:`numeric`}),n=y.map(e=>{let n=C.games.filter(t=>t.gameType===e);if(!n.length)return``;let r=new Date(n[0].gameDate),i=new Date(n[n.length-1].gameDate),a=[...C.series.values()].filter(t=>t.type===e),o=a.length&&a.every(e=>e.winner)&&a.length==={F:4,D:4,L:2,W:1}[e],s=n.some(e=>e.status?.abstractGameState!==`Preview`),c=o?`Complete`:s?`In progress`:`Upcoming`,l=[...new Set(n.map(P).filter(Boolean))].slice(0,3).join(`, `);return`<div class="postseason-info-row postseason-info-row--${c.toLowerCase().replace(` `,`-`)}">
+  </div>`}function we(){let e=p(`psInfo`);if(!e)return;let t=e=>e.toLocaleDateString(`en-US`,{month:`short`,day:`numeric`}),n=[...y].reverse().map(e=>{let n=C.games.filter(t=>t.gameType===e);if(!n.length)return``;let r=new Date(n[0].gameDate),i=new Date(n[n.length-1].gameDate),a=[...C.series.values()].filter(t=>t.type===e),o=a.length&&a.every(e=>e.winner)&&a.length==={F:4,D:4,L:2,W:1}[e],s=n.some(e=>e.status?.abstractGameState!==`Preview`),c=o?`Complete`:s?`In progress`:`Upcoming`,l=[...new Set(n.map(P).filter(Boolean))].slice(0,3).join(`, `);return`<div class="postseason-info-row postseason-info-row--${c.toLowerCase().replace(` `,`-`)}">
       <div class="postseason-info-main">
         <span class="postseason-info-round">${f(v[e].label)}</span>
         <span class="postseason-info-dates">${f(t(r))}${+r==+i?``:`–${f(t(i))}`}</span>
