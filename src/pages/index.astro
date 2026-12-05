@@ -55,8 +55,8 @@ import { LATEST_WS } from '../scripts/franchiseHistory.js';
   </div>
 
   <!-- Hardball (#20): shown in the offseason or a lockout (season.js).
-       A scoreboard strip: day counter, a catchy tag and the headline, a mini
-       timeline to Opening Day, and a meter against the longest stoppage.
+       A scoreboard strip: day counter, an "MLB • Lockout" kicker and the
+       headline, a mini timeline of the big labor stops, and a meter against the longest stoppage.
        season.js fills it; the static text stands if hardball.json fails. -->
   <a class="hardball-banner" href={`${import.meta.env.BASE_URL}hardball/`} data-offseason-only>
     <span class="hb2-clock" aria-hidden="true">
@@ -65,7 +65,7 @@ import { LATEST_WS } from '../scripts/franchiseHistory.js';
       <span class="hb2-clock-sub" id="hardballBannerDaySub">labor talks</span>
     </span>
     <span class="hb2-main">
-      <span class="hardball-banner-kicker"><span class="hb2-pulse" aria-hidden="true"></span>Hardball · <span id="hardballBannerTag">Labor Watch</span></span>
+      <span class="hardball-banner-kicker"><span class="hb2-pulse" aria-hidden="true"></span>MLB • <span id="hardballBannerTag">Lockout</span></span>
       <span class="hardball-banner-text" id="hardballBannerText">MLB labor talks: the CBA expires December 1</span>
       <span class="hb2-track" id="hardballBannerTrack" hidden></span>
       <span class="hb2-meter" id="hardballBannerMeter" hidden></span>
@@ -77,6 +77,8 @@ import { LATEST_WS } from '../scripts/franchiseHistory.js';
       </span>
     </span>
   </a>
+
+
 
   <!-- Page Layout -->
   <div class="page-layout">

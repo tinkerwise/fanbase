@@ -1,6 +1,6 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources.",
-  "lastUpdated": "2026-12-02",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference.",
+  "lastUpdated": "2026-12-04",
   "visibility": "auto",
   "status": {
     "code": "lockout",
@@ -25,7 +25,9 @@
         "label": "CBS Sports timeline",
         "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
       }
-    ]
+    ],
+    "short": "Owners locked out the players at 12:01 a.m. ET Dec. 2 after talks ended without a deal; the fight is over a salary cap. Signings and trades of major-league players are frozen, and no new session is scheduled.",
+    "nextSession": "None scheduled"
   },
   "parties": {
     "mlb": {
@@ -43,10 +45,14 @@
     {
       "id": "salary-cap",
       "title": "Salary cap and floor",
-      "summary": "A hard limit on what each team can spend on players, and a minimum it must spend. MLB is the only major North American league without a cap.",
+      "short": "Salary Cap & Floor",
+      "summary": "A hard limit on what each team can spend on players, and a minimum it must spend. MLB is the only major North American league without a cap. This issue also covers how to make low-payroll teams spend.",
       "status": "open",
+      "gap": "apart",
+      "tiedToCap": true,
       "mlb": {
-        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap.",
+        "short": "$258.2M cap and $180.2M floor from 2028, 50-50 revenue split; escrow dropped Nov. 24.",
+        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap. On low spenders, MLB's answer is the floor; spokesman Glen Caplin said the union's alternative would \"exacerbate\" competitive balance problems.",
         "date": "2026-12-01",
         "sources": [
           {
@@ -72,11 +78,16 @@
           {
             "label": "Sports Illustrated (Dec 2)",
             "url": "https://www.si.com/mlb/mlbpa-players-union-says-owners-lying-about-salary-cap-lockout"
+          },
+          {
+            "label": "CBS Sports",
+            "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
           }
         ]
       },
       "mlbpa": {
-        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap.",
+        "short": "No cap. For low spenders, a \"competitive integrity tax\" instead of a hard floor.",
+        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap. Instead of a hard floor, it proposed a \"competitive integrity tax\" on teams below a minimum payroll, and penalties for teams that don't spend revenue-sharing money on players.",
         "date": "2026-12-02",
         "sources": [
           {
@@ -94,59 +105,7 @@
           {
             "label": "AP via Washington Post (Nov 30)",
             "url": "https://www.washingtonpost.com/sports/mlb/2026/11/30/mlb-lockout-proposals/500a479e-ecad-11f1-9a60-dca748881cec_story.html"
-          }
-        ]
-      }
-    },
-    {
-      "id": "spending-minimum",
-      "title": "Making low-payroll teams spend",
-      "summary": "Both sides say they want competitive balance; they disagree on how to get teams to spend.",
-      "status": "open",
-      "mlb": {
-        "position": "Its answer is the salary floor in the cap system. Responding to the union's plan, MLB spokesman Glen Caplin said it would \"exacerbate\" competitive balance problems rather than address them.",
-        "date": "2026-05-27",
-        "sources": [
-          {
-            "label": "CBS Sports",
-            "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
-          }
-        ]
-      },
-      "mlbpa": {
-        "position": "Proposed a \"competitive integrity tax\" on teams that don't reach a minimum payroll, and penalties for teams that don't spend revenue-sharing money on players.",
-        "date": "2026-05-27",
-        "sources": [
-          {
-            "label": "CBS Sports",
-            "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "luxury-tax",
-      "title": "Luxury tax (competitive balance tax)",
-      "summary": "Today's system: teams that spend past a threshold pay a tax. It's the closest thing MLB has to a cap.",
-      "status": "open",
-      "mlb": {
-        "position": "Would keep the current luxury tax for 2027 with the same thresholds and rates as 2026, then replace it with the cap in 2028. Manfred has said the tax failed to address competitive concerns.",
-        "date": "2026-11-03",
-        "sources": [
-          {
-            "label": "AP via MPR News (Nov 4)",
-            "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
           },
-          {
-            "label": "CBS Sports timeline",
-            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
-          }
-        ]
-      },
-      "mlbpa": {
-        "position": "Proposed raising the first tax threshold from $244 million to $300 million. MLB said that would weaken the tax, freeing about $70 million for the Dodgers' payroll as one example.",
-        "date": "2026-05-27",
-        "sources": [
           {
             "label": "CBS Sports",
             "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
@@ -157,9 +116,13 @@
     {
       "id": "revenue-sharing",
       "title": "Revenue sharing",
+      "short": "Revenue Sharing",
       "summary": "How much money big-market teams pass to small-market teams.",
       "status": "open",
+      "gap": "partial",
+      "tiedToCap": true,
       "mlb": {
+        "short": "Share all media revenue equally from 2028, as part of the cap system.",
         "position": "Would keep the current revenue-sharing plan for 2027, then share all media revenue equally among the 30 clubs from 2028, as part of the cap system's 50-50 split with players. MLB says equal media sharing would also address local TV blackouts.",
         "date": "2026-11-03",
         "sources": [
@@ -170,6 +133,7 @@
         ]
       },
       "mlbpa": {
+        "short": "Agreed Nov. 23 to equal media sharing, from 2027; wants more for low-revenue teams.",
         "position": "On Nov. 23 agreed to MLB's proposal to share all media revenue equally across the 30 clubs, starting in 2027, a year sooner than MLB's plan. Kept its proposal to move hundreds of millions more in non-media revenue to low-revenue teams, raising their support from about $700 million in 2026 to more than $950 million in 2027, with penalties for clubs that pocket the money and bonuses of $10 million to $20 million for those that win.",
         "date": "2026-11-23",
         "sources": [
@@ -185,45 +149,15 @@
       }
     },
     {
-      "id": "draft",
-      "title": "The draft and an international draft",
-      "summary": "How amateur players enter pro baseball, in the U.S. and abroad.",
-      "status": "open",
-      "mlb": {
-        "position": "On Nov. 20 withdrew its plan to make high school players ineligible and proposed keeping today's domestic draft rules, calling it a concession. Still wants an international draft, which it says best addresses corruption in international signings. Has also proposed ending competitive balance picks.",
-        "date": "2026-11-20",
-        "sources": [
-          {
-            "label": "MLB.com (Nov 20)",
-            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
-          },
-          {
-            "label": "MLBPA (Nov 23)",
-            "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
-          }
-        ]
-      },
-      "mlbpa": {
-        "position": "Rejected an international draft on Nov. 20, proposing instead penalties for clubs that break signing rules, an end to pre-agreement deals with prospects, and bigger, tradable bonus pools. For the domestic draft: keep 20 rounds and high school eligibility, bigger bonus pools, draft-pick trades, keep competitive balance picks and strengthen the lottery against tanking.",
-        "date": "2026-11-23",
-        "sources": [
-          {
-            "label": "MLB.com (Nov 20)",
-            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
-          },
-          {
-            "label": "MLBPA (Nov 23)",
-            "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
-          }
-        ]
-      }
-    },
-    {
       "id": "free-agency",
       "title": "Free agency and service time",
+      "short": "Free Agency",
       "summary": "When players can test the open market, and what limits apply to their contracts.",
       "status": "open",
+      "gap": "overlap",
+      "tiedToCap": true,
       "mlb": {
+        "short": "Free agency at five years for players 30+, contract limits, a $500K one-year veteran bonus. Tied to a cap.",
         "position": "Would allow free agency after five years instead of six for players 30 and older and end the qualifying offer's draft-pick compensation. Would limit contracts to five years (six to re-sign a team's own player) and any one salary to 15% of the cap. On Nov. 23 added a $500,000 centrally funded bonus each club could give one veteran (six-plus years) on a one-year deal of $10 million or less. All tied to a cap.",
         "date": "2026-11-23",
         "sources": [
@@ -238,6 +172,7 @@
         ]
       },
       "mlbpa": {
+        "short": "Free agency at five years for players 30+, and end the qualifying offer.",
         "position": "Proposed free agency after five years instead of six for players 30 and older, ending the qualifying offer, and more compensation for low-revenue teams that lose free agents. Its first proposals (May) also asked for expanded salary arbitration rights.",
         "date": "2026-05-27",
         "sources": [
@@ -253,11 +188,15 @@
       }
     },
     {
-      "id": "minimum-salary",
-      "title": "Minimum salary",
-      "summary": "What the lowest-paid players earn. Today's minimum is $780,000.",
+      "id": "early-career-pay",
+      "title": "Early-career pay",
+      "short": "Early-Career Pay",
+      "summary": "What players earn before free agency: the minimum salary (today $780,000), the pre-arbitration bonus pool and salary arbitration.",
       "status": "open",
+      "gap": "apart",
+      "tiedToCap": true,
       "mlb": {
+        "short": "$1M minimum in 2027, a bigger pre-arb pool, a 5% bonus for settling arbitration. Tied to a cap.",
         "position": "Nov. 23 version: the minimum rises from $780,000 to $1 million in 2027, then grows with the cap; pre-arbitration players with a full year get at least $100,000 more from a bonus pool rising from $50 million to $65 million, then $75 million; and arbitration-eligible players who settle without a hearing get a 5% signing bonus. Tied to a cap.",
         "date": "2026-11-23",
         "sources": [
@@ -268,6 +207,7 @@
         ]
       },
       "mlbpa": {
+        "short": "$1.5M minimum and a $180M pre-arbitration pool.",
         "position": "Proposed raising the minimum to $1.5 million and more than tripling the pre-arbitration bonus pool to $180 million. Meyer said MLB's Nov. 23 offer added no overall player compensation.",
         "date": "2026-11-23",
         "sources": [
@@ -283,11 +223,89 @@
       }
     },
     {
+      "id": "draft",
+      "title": "The draft and an international draft",
+      "short": "Draft",
+      "summary": "How amateur players enter pro baseball, in the U.S. and abroad.",
+      "status": "open",
+      "gap": "partial",
+      "tiedToCap": false,
+      "mlb": {
+        "short": "Dropped its high school ban Nov. 20; still wants an international draft.",
+        "position": "On Nov. 20 withdrew its plan to make high school players ineligible and proposed keeping today's domestic draft rules, calling it a concession. Still wants an international draft, which it says best addresses corruption in international signings. Has also proposed ending competitive balance picks.",
+        "date": "2026-11-20",
+        "sources": [
+          {
+            "label": "MLB.com (Nov 20)",
+            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
+          },
+          {
+            "label": "MLBPA (Nov 23)",
+            "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
+          }
+        ]
+      },
+      "mlbpa": {
+        "short": "No international draft; penalties and bigger, tradable bonus pools instead.",
+        "position": "Rejected an international draft on Nov. 20, proposing instead penalties for clubs that break signing rules, an end to pre-agreement deals with prospects, and bigger, tradable bonus pools. For the domestic draft: keep 20 rounds and high school eligibility, bigger bonus pools, draft-pick trades, keep competitive balance picks and strengthen the lottery against tanking.",
+        "date": "2026-11-23",
+        "sources": [
+          {
+            "label": "MLB.com (Nov 20)",
+            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
+          },
+          {
+            "label": "MLBPA (Nov 23)",
+            "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "luxury-tax",
+      "title": "Luxury tax (competitive balance tax)",
+      "short": "Luxury Tax",
+      "summary": "Today's system: teams that spend past a threshold pay a tax. It's the closest thing MLB has to a cap.",
+      "status": "open",
+      "gap": "apart",
+      "tiedToCap": false,
+      "mlb": {
+        "short": "Keep today's tax in 2027, replace it with the cap in 2028.",
+        "position": "Would keep the current luxury tax for 2027 with the same thresholds and rates as 2026, then replace it with the cap in 2028. Manfred has said the tax failed to address competitive concerns.",
+        "date": "2026-11-03",
+        "sources": [
+          {
+            "label": "AP via MPR News (Nov 4)",
+            "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
+          },
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          }
+        ]
+      },
+      "mlbpa": {
+        "short": "Raise the first threshold from $244M to $300M.",
+        "position": "Proposed raising the first tax threshold from $244 million to $300 million. MLB said that would weaken the tax, freeing about $70 million for the Dodgers' payroll as one example.",
+        "date": "2026-05-27",
+        "sources": [
+          {
+            "label": "CBS Sports",
+            "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
+          }
+        ]
+      }
+    },
+    {
       "id": "schedule",
       "title": "Season length and playoffs",
+      "short": "Season & Playoffs",
       "summary": "How many games are played, and how the postseason works.",
       "status": "open",
+      "gap": "apart",
+      "tiedToCap": true,
       "mlb": {
+        "short": "154 games from 2029, best-of-seven Division Series. Tied to a cap.",
         "position": "Proposed a 154-game season starting in 2029 (down from 162) with a standard weekly off day, best-of-seven Division Series, and letting higher seeds pick their Wild Card and Division Series opponents. All contingent on a cap.",
         "date": "2026-10-08",
         "sources": [
@@ -302,12 +320,48 @@
         ]
       },
       "mlbpa": {
+        "short": "Says it will respond at the table; no counterproposal reported.",
         "position": "Said all of MLB's proposals remain \"contingent on players' agreement to a salary cap,\" adding: \"Players will weigh in on these proposals and we will respond at the bargaining table.\"",
         "date": "2026-10-08",
         "sources": [
           {
             "label": "amNY (Reuters)",
             "url": "https://www.amny.com/sports/mlb-154-game-proposal-10-8-26/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rosters",
+      "title": "Rosters",
+      "short": "Rosters",
+      "summary": "Roster size, injured-list stints and how often players can be sent to the minors.",
+      "status": "open",
+      "gap": "apart",
+      "tiedToCap": true,
+      "mlb": {
+        "short": "Weekly rosters, up to 14 pitchers, shorter IL stints, fewer options. Tied to a cap.",
+        "position": "Proposed Aug. 27: weekly 26-man rosters, up to 14 pitchers, the 10- and 15-day injured lists cut to one and two weeks, and four in-season minor-league options instead of five. On Nov. 3 it added ending the fourth option year and shortening Rule 5 protection by a year. All contingent on a cap.",
+        "date": "2026-11-03",
+        "sources": [
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
+          {
+            "label": "AP via MPR News (Nov 4)",
+            "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
+          }
+        ]
+      },
+      "mlbpa": {
+        "short": "Says roster churn can be limited without a cap; has offered its own alternatives.",
+        "position": "Meyer said the suggestion that the only way to limit roster churn is with a salary cap is \"entirely unserious,\" and that the union has proposed alternatives that don't involve a cap.",
+        "date": "2026-08-27",
+        "sources": [
+          {
+            "label": "ClutchPoints (Aug 27)",
+            "url": "https://clutchpoints.com/mlb/mlb-stories/mlb-news-mlbpa-bruce-meyer-salary-cap-unserious"
           }
         ]
       }
@@ -353,6 +407,7 @@
     {
       "date": "2026-05-12",
       "title": "Formal talks open",
+      "banner": "Talks open",
       "detail": "First official bargaining session, in New York. Both sides outline their positions; no proposals yet.",
       "source": {
         "label": "MLB Trade Rumors",
@@ -515,6 +570,7 @@
     {
       "date": "2026-11-30",
       "title": "Scottsdale talks, day 1",
+      "banner": "Last talks",
       "detail": "Nearly three hours on international play and minor economics; no movement on the cap. Players elect their executive subcommittee at the union's annual board meeting.",
       "source": {
         "label": "CBS Sports timeline",
@@ -1991,7 +2047,7 @@
         "ap-ws",
         "fox-meyer"
       ],
-      "issue": "spending-minimum"
+      "issue": "salary-cap"
     },
     {
       "id": "balance",
@@ -2013,7 +2069,7 @@
         "mlb-smallmkt",
         "ap-ws"
       ],
-      "issue": "spending-minimum"
+      "issue": "salary-cap"
     },
     {
       "id": "split",
@@ -2110,7 +2166,7 @@
       "sources": [
         "iza"
       ],
-      "issue": "spending-minimum"
+      "issue": "salary-cap"
     },
     {
       "id": "lockout",
@@ -2139,7 +2195,6 @@
       "label": "Small-market teams can contend",
       "issues": [
         "salary-cap",
-        "spending-minimum",
         "revenue-sharing"
       ],
       "tradeoff": "A cap limits what the richest clubs can spend; the union's plan relies on owners choosing to spend more."
@@ -2148,7 +2203,7 @@
       "id": "playerpay",
       "label": "Players are paid what they're worth",
       "issues": [
-        "minimum-salary",
+        "early-career-pay",
         "salary-cap",
         "luxury-tax"
       ],
@@ -2167,7 +2222,7 @@
       "label": "Young players get paid sooner",
       "issues": [
         "free-agency",
-        "minimum-salary"
+        "early-career-pay"
       ],
       "tradeoff": "Both sides proposed earlier free agency for older players; MLB makes it conditional on a cap."
     },
@@ -2202,7 +2257,7 @@
       "when": "Years 0–3",
       "now": "Teams set pay, mostly near the $780,000 minimum, plus a $50M bonus pool shared by top young players.",
       "issues": [
-        "minimum-salary"
+        "early-career-pay"
       ]
     },
     {
@@ -2210,7 +2265,7 @@
       "when": "About years 3–6",
       "now": "Players can take a salary dispute to an arbitrator; most settle first.",
       "issues": [
-        "minimum-salary",
+        "early-career-pay",
         "free-agency"
       ]
     },
@@ -2247,6 +2302,244 @@
       "section": "sides",
       "blurb": "At Atlanta Braves Holdings' investor day in June 2025, Manfred named three goals of MLB's Committee on Economic Reform, all aimed at franchise values: a national media strategy, cost certainty in player pay, and less revenue sharing. Some of the clip is Braves executives speaking. The post's text, including its valuation figures and its view that the cap isn't about competitive balance, is the poster's opinion.",
       "note": "Manfred's remarks are cited in the salary cap arguments below and in How it works."
+    }
+  ],
+  "think": {
+    "now": "A lockout costs fans little in December. When does that change, and for whom?",
+    "issues": "If you could win only one of these issues, which would you trade the others for?",
+    "numbers": "Two honest counts of the same money differ by seven points. What would you need to know to pick one?",
+    "stakes": "Who pays for a stoppage without having a seat at the table?",
+    "basics": "Can a rule that helps one group of players hurt another?",
+    "timeline": "Which moment here changed the talks most, and what makes you think so?"
+  },
+  "take": [
+    {
+      "q": "A salary cap is the best way to give small-market teams a fair shot at winning.",
+      "lean": "mlb",
+      "issue": "salary-cap",
+      "ask": "If a cap didn't fix balance in leagues where markets differ a lot in size, what would?",
+      "ifAgree": {
+        "who": "The players and independent research would point out",
+        "text": "The 2026 World Series was the Brewers over the Rays, two of the lowest payrolls. A March 2026 study of all four leagues found a cap plus floor ineffective where market sizes vary widely, as in MLB.",
+        "sources": [
+          {
+            "label": "AP: Brewers win the World Series",
+            "url": "https://www.ksat.com/sports/2026/10/29/brewers-beat-the-rays-4-1-in-game-5-to-win-the-first-world-series-title-in-franchise-history/"
+          },
+          {
+            "label": "IZA study (Mar 2026)",
+            "url": "https://www.iza.org/publications/dp/18491"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "MLB would point out",
+        "text": "The top-5 to bottom-5 payroll ratio hit a record 4.7 in 2025, and the Dodgers spent about seven times the lowest payroll. MLB says top-5 payroll teams averaged 89 wins from 1998 to 2025, vs. 74 for the bottom five.",
+        "sources": [
+          {
+            "label": "AP via Fox Sports",
+            "url": "https://www.foxsports.com/stories/mlb/dodgers-shattered-mlb-spending-record-2025-515-million-7x-lowest-payroll"
+          },
+          {
+            "label": "MLB.com (league source)",
+            "url": "https://www.mlb.com/rays/news/mlb-payroll-disparity"
+          }
+        ]
+      }
+    },
+    {
+      "q": "Players should get a guaranteed 50% of baseball's revenue, like in other leagues.",
+      "lean": "mlb",
+      "issue": "revenue-sharing",
+      "ask": "Who decides what counts as revenue, and does that matter more than the percentage?",
+      "ifAgree": {
+        "who": "The players would point out",
+        "text": "The union says players already get about 54% by its count, so a 50% share would be a pay cut of roughly half a billion dollars. The two sides define revenue differently.",
+        "sources": [
+          {
+            "label": "ESPN: Meyer on player share",
+            "url": "https://www.espn.com/mlb/story/_/id/48941916/mlbpa-negotiator-sees-clear-distance-2-sides-cba"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "MLB would point out",
+        "text": "The NFL, NBA and NHL all tie player pay to a share of revenue. Manfred says players now get about 47%, and that a 50-50 deal 10 years ago would have paid them $2.5 billion more.",
+        "sources": [
+          {
+            "label": "MLB Trade Rumors: Manfred on 47%",
+            "url": "https://www.mlbtraderumors.com/2025/07/manfred-comments-on-revenue-split-offseason-pace.html"
+          }
+        ]
+      }
+    },
+    {
+      "q": "If an owner can afford a star, he should be free to pay him any amount, for any length.",
+      "lean": "mlbpa",
+      "issue": "free-agency",
+      "ask": "Do the biggest contracts lift pay for everyone, or only for the few who get them?",
+      "ifAgree": {
+        "who": "MLB would point out",
+        "text": "MLB proposes limits of five years (six to re-sign your own player) and 15% of the cap for one salary, and says only a handful of players earn above that. It argues the money would spread to more players.",
+        "sources": [
+          {
+            "label": "MLB.com: cap analysis (league source)",
+            "url": "https://www.mlb.com/mets/news/mlb-cba-proposal-salary-cap-floor-system-analysis"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "The players would point out",
+        "text": "The union says top contracts set the market for everyone below them, and that 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal.",
+        "sources": [
+          {
+            "label": "ESPN/AP (Dec 2)",
+            "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+          }
+        ]
+      }
+    },
+    {
+      "q": "Owners mainly want a cap to protect their profits and franchise values.",
+      "lean": "mlbpa",
+      "issue": "salary-cap",
+      "ask": "Can one rule be good for owners' profits and for competitive balance at the same time?",
+      "ifAgree": {
+        "who": "MLB would point out",
+        "text": "Forbes shows some big spenders losing money on operations: the Mets about $214 million, the Yankees $53 million. Manfred listed competitive balance alongside cost certainty when he described what owners want.",
+        "sources": [
+          {
+            "label": "Patch: Forbes 2026 values",
+            "url": "https://new.patch.com/new-york/longisland/mlb-team-valuations-here-s-where-mets-yankees-rank-ahead-opening-day"
+          },
+          {
+            "label": "The Real Deal: Braves' investor day",
+            "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "The players would point out",
+        "text": "Revenue hit a record $12.1 billion in 2024, and the average team is worth about $2.9 billion. At a 2025 investor event, Manfred said the owners' economic committee focused on franchise values from day one.",
+        "sources": [
+          {
+            "label": "Forbes via CBS Sports",
+            "url": "https://www.cbssports.com/mlb/news/mlb-reports-record-12-1-billion-in-revenues-for-2024-season"
+          },
+          {
+            "label": "The Real Deal: Braves' investor day",
+            "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
+          }
+        ]
+      }
+    },
+    {
+      "q": "The luxury tax already does enough to slow down the biggest spenders.",
+      "lean": "mlbpa",
+      "issue": "luxury-tax",
+      "ask": "Does a tax slow spending if the richest teams simply pay it?",
+      "ifAgree": {
+        "who": "MLB would point out",
+        "text": "The Dodgers spent $514.6 million in 2025, a $345.3 million payroll plus a $169.4 million tax bill. Manfred says the tax has failed to address competitive concerns.",
+        "sources": [
+          {
+            "label": "AP via Fox Sports",
+            "url": "https://www.foxsports.com/stories/mlb/dodgers-shattered-mlb-spending-record-2025-515-million-7x-lowest-payroll"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "The players would point out",
+        "text": "The Mets had a top-2 payroll in 2026 and won 74 games; the Rays won 98 with a bottom-3 payroll. The union says small-market teams can compete when owners choose to spend.",
+        "sources": [
+          {
+            "label": "AP: Brewers win the World Series",
+            "url": "https://www.ksat.com/sports/2026/10/29/brewers-beat-the-rays-4-1-in-game-5-to-win-the-first-world-series-title-in-franchise-history/"
+          },
+          {
+            "label": "AP via Fox Sports: Meyer",
+            "url": "https://www.foxsports.com/stories/mlb/mlbpa-chief-bruce-meyer-union-has-never-been-broken-will-fight-salary-cap"
+          }
+        ]
+      }
+    },
+    {
+      "q": "The minimum salary should rise a lot, even if nothing else in the system changes.",
+      "lean": "mlbpa",
+      "issue": "early-career-pay",
+      "ask": "If there's one more dollar to hand out, should it go to a rookie or a veteran?",
+      "ifAgree": {
+        "who": "MLB would point out",
+        "text": "MLB has offered a $1 million minimum and a bigger pre-arbitration pool, but only inside a cap system it says would pay players more in year one and move money toward early-career players.",
+        "sources": [
+          {
+            "label": "MLB.com: Nov 23 proposal (league source)",
+            "url": "https://www.mlb.com/news/mlb-cba-proposal-minimum-salary-increase"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "The players would point out",
+        "text": "The minimum is $780,000, and AP's opening-day median was about $1.4 million while the average was $5.34 million: most players earn far less than the average suggests.",
+        "sources": [
+          {
+            "label": "AP via KSAT: salaries",
+            "url": "https://www.ksat.com/sports/2026/04/09/ap-study-mlb-average-salary-hits-a-record-534m-as-the-mets-lead-spending-again/"
+          }
+        ]
+      }
+    },
+    {
+      "q": "Locking players out now, in the offseason, is better than risking a strike during the season.",
+      "lean": "mlb",
+      "issue": null,
+      "ask": "Who has more leverage in February, and who has more in June?",
+      "ifAgree": {
+        "who": "The players and many fans would point out",
+        "text": "The union calls the lockout needless at a time when the sport is thriving, and an ESPN/Seton Hall poll found 59% of respondents said the dispute isn't worth a lockout.",
+        "sources": [
+          {
+            "label": "CBS Sports timeline (poll)",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "MLB would point out",
+        "text": "In 1994 players struck in August and the World Series was canceled. Manfred says locking out now is meant to push both sides to a deal before games are at risk.",
+        "sources": [
+          {
+            "label": "CBS Sports: what the lockout means",
+            "url": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/"
+          }
+        ]
+      }
+    },
+    {
+      "q": "An international draft would make signing teenage prospects abroad fairer.",
+      "lean": "mlb",
+      "issue": "draft",
+      "ask": "Would a draft help the teenagers themselves, or mainly the teams?",
+      "ifAgree": {
+        "who": "The players would point out",
+        "text": "The union rejected an international draft and proposed clear penalties for clubs that break signing rules, an end to pre-agreement deals with young prospects, and bigger, tradable bonus pools.",
+        "sources": [
+          {
+            "label": "MLB.com: Nov 20 session",
+            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "MLB would point out",
+        "text": "MLB says the international system needs reform and that a draft's transparency best addresses corruption in signing teenage prospects.",
+        "sources": [
+          {
+            "label": "MLB.com: Nov 20 session",
+            "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
+          }
+        ]
+      }
     }
   ]
 }
