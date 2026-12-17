@@ -4,6 +4,8 @@ import NewsFeed from '../components/NewsFeed.astro';
 import ReaderOverlay from '../components/ReaderOverlay.astro';
 import FrontOfficeWidgets from '../components/FrontOfficeWidgets.astro';
 import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
+import { TAILGATE_URL, FOOTBALL_ICON } from '../scripts/siblings.js';
+import { LATEST_WS } from '../scripts/franchiseHistory.js';
 ---
 
 <Layout title="Fanbase">
@@ -18,6 +20,13 @@ import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
         </span>
       </a>
       <div class="header-right">
+        <!-- Tailgate badge: small, permanent link to the NFL edition
+             (the occasional popover is tailgatePromo.js) -->
+        <a class="tg-badge" href={TAILGATE_URL} target="_blank" rel="noopener" title="Tailgate: Fanbase for the NFL">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={FOOTBALL_ICON} />
+          <span><span class="tg-badge-lead">Football fan? Try </span><b>Tailgate</b></span>
+          <span class="tg-badge-tag">NFL</span>
+        </a>
         <span class="cache-label" id="cacheLabel"></span>
         <button class="btn-search" type="button" aria-label="Search" title="Search (/ or ⌘K)" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
         <button class="btn-refresh" id="refreshBtn" aria-label="Refresh news">
@@ -45,13 +54,31 @@ import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
     </div>
   </div>
 
-  <!-- Hardball (#20): shown in the offseason or a lockout (season.js) -->
+  <!-- Hardball (#20): shown in the offseason or a lockout (season.js).
+       A scoreboard strip: day counter, an "MLB • Lockout" kicker and the
+       headline, a mini timeline of the big labor stops, and a meter against the longest stoppage.
+       season.js fills it; the static text stands if hardball.json fails. -->
   <a class="hardball-banner" href={`${import.meta.env.BASE_URL}hardball/`} data-offseason-only>
-    <span class="hardball-banner-kicker">Hardball</span>
-    <span class="hardball-banner-text" id="hardballBannerText">MLB labor talks: the CBA expires December 1</span>
-    <span class="hardball-banner-count" id="hardballBannerCount"></span>
-    <svg class="hardball-banner-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    <span class="hb2-clock" aria-hidden="true">
+      <span class="hb2-clock-top" id="hardballBannerDayLabel">MLB</span>
+      <span class="hb2-clock-num" id="hardballBannerDay">⚾</span>
+      <span class="hb2-clock-sub" id="hardballBannerDaySub">labor talks</span>
+    </span>
+    <span class="hb2-main">
+      <span class="hardball-banner-kicker"><span class="hb2-pulse" aria-hidden="true"></span>MLB • <span id="hardballBannerTag">Lockout</span></span>
+      <span class="hardball-banner-text" id="hardballBannerText">MLB labor talks: the CBA expires December 1</span>
+      <span class="hb2-track" id="hardballBannerTrack" hidden></span>
+      <span class="hb2-meter" id="hardballBannerMeter" hidden></span>
+    </span>
+    <span class="hb2-cta">
+      <span class="hardball-banner-count" id="hardballBannerCount"></span>
+      <span class="hb2-cta-btn">Get caught up
+        <svg class="hardball-banner-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
+    </span>
   </a>
+
+
 
   <!-- Page Layout -->
   <div class="page-layout">
@@ -116,6 +143,18 @@ import FrontOfficeLinks from '../components/FrontOfficeLinks.astro';
 
     <!-- Right Sidebar -->
     <aside class="sidebar sidebar-right">
+      <!-- Postseason highlight: the last World Series (franchiseHistory.js),
+           linking to the Postseason page, which left the top nav for History -->
+      <a class="ps-highlight" href={`${import.meta.env.BASE_URL}postseason/`}>
+        <img class="ps-highlight-logo" src={`https://www.mlbstatic.com/team-logos/${LATEST_WS.winner}.svg`} alt="" width="30" height="30" loading="lazy" />
+        <span class="ps-highlight-text">
+          <span class="ps-highlight-kicker">Postseason · {LATEST_WS.year} champions</span>
+          <span class="ps-highlight-result">{LATEST_WS.result}</span>
+          <span class="ps-highlight-meta">WS MVP: {LATEST_WS.mvp}</span>
+        </span>
+        <svg class="ps-highlight-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+
       <!-- Standings -->
       <div class="sidebar-section collapsible" data-section="standings">
         <h3 class="section-label section-toggle" data-target="standings">

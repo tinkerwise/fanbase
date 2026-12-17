@@ -43,17 +43,17 @@ export const LEARN_TOPICS = {
   roster: {
     section: 'fo-learn-rules',
     title: 'The 40-man roster',
-    short: 'Every player under a major league contract, and the only players who can play in the majors. 26 are active at a time. Adding a prospect protects him from the Rule 5 Draft.',
+    short: 'Every player under a major league contract, and the only players who can play in the majors. 26 are active at a time. Adding a prospect protects that player from the Rule 5 Draft.',
   },
   il: {
     section: 'fo-learn-rules',
     title: 'The injured list',
-    short: 'A hurt player goes on the 10-day injured list (15 days for pitchers). The 60-day list also frees up his spot on the 40-man roster.',
+    short: 'A hurt player goes on the 10-day injured list (15 days for pitchers). The 60-day list also frees up the player\'s spot on the 40-man roster.',
   },
   moves: {
     section: 'fo-learn-rules',
     title: 'Reading the moves',
-    short: 'Most moves are routine: options to the minors, recalls and injured list stints. Designating a player for assignment takes him off the 40-man, and within a week he\'s traded, released or put on waivers.',
+    short: 'Most moves are routine: options to the minors, recalls and injured list stints. Designating a player for assignment takes the player off the 40-man, and within a week they\'re traded, released or put on waivers.',
   },
   contracts: {
     section: 'fo-learn-money',

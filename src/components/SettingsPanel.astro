@@ -2,6 +2,7 @@
 // Settings overlay, on every page (Layout.astro). Opened by any
 // [data-open-settings] button: the header gear or More in the tab bar.
 // settings.js wires it up.
+import { TAILGATE_URL, TAILGATE_ICON } from '../scripts/siblings.js';
 ---
 <div class="settings-overlay hidden" id="settingsOverlay">
   <div class="settings-panel">
@@ -48,6 +49,17 @@
         <div id="settingsSourcesList" class="settings-sources-list">
           <span class="settings-sources-empty">Open settings to load sources.</span>
         </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label">More from Fanbase</label>
+        <a class="tg-settings-card" href={TAILGATE_URL} target="_blank" rel="noopener">
+          <img src={TAILGATE_ICON} alt="" width="36" height="36" loading="lazy" />
+          <span class="tg-settings-text">
+            <b>Tailgate</b>
+            <span>The NFL edition: your football team's news, scores and roster.</span>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
       </div>
     </div>
   </div>

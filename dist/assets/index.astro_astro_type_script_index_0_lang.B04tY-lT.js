@@ -1,0 +1,1 @@
+import{U as e,z as t}from"./utils.DaJInyY3.js";import"./theme.CU5GnKc5.js";import"./teamPicker.DtDYhMcX.js";import{c as n,i as r,n as i}from"./frontOfficeData.mslbW3uQ.js";t&&n(e.id).then(t=>{t&&r(e,i(t))});

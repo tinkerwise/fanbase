@@ -1,0 +1,24 @@
+---
+// The Explorer is now part of the one-page Hardball explainer. This page
+// forwards old links (and their #anchors, which still exist there).
+const target = `${import.meta.env.BASE_URL}hardball/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hardball | Fanbase</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      // Old Explorer anchors map to the same ids on the new page; #hx-how etc. map to sections
+      const map = { 'hx-how': 'how', 'hx-args': 'sides', 'hx-voices': 'voices', 'hx-ripple': 'hx-ripple', 'hx-view': 'view' };
+      const h = location.hash.slice(1);
+      location.replace(target + (h ? '#' + (map[h] ?? h) : ''));
+    </script>
+  </head>
+  <body>
+    <p>The Hardball Explorer is now part of <a href={target}>Hardball</a>.</p>
+  </body>
+</html>

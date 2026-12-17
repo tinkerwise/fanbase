@@ -107,6 +107,10 @@ npm run build    # Output to dist/
 
 The dev server does not run PHP, so RSS feeds show as "Loading…" locally. Score, standings, and roster data fetches directly from the MLB Stats API and works in dev mode.
 
+## Writing copy
+
+No biased language anywhere on the site: don't assume gender, race or any other trait. Use "they/them" or rephrase for a generic owner, player or fan. See [CLAUDE.md](CLAUDE.md) for the full rule.
+
 ## Deployment
 
 Two paths are configured:
