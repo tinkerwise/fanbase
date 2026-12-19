@@ -1,14 +1,38 @@
 {
   "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference.",
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-18",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
-    "headline": "Lockout begins; union says it won't be bullied into a cap",
-    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal. The major-league portion of the Winter Meetings (Dec. 7–9, San Diego) is canceled and the Rule 5 Draft is on hold; the Cubs canceled their January fan convention. On Dec. 4 Manfred said he's optimistic about a deal before any 2027 games are lost.",
-    "asOf": "2026-12-05",
+    "headline": "Two sessions, no talk of the cap; bargaining breaks until January",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. The sides have met twice since, both times in New York. On Dec. 10 the union rejected MLB's plan for a 154-game season and a best-of-seven Division Series, which was tied to a cap, and the sides made progress on discipline and grievance rules. On Dec. 17, in about an hour, they traded counterproposals on sports betting and transactions; the salary cap and floor did not come up. Talks are expected to resume after New Year's, with no date set. Twelve House Democrats have asked Commissioner Rob Manfred to answer questions about the lockout by Dec. 23, and MLB has said it will respond. Signings and trades of major-league players stay frozen until there's a deal. Spring training games are set to start Feb. 19.",
+    "asOf": "2026-12-18",
     "sources": [
+      {
+        "label": "Deseret News/AP: talks end the year; AP-Ipsos poll (Dec 18)",
+        "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/"
+      },
+      {
+        "label": "FOX Sports/AP (Dec 17)",
+        "url": "https://www.foxsports.com/stories/mlb/mlb-mlbpa-meeting-news-details-salary-cap-proposal"
+      },
+      {
+        "label": "MLB.com: first session of the lockout (Dec 10)",
+        "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+      },
+      {
+        "label": "MLB Trade Rumors (Dec 10)",
+        "url": "https://www.mlbtraderumors.com/2026/12/mlbpa-rejects-mlb-proposal-for-shorter-season-expanded-playoffs.html"
+      },
+      {
+        "label": "Dodger Blue: House Democrats' letter (Dec 11)",
+        "url": "https://dodgerblue.com/?p=2136864"
+      },
+      {
+        "label": "CBS Sports timeline",
+        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+      },
       {
         "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
         "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
@@ -20,22 +44,10 @@
       {
         "label": "Front Office Sports via Yahoo (Dec 4)",
         "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
-      },
-      {
-        "label": "MLB Trade Rumors: Manfred on SiriusXM (Dec 4)",
-        "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
-      },
-      {
-        "label": "MLB.com: Manfred's letter (Dec 1)",
-        "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
-      },
-      {
-        "label": "CBS Sports timeline",
-        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
       }
     ],
-    "short": "Owners locked out the players at 12:01 a.m. ET Dec. 2 after talks ended without a deal; the fight is over a salary cap. Signings and trades are frozen, the Winter Meetings are canceled, and no new session is scheduled.",
-    "nextSession": "None scheduled"
+    "short": "Owners locked out the players Dec. 2 in a fight over a salary cap. Two sessions since then haven't touched the cap, and talks break until January. Signings and trades stay frozen.",
+    "nextSession": "After New Year's (no date set)"
   },
   "parties": {
     "mlb": {
@@ -180,10 +192,14 @@
         ]
       },
       "mlbpa": {
-        "short": "Free agency at five years for players 30+, and end the qualifying offer.",
-        "position": "Proposed free agency after five years instead of six for players 30 and older, ending the qualifying offer, and more compensation for low-revenue teams that lose free agents. Its first proposals (May) also asked for expanded salary arbitration rights.",
-        "date": "2026-05-27",
+        "short": "Free agency at five years for players 30+, end the qualifying offer; rejected an offseason quiet period.",
+        "position": "Proposed free agency after five years instead of six for players 30 and older, ending the qualifying offer, and more compensation for low-revenue teams that lose free agents. Its first proposals (May) also asked for expanded salary arbitration rights. On Dec. 17 it rejected MLB's proposal for a free-agent quiet period each offseason.",
+        "date": "2026-12-17",
         "sources": [
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "CBS Sports",
             "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
@@ -328,10 +344,18 @@
         ]
       },
       "mlbpa": {
-        "short": "Says it will respond at the table; no counterproposal reported.",
-        "position": "Said all of MLB's proposals remain \"contingent on players' agreement to a salary cap,\" adding: \"Players will weigh in on these proposals and we will respond at the bargaining table.\"",
-        "date": "2026-10-08",
+        "short": "Rejected 154 games and a longer Division Series (Dec. 10); proposed reseeding.",
+        "position": "On Dec. 10 formally rejected MLB's plan for 154 games and a best-of-seven Division Series. Proposed instead that each league's top seed face the remaining team with the worst regular-season record in the Division Series. In October it had said all of MLB's proposals remain \"contingent on players' agreement to a salary cap.\"",
+        "date": "2026-12-10",
         "sources": [
+          {
+            "label": "MLB.com: first session of the lockout (Dec 10)",
+            "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+          },
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "amNY (Reuters)",
             "url": "https://www.amny.com/sports/mlb-154-game-proposal-10-8-26/"
@@ -363,10 +387,14 @@
         ]
       },
       "mlbpa": {
-        "short": "Says roster churn can be limited without a cap; has offered its own alternatives.",
-        "position": "Meyer said the suggestion that the only way to limit roster churn is with a salary cap is \"entirely unserious,\" and that the union has proposed alternatives that don't involve a cap.",
-        "date": "2026-08-27",
+        "short": "Says churn can be limited without a cap; countered weekly rosters with exceptions (Dec. 17).",
+        "position": "Meyer said the suggestion that the only way to limit roster churn is with a salary cap is \"entirely unserious,\" and that the union has proposed alternatives that don't involve a cap. On Dec. 17 it countered MLB's plan to set rosters each Monday with one move a week, proposing exceptions for injuries, doubleheaders and similar cases.",
+        "date": "2026-12-17",
         "sources": [
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "ClutchPoints (Aug 27)",
             "url": "https://clutchpoints.com/mlb/mlb-stories/mlb-news-mlbpa-bruce-meyer-salary-cap-unserious"
@@ -622,6 +650,36 @@
         "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
       },
       "short": "Manfred on TV money"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "First session of the lockout",
+      "short": "Talks resume",
+      "detail": "The sides meet in Manhattan, about a week into the lockout (in 2021–22 the first meeting came six weeks in). The union rejects MLB's October plan for a 154-game season and a best-of-seven Division Series, which was contingent on a cap, and proposes that each league's top seed face the remaining team with the worst record in the Division Series. Progress on discipline, grievance and investigation rules; none on core economics.",
+      "source": {
+        "label": "MLB.com: first session of the lockout (Dec 10)",
+        "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "title": "House Democrats write to Manfred",
+      "short": "Letter from Congress",
+      "detail": "Twelve House Democrats led by Rep. Dave Min (D-Calif.) ask Manfred whether MLB disputes claims that a cap is meant to raise franchise values, and request financial information on how teams are doing. They ask for answers by Dec. 23; MLB says it will respond.",
+      "source": {
+        "label": "CBS Sports timeline",
+        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Last session of 2026",
+      "short": "Break till January",
+      "detail": "About an hour at the union's New York offices. MLB answers the union's sports betting proposals; the union turns down MLB's offseason free-agent quiet period and counters its weekly roster proposal. The cap and floor aren't discussed. The sides break for the holidays and expect to resume on all issues, the cap included, after New Year's.",
+      "source": {
+        "label": "FOX Sports/AP (Dec 17)",
+        "url": "https://www.foxsports.com/stories/mlb/mlb-mlbpa-meeting-news-details-salary-cap-proposal"
+      }
     }
   ],
   "explainer": [
@@ -1523,16 +1581,31 @@
       ]
     },
     {
+      "id": "house-democrats",
+      "type": "official",
+      "who": "Rep. Dave Min (D-Calif.) and 11 other House Democrats",
+      "role": "Signers of a Dec. 10 letter to Manfred",
+      "stake": "No seat at the table; Congress can hold hearings and change the antitrust law MLB operates under.",
+      "view": "Their letter asks whether MLB disputes claims that a cap is meant to raise franchise values, and requests financial details on how teams are doing, with answers due Dec. 23. Min called the lockout \"pure greed\" in an interview with The Athletic. MLB has said it will respond by the deadline.",
+      "quote": "",
+      "think": "What could a letter from lawmakers change, if neither side has to answer to them at the table?",
+      "sources": [
+        "house-letter",
+        "cbs-timeline-dec"
+      ]
+    },
+    {
       "id": "fans",
       "type": "bystander",
       "who": "Fans",
-      "role": "ESPN/Seton Hall poll",
+      "role": "ESPN/Seton Hall and AP-Ipsos polls",
       "stake": "Lose games, and pay for tickets and TV either way.",
-      "view": "59% said the dispute isn't worth a lockout, yet 64% said a cap would bring competitive balance. Fans can want a cap and still blame the stoppage.",
+      "view": "In the ESPN/Seton Hall poll, 59% said the dispute isn't worth a lockout, yet 64% said a cap would bring competitive balance. An AP-Ipsos poll in December found about 6 in 10 baseball fans favor a salary cap. If 2027 games are canceled, 44% would blame both sides equally, 34% mostly owners and 9% mostly players; 40% say they'd be less likely to watch if games are lost, 51% if the whole season is. Fans can want a cap and still blame the stoppage.",
       "quote": "",
       "think": "Do both answers fit together, or do they pull against each other?",
       "sources": [
-        "cbs-timeline"
+        "cbs-timeline",
+        "des-ap-poll"
       ]
     }
   ],
@@ -2051,6 +2124,18 @@
     "trd-braves-investor": {
       "label": "The Real Deal: Braves' investor day (June 24, 2025)",
       "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
+    },
+    "house-letter": {
+      "label": "Dodger Blue: House Democrats' letter (Dec 11)",
+      "url": "https://dodgerblue.com/?p=2136864"
+    },
+    "des-ap-poll": {
+      "label": "Deseret News/AP: talks end the year; AP-Ipsos poll (Dec 18)",
+      "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/"
+    },
+    "cbs-timeline-dec": {
+      "label": "CBS Sports timeline",
+      "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
     }
   },
   "arguments": [

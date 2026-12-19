@@ -310,7 +310,7 @@ function renderChapterText(data) {
   const apart = issues.filter(i => i.gap === 'apart').length;
   const clock = stoppageClock(data);
   const sub = {
-    now: clock?.started ? `Day ${clock.days + 1} of the ${clock.label === 'Lockout' ? 'lockout' : 'stoppage'}. ${data.status?.nextSession ? `Next session: ${data.status.nextSession.toLowerCase()}.` : ''}` : (data.status?.headline ?? ''),
+    now: clock?.started ? `Day ${clock.days + 1} of the ${clock.label === 'Lockout' ? 'lockout' : 'stoppage'}. ${data.status?.nextSession ? `Next session: ${data.status.nextSession.charAt(0).toLowerCase() + data.status.nextSession.slice(1)}.` : ''}` : (data.status?.headline ?? ''),
     issues: `${issues.length} issues: ${apart} apart, ${issues.length - apart} with some movement. Plus who's saying what.`,
     numbers: 'Payrolls against the proposed cap and floor, what players make, and the 50-50 question.',
     stakes: 'When pressure builds, and every work stoppage since 1972.',
