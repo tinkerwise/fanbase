@@ -51,6 +51,9 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
         <p class="hbs-lede">The owners have locked out the players in a fight over a salary cap. Every figure here is sourced so you can make up your own mind. Fanbase doesn't take a side.</p>
       </header>
 
+      <div id="hbSince"></div>
+      <section class="hbs-spot" id="latest" aria-label="The latest"><div id="hbSpot"></div></section>
+
       <div class="hbs-glance hbs-glance--top" id="hbGlanceTop" aria-label="At a glance"></div>
 
       {CHAPTERS.map((c, i) => (
@@ -125,6 +128,11 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                     <p class="hx-note" id="hxPayNote"></p>
                   </details>
                 </div>
+                <div id="hx-hope" data-unit="numbers:hope" data-unit-auto>
+                  <h3 class="hx-subhead hx-subhead--lg">When will your team win it all?<span class="hbs-tick" data-tick="numbers:hope">✓</span></h3>
+                  <p class="hb-section-sub">MLB's case for a cap rests partly on this: where a team plays changes the odds its fans see a title. Slide to pick an age.</p>
+                  <div id="hxHope"></div>
+                </div>
                 <details class="hbs-more" id="hx-salary" data-unit="numbers:salaries">
                   <summary>What players make<span class="hbs-tick" data-tick="numbers:salaries">✓</span></summary>
                   <p class="hb-section-sub">The average is pulled up by a small group of stars. Most players earn far less.</p>
@@ -137,6 +145,7 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                   <summary>The 50-50 question<span class="hbs-tick" data-tick="numbers:split">✓</span></summary>
                   <p class="hb-section-sub">How much of baseball's revenue goes to players now? The two sides give different answers. Drag to see what each share means in dollars.</p>
                   <div class="hx-split" id="hxSplit"></div>
+                  <div class="hx-split" id="hxShareTrend"></div>
                 </details>
               </Fragment>
             )}
@@ -153,6 +162,11 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                   <h3 class="hx-subhead hx-subhead--lg">Every work stoppage since 1972<span class="hbs-tick" data-tick="stakes:history">✓</span></h3>
                   <p class="hb-section-sub">Bar length is days. The current lockout's bar grows each day.</p>
                   <div class="hx-chart" id="hxHistory"></div>
+                </div>
+                <div id="hx-thennow" data-unit="stakes:thennow" data-unit-auto>
+                  <h3 class="hx-subhead hx-subhead--lg">Then and now: past fights, explained simply<span class="hbs-tick" data-tick="stakes:thennow">✓</span></h3>
+                  <p class="hb-section-sub">Pick a past strike or lockout to see what it was about, how it ended, and how it lines up with today's fight.</p>
+                  <div id="hxThenNow"></div>
                 </div>
               </Fragment>
             )}

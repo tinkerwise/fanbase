@@ -14,6 +14,7 @@ import { loadHardball, nextKeyDate, countdownText, stoppageClock, localDate } fr
 import { initExplorer } from './hardballExplore.js';
 import { initNav } from './hardballNav.js';
 import { initTake } from './hardballTake.js';
+import { initSpotlight } from './hardballSpotlight.js';
 
 const STATUS = {
   talks: { label: 'Negotiating', tone: 'talks' },
@@ -310,10 +311,10 @@ function renderChapterText(data) {
   const apart = issues.filter(i => i.gap === 'apart').length;
   const clock = stoppageClock(data);
   const sub = {
-    now: clock?.started ? `Day ${clock.days + 1} of the ${clock.label === 'Lockout' ? 'lockout' : 'stoppage'}. ${data.status?.nextSession ? `Next session: ${data.status.nextSession.toLowerCase()}.` : ''}` : (data.status?.headline ?? ''),
+    now: clock?.started ? `Day ${clock.days + 1} of the ${clock.label === 'Lockout' ? 'lockout' : 'stoppage'}. ${data.status?.nextSession ? `Next session: ${data.status.nextSession.charAt(0).toLowerCase() + data.status.nextSession.slice(1)}.` : ''}` : (data.status?.headline ?? ''),
     issues: `${issues.length} issues: ${apart} apart, ${issues.length - apart} with some movement. Plus who's saying what.`,
-    numbers: 'Payrolls against the proposed cap and floor, what players make, and the 50-50 question.',
-    stakes: 'When pressure builds, and every work stoppage since 1972.',
+    numbers: 'Payrolls against the proposed cap and floor, when fans can expect a title, what players make, and the 50-50 question.',
+    stakes: 'When pressure builds, every work stoppage since 1972, and how past fights compare with this one.',
     basics: `How a player's pay works, and ${data.explainer?.length ?? 0} plain-English answers.`,
     take: `${data.take?.length ?? 0} statements, where your answers lean, and the case you may not have heard.`,
     timeline: `${data.timeline?.length ?? 0} moments from the 2021 lockout to what's next.`,
@@ -414,7 +415,7 @@ async function init() {
     initNav();
     return;
   }
-  const parts = [renderStatus, renderIssues, renderGlance, renderExplainer, renderChapterText, renderVideos, renderFootnote, initExplorer, initTake];
+  const parts = [renderStatus, renderIssues, renderGlance, renderExplainer, renderChapterText, renderVideos, renderFootnote, initExplorer, initTake, initSpotlight];
   for (const part of parts) {
     try { part(data); } catch (err) { console.error('Hardball:', part.name, err); }
   }
