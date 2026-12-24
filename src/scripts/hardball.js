@@ -193,9 +193,10 @@ function startClock(data) {
   clockTimer = setInterval(tick, 1000);
 }
 
-// Timeline: one horizontal line of dots (wrapping into rows), oldest to
-// newest, upcoming key dates hollow. Each dot is a button; hovering,
-// focusing or tapping opens a popover with the full entry and source.
+// Timeline: one horizontal strip of dots, oldest to newest, that scrolls
+// sideways (swipe, trackpad, the arrow buttons or arrow keys). Upcoming key
+// dates are hollow. Picking a dot shows its full entry and source in the
+// panel under the strip; the page opens on the latest moment so far.
 const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
 const shortDate = iso => `${MON[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
 const shortTitle = t => {
@@ -206,79 +207,87 @@ const shortTitle = t => {
   for (const w of s.split(' ')) { if (`${o} ${w}`.trim().length > 24) break; o = `${o} ${w}`.trim(); }
   return `${o}…`;
 };
+const TL_STEP = 104; // px between dots
+const TL_PAD = 60; // px before the first dot and after the last
 function renderTimeline(data) {
   const el = $('hbTimeline');
   const today = localDate();
   const items = [...(data.timeline ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  const draw = () => {
-    const W = el.clientWidth;
-    if (!W) return;
-    const maxPer = Math.max(3, Math.floor((W - 40) / 96));
-    const rows = Math.ceil(items.length / maxPer);
-    const per = Math.ceil(items.length / rows);
-    const lw = Math.min(130, W / per - 10);
-    const pad0 = lw / 2 + 2;
-    const step = per > 1 ? (W - 2 * pad0) / (per - 1) : 0;
-    let prevYear = '';
-    let k = 0;
-    const out = [];
-    for (let r = 0; r < items.length; r += per) {
-      out.push(`<div class="hbs-ht-row">${items.slice(r, r + per).map((it, j) => {
-        const x = pad0 + j * step;
-        const y = it.date.slice(0, 4);
-        const yy = y !== prevYear ? `, ${y}` : '';
-        prevYear = y;
-        const cls = [it.date > today ? 'up' : '', /lockout/i.test(it.title) ? 'key' : '', it.off ? 'off' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="hbs-dot ${cls}" style="left:${x}px" data-k="${k++}" aria-expanded="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
-          <span class="hbs-dl" style="left:${x}px;width:${lw}px"><b>${esc(shortDate(it.date))}${esc(yy)}</b>${esc(shortTitle(it))}${it.note ? ` (${esc(it.note.toLowerCase())})` : ''}</span>`;
-      }).join('')}</div>`);
-    }
-    el.innerHTML = `${out.join('')}<div class="hbs-pop" hidden role="dialog"></div>`;
-    wireDots(el, items, W, today);
-  };
-  draw();
-  new ResizeObserver(() => draw()).observe(el);
-}
-function wireDots(el, items, W, today) {
-  const pop = el.querySelector('.hbs-pop');
+  if (!items.length) return;
+  let prevYear = '';
+  const marks = items.map((it, i) => {
+    const x = TL_PAD + i * TL_STEP;
+    const y = it.date.slice(0, 4);
+    const year = y !== prevYear ? `<span class="hbs-ty" style="left:${x}px">${esc(y)}</span>` : '';
+    prevYear = y;
+    const cls = [it.date > today ? 'up' : '', /lockout/i.test(it.title) ? 'key' : '', it.off ? 'off' : ''].filter(Boolean).join(' ');
+    return `${year}<button type="button" class="hbs-dot ${cls}" style="left:${x}px" data-k="${i}" aria-pressed="false" aria-label="${esc(`${formatDate(it.date)}: ${it.title}`)}"><i></i></button>
+      <span class="hbs-dl" style="left:${x}px"><b>${esc(shortDate(it.date))}</b>${esc(shortTitle(it))}${it.note ? ` (${esc(it.note.toLowerCase())})` : ''}</span>`;
+  }).join('');
+  const nowAt = items.reduce((n, it, i) => (it.date <= today ? i : n), 0);
+  const nowX = TL_PAD + (nowAt + 0.5) * TL_STEP;
+  el.innerHTML = `
+    <div class="hbs-tl">
+      <button type="button" class="hbs-tl-arrow" data-dir="-1" aria-label="Scroll timeline back">‹</button>
+      <div class="hbs-tl-scroll">
+        <div class="hbs-tl-track" style="width:${TL_PAD * 2 + (items.length - 1) * TL_STEP}px">
+          ${nowAt < items.length - 1 ? `<span class="hbs-tl-now" style="left:${nowX}px">Today</span>` : ''}
+          ${marks}
+        </div>
+      </div>
+      <button type="button" class="hbs-tl-arrow" data-dir="1" aria-label="Scroll timeline forward">›</button>
+    </div>
+    <div class="hbs-tl-detail" aria-live="polite"></div>`;
+  const scroller = el.querySelector('.hbs-tl-scroll');
+  const detail = el.querySelector('.hbs-tl-detail');
   const dots = [...el.querySelectorAll('.hbs-dot')];
-  const rows = [...el.querySelectorAll('.hbs-ht-row')];
-  let pinned = null;
-  const show = (b, pin) => {
-    const it = items[Number(b.dataset.k)];
-    dots.forEach(d => d.setAttribute('aria-expanded', String(d === b)));
-    const tag = it.note ? ` <span class="hb-event-tag hb-event-tag--note">${esc(it.note)}</span>` : (it.date > today ? ' <span class="hb-event-tag">Upcoming</span>' : '');
-    pop.innerHTML = `<time>${esc(formatDate(it.date))}</time><b>${esc(it.title)}${tag}</b>${it.detail ? `<p>${esc(it.detail)}</p>` : ''}${it.source && safeUrl(it.source.url) ? `<a href="${esc(safeUrl(it.source.url))}" target="_blank" rel="noopener">${esc(it.source.label)}</a>` : ''}`;
-    pop.hidden = false;
-    const row = b.parentElement;
-    const last = row === rows[rows.length - 1] && rows.length > 1;
-    pop.style.left = `${Math.min(Math.max(b.offsetLeft - pop.offsetWidth / 2, 0), W - pop.offsetWidth)}px`;
-    pop.style.top = `${last ? row.offsetTop - pop.offsetHeight + 2 : row.offsetTop + 92}px`;
-    if (pin) pinned = b;
+  const arrows = [...el.querySelectorAll('.hbs-tl-arrow')];
+  const center = (b, smooth) => {
+    const left = b.offsetLeft - scroller.clientWidth / 2;
+    scroller.scrollTo({ left, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   };
-  const hide = () => {
-    if (pinned) return;
-    pop.hidden = true;
-    dots.forEach(d => d.setAttribute('aria-expanded', 'false'));
+  const select = (i, { smooth = true, focus = false } = {}) => {
+    const it = items[i];
+    dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
+    const tag = it.note ? ` <span class="hb-event-tag hb-event-tag--note">${esc(it.note)}</span>` : (it.date > today ? ' <span class="hb-event-tag">Upcoming</span>' : '');
+    detail.innerHTML = `<div class="hbs-tl-dnav"><time>${esc(formatDate(it.date))}</time><span>${i + 1} of ${items.length}</span></div>
+      <b>${esc(it.title)}${tag}</b>${it.detail ? `<p>${esc(it.detail)}</p>` : ''}${it.source && safeUrl(it.source.url) ? `<a href="${esc(safeUrl(it.source.url))}" target="_blank" rel="noopener">${esc(it.source.label)}</a>` : ''}`;
+    center(dots[i], smooth);
+    if (focus) dots[i].focus({ preventScroll: true });
+  };
+  const edges = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    arrows[0].disabled = scroller.scrollLeft <= 2;
+    arrows[1].disabled = scroller.scrollLeft >= max - 2;
+    el.querySelector('.hbs-tl').classList.toggle('at-start', arrows[0].disabled);
+    el.querySelector('.hbs-tl').classList.toggle('at-end', arrows[1].disabled);
   };
   dots.forEach((b, i) => {
-    b.addEventListener('mouseenter', () => { if (!pinned) show(b); });
-    b.addEventListener('mouseleave', () => setTimeout(() => { if (!pop.matches(':hover')) hide(); }, 120));
-    b.addEventListener('focus', () => show(b));
-    b.addEventListener('click', () => { if (pinned === b) { pinned = null; hide(); } else { pinned = null; show(b, true); } });
+    b.addEventListener('click', () => select(i));
     b.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); dots[(i + d + dots.length) % dots.length].focus(); }
-      if (e.key === 'Escape') { pinned = null; hide(); b.blur(); }
+      const d = { ArrowRight: 1, ArrowLeft: -1, Home: -items.length, End: items.length }[e.key];
+      if (d == null) return;
+      e.preventDefault();
+      select(Math.min(items.length - 1, Math.max(0, i + d)), { focus: true });
     });
   });
-  pop.addEventListener('mouseleave', hide);
-  el.unpin = () => { pinned = null; hide(); };
+  arrows.forEach(a => a.addEventListener('click', () => {
+    scroller.scrollBy({ left: Number(a.dataset.dir) * scroller.clientWidth * 0.8, behavior: 'smooth' });
+  }));
+  scroller.addEventListener('scroll', edges, { passive: true });
+  new ResizeObserver(edges).observe(scroller);
+  // The chapter may be folded at first; center the latest moment when the
+  // strip first has a width
+  let placed = false;
+  const place = () => {
+    if (placed || !scroller.clientWidth) return;
+    placed = true;
+    select(nowAt, { smooth: false });
+    edges();
+  };
+  place();
+  new ResizeObserver(place).observe(scroller);
 }
-document.addEventListener('click', e => {
-  const el = $('hbTimeline');
-  if (el?.unpin && !el.contains(e.target)) el.unpin();
-});
 
 function renderExplainer(data) {
   const refs = data.refs ?? {};
