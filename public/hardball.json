@@ -1,41 +1,49 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference.",
-  "lastUpdated": "2026-12-05",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison.",
+  "lastUpdated": "2026-12-24",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
-    "headline": "Lockout begins; union says it won't be bullied into a cap",
-    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage, after two days of talks in Scottsdale, Ariz. ended without a deal. Commissioner Rob Manfred said Tuesday night the issue is \"competition on the field for all 30 clubs\" and that the union has not been open to a cap. On Wednesday, interim union head Bruce Meyer, joined by more than 30 players, called the cap \"just an owner protection plan\" and said the lockout is an attempt to break the union. Both sides expect to meet again, but no session is scheduled. Signings and trades of major-league players are frozen until there's a deal. The major-league portion of the Winter Meetings (Dec. 7–9, San Diego) is canceled and the Rule 5 Draft is on hold; the Cubs canceled their January fan convention. On Dec. 4 Manfred said he's optimistic about a deal before any 2027 games are lost.",
-    "asOf": "2026-12-05",
+    "headline": "MLB answers Congress: 25 pages for a cap, no financial statements",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. The sides met twice in December without discussing the salary cap, and talks are expected to resume after New Year's, with no date set. On Dec. 23, answering 12 House Democrats who had asked nine questions, Commissioner Rob Manfred sent a 25-page letter defending a cap and floor. It says the league has operated at a loss for the last seven seasons, that players' share of revenue has fallen to 46.9% by MLB's count, and that small-market clubs can't keep up; it includes none of the team-by-team financial figures the lawmakers requested. The union said the letter is \"filled with its usual distortions, mischaracterizations and omissions,\" and Rep. Dave Min said it \"fails to answer the key questions we ask.\" MLB is also offering each player a ratification bonus of up to $285,000 if a deal is reached by Feb. 1. Signings and trades of major-league players stay frozen until there's a deal.",
+    "asOf": "2026-12-23",
     "sources": [
       {
-        "label": "ESPN/AP: MLBPA says it won't be bullied (Dec 2)",
-        "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
+        "label": "MLB: Manfred's letter to Congress, PDF (league source, Dec 23)",
+        "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
       },
       {
-        "label": "Front Office Sports: union chief on the lockout (Dec 2)",
-        "url": "https://frontofficesports.com/article/mlb-union-chief-says-owners-planned-lockout-for-nearly-5-years"
+        "label": "ESPN: Manfred says MLB lost money 7 straight seasons (Dec 23)",
+        "url": "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
       },
       {
-        "label": "Front Office Sports via Yahoo (Dec 4)",
-        "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-wipes-fanfests-major-170158590.html"
+        "label": "CBS News/AP: MLB defends cap push in letter to Congress (Dec 23)",
+        "url": "https://www.cbsnews.com/news/mlb-lockout-owners-congress-letter-salary-caps/"
       },
       {
-        "label": "MLB Trade Rumors: Manfred on SiriusXM (Dec 4)",
-        "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
+        "label": "Yahoo Sports: MLB claims losses; Min responds (Dec 23)",
+        "url": "https://sports.yahoo.com/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html"
       },
       {
-        "label": "MLB.com: Manfred's letter (Dec 1)",
-        "url": "https://mlb.com/news/mlb-lockout-begins-december-2-2026"
+        "label": "Deseret News/AP: talks end the year; AP-Ipsos poll (Dec 18)",
+        "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/"
       },
       {
-        "label": "CBS Sports timeline",
-        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+        "label": "FOX Sports/AP (Dec 17)",
+        "url": "https://www.foxsports.com/stories/mlb/mlb-mlbpa-meeting-news-details-salary-cap-proposal"
+      },
+      {
+        "label": "MLB.com: first session of the lockout (Dec 10)",
+        "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+      },
+      {
+        "label": "MLB Trade Rumors (Dec 10)",
+        "url": "https://www.mlbtraderumors.com/2026/12/mlbpa-rejects-mlb-proposal-for-shorter-season-expanded-playoffs.html"
       }
     ],
-    "short": "Owners locked out the players at 12:01 a.m. ET Dec. 2 after talks ended without a deal; the fight is over a salary cap. Signings and trades are frozen, the Winter Meetings are canceled, and no new session is scheduled.",
-    "nextSession": "None scheduled"
+    "short": "Owners locked out the players Dec. 2 in a fight over a salary cap. On Dec. 23 MLB sent Congress a 25-page defense of the cap; the union called it full of distortions. Talks resume after New Year's.",
+    "nextSession": "After New Year's (no date set)"
   },
   "parties": {
     "mlb": {
@@ -60,9 +68,13 @@
       "tiedToCap": true,
       "mlb": {
         "short": "$258.2M cap and $180.2M floor from 2028, 50-50 revenue split; escrow dropped Nov. 24.",
-        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap. On low spenders, MLB's answer is the floor; spokesperson Glen Caplin said the union's alternative would \"exacerbate\" competitive balance problems.",
-        "date": "2026-12-01",
+        "position": "A $258.2 million cap and $180.2 million floor starting in 2028 (revised Nov. 3 from $245.3 million and $171.2 million in 2027), with revenue split 50-50. On Nov. 24 it withdrew escrow, saying every guaranteed contract would stay fully guaranteed; instead, overpayments in one season would be made up in later cap and floor figures. Manfred has said he can't imagine owners ratifying a deal without a cap and floor, and his Dec. 1 letter cites a $451 million gap between the highest- and lowest-spending clubs. At his Dec. 1 news conference he said the fight is about \"competition on the field for all 30 clubs,\" not profits, and that the union hasn't been open-minded about a cap. On low spenders, MLB's answer is the floor; spokesperson Glen Caplin said the union's alternative would \"exacerbate\" competitive balance problems. In its Dec. 23 letter to Congress, MLB said its plan would limit free-agent deals to five years and 15% of the cap (about $212 million), six years and 16% for a player's current club, and share all media revenue equally among the 30 clubs; it said the league has operated at a loss for seven seasons.",
+        "date": "2026-12-23",
         "sources": [
+          {
+            "label": "MLB: Manfred's 25-page letter to Congress, PDF (league source, Dec 23)",
+            "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
+          },
           {
             "label": "AP via MPR News (Nov 4)",
             "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
@@ -95,9 +107,13 @@
       },
       "mlbpa": {
         "short": "No cap. For low spenders, a \"competitive integrity tax\" instead of a hard floor.",
-        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap. Instead of a hard floor, it proposed a \"competitive integrity tax\" on teams below a minimum payroll, and penalties for teams that don't spend revenue-sharing money on players.",
-        "date": "2026-12-02",
+        "position": "Rejects any deal tied to a cap. Says a 50% share would cut players' pay, estimating they now get more than 55% under MLB's own definitions. On the escrow change, Meyer said MLB would simply \"take that same amount of money out of players' pockets in the following year.\" On Dec. 2, with more than 30 players beside him, Meyer called the cap \"just an owner protection plan\" meant to raise profits and franchise values, said 35 contracts signed this offseason wouldn't have been allowed under MLB's proposal, and argued owners could cut ticket, concession and parking prices instead. He denied the union has refused to bargain, saying good-faith bargaining doesn't require agreeing to a cap. Instead of a hard floor, it proposed a \"competitive integrity tax\" on teams below a minimum payroll, and penalties for teams that don't spend revenue-sharing money on players. On Dec. 23 it said MLB's letter to Congress was \"filled with its usual distortions, mischaracterizations and omissions\" and ignored lawmakers' request for financial information.",
+        "date": "2026-12-23",
         "sources": [
+          {
+            "label": "CBS News/AP: MLB defends cap push in letter to Congress (Dec 23)",
+            "url": "https://www.cbsnews.com/news/mlb-lockout-owners-congress-letter-salary-caps/"
+          },
           {
             "label": "ESPN/AP (Dec 2)",
             "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
@@ -180,10 +196,14 @@
         ]
       },
       "mlbpa": {
-        "short": "Free agency at five years for players 30+, and end the qualifying offer.",
-        "position": "Proposed free agency after five years instead of six for players 30 and older, ending the qualifying offer, and more compensation for low-revenue teams that lose free agents. Its first proposals (May) also asked for expanded salary arbitration rights.",
-        "date": "2026-05-27",
+        "short": "Free agency at five years for players 30+, end the qualifying offer; rejected an offseason quiet period.",
+        "position": "Proposed free agency after five years instead of six for players 30 and older, ending the qualifying offer, and more compensation for low-revenue teams that lose free agents. Its first proposals (May) also asked for expanded salary arbitration rights. On Dec. 17 it rejected MLB's proposal for a free-agent quiet period each offseason.",
+        "date": "2026-12-17",
         "sources": [
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "CBS Sports",
             "url": "https://www.cbssports.com/mlb/news/mlbpa-mlb-proposal-collective-bargaining-agreement-lockout/"
@@ -205,9 +225,13 @@
       "tiedToCap": true,
       "mlb": {
         "short": "$1M minimum in 2027, a bigger pre-arb pool, a 5% bonus for settling arbitration. Tied to a cap.",
-        "position": "Nov. 23 version: the minimum rises from $780,000 to $1 million in 2027, then grows with the cap; pre-arbitration players with a full year get at least $100,000 more from a bonus pool rising from $50 million to $65 million, then $75 million; and arbitration-eligible players who settle without a hearing get a 5% signing bonus. Tied to a cap.",
+        "position": "Nov. 23 version: the minimum rises from $780,000 to $1 million in 2027, then grows with the cap; pre-arbitration players with a full year get at least $100,000 more from a bonus pool rising from $50 million to $65 million, then $75 million; and arbitration-eligible players who settle without a hearing get a 5% signing bonus. Tied to a cap. Its Dec. 23 letter adds a ratification bonus of up to $285,000 per player if a deal is reached by Feb. 1, 2027.",
         "date": "2026-11-23",
         "sources": [
+          {
+            "label": "MLB: Manfred's 25-page letter to Congress, PDF (league source, Dec 23)",
+            "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
+          },
           {
             "label": "MLB.com (Nov 23)",
             "url": "https://www.mlb.com/news/mlb-cba-proposal-minimum-salary-increase"
@@ -279,9 +303,13 @@
       "tiedToCap": false,
       "mlb": {
         "short": "Keep today's tax in 2027, replace it with the cap in 2028.",
-        "position": "Would keep the current luxury tax for 2027 with the same thresholds and rates as 2026, then replace it with the cap in 2028. Manfred has said the tax failed to address competitive concerns.",
+        "position": "Would keep the current luxury tax for 2027 with the same thresholds and rates as 2026, then replace it with the cap in 2028. Manfred has said the tax failed to address competitive concerns. Its Dec. 23 letter to Congress calls the tax \"a total failure\" at creating balance.",
         "date": "2026-11-03",
         "sources": [
+          {
+            "label": "MLB: Manfred's 25-page letter to Congress, PDF (league source, Dec 23)",
+            "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
+          },
           {
             "label": "AP via MPR News (Nov 4)",
             "url": "https://www.mprnews.org/story/2026/11/04/major-league-baseball-proposes-delaying-salary-cap-start-until-2028-in-talks-with-players"
@@ -328,10 +356,18 @@
         ]
       },
       "mlbpa": {
-        "short": "Says it will respond at the table; no counterproposal reported.",
-        "position": "Said all of MLB's proposals remain \"contingent on players' agreement to a salary cap,\" adding: \"Players will weigh in on these proposals and we will respond at the bargaining table.\"",
-        "date": "2026-10-08",
+        "short": "Rejected 154 games and a longer Division Series (Dec. 10); proposed reseeding.",
+        "position": "On Dec. 10 formally rejected MLB's plan for 154 games and a best-of-seven Division Series. Proposed instead that each league's top seed face the remaining team with the worst regular-season record in the Division Series. In October it had said all of MLB's proposals remain \"contingent on players' agreement to a salary cap.\"",
+        "date": "2026-12-10",
         "sources": [
+          {
+            "label": "MLB.com: first session of the lockout (Dec 10)",
+            "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+          },
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "amNY (Reuters)",
             "url": "https://www.amny.com/sports/mlb-154-game-proposal-10-8-26/"
@@ -363,10 +399,14 @@
         ]
       },
       "mlbpa": {
-        "short": "Says roster churn can be limited without a cap; has offered its own alternatives.",
-        "position": "Meyer said the suggestion that the only way to limit roster churn is with a salary cap is \"entirely unserious,\" and that the union has proposed alternatives that don't involve a cap.",
-        "date": "2026-08-27",
+        "short": "Says churn can be limited without a cap; countered weekly rosters with exceptions (Dec. 17).",
+        "position": "Meyer said the suggestion that the only way to limit roster churn is with a salary cap is \"entirely unserious,\" and that the union has proposed alternatives that don't involve a cap. On Dec. 17 it countered MLB's plan to set rosters each Monday with one move a week, proposing exceptions for injuries, doubleheaders and similar cases.",
+        "date": "2026-12-17",
         "sources": [
+          {
+            "label": "CBS Sports timeline",
+            "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+          },
           {
             "label": "ClutchPoints (Aug 27)",
             "url": "https://clutchpoints.com/mlb/mlb-stories/mlb-news-mlbpa-bruce-meyer-salary-cap-unserious"
@@ -622,6 +662,36 @@
         "url": "https://www.mlbtraderumors.com/2026/12/rob-manfred-discusses-lockout-salary-cap-broadcast-contracts.html"
       },
       "short": "Manfred on TV money"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "First session of the lockout",
+      "short": "Talks resume",
+      "detail": "The sides meet in Manhattan, about a week into the lockout (in 2021–22 the first meeting came six weeks in). The union rejects MLB's October plan for a 154-game season and a best-of-seven Division Series, which was contingent on a cap, and proposes that each league's top seed face the remaining team with the worst record in the Division Series. Progress on discipline, grievance and investigation rules; none on core economics.",
+      "source": {
+        "label": "MLB.com: first session of the lockout (Dec 10)",
+        "url": "https://www.mlb.com/news/mlb-mlbpa-meet-for-bargaining-session-dec-10-2026"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "title": "House Democrats write to Manfred",
+      "short": "Letter from Congress",
+      "detail": "Twelve House Democrats led by Rep. Dave Min (D-Calif.) ask Manfred whether MLB disputes claims that a cap is meant to raise franchise values, and request financial information on how teams are doing. They ask for answers by Dec. 23; MLB says it will respond.",
+      "source": {
+        "label": "CBS Sports timeline",
+        "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Last session of 2026",
+      "short": "Break till January",
+      "detail": "About an hour at the union's New York offices. MLB answers the union's sports betting proposals; the union turns down MLB's offseason free-agent quiet period and counters its weekly roster proposal. The cap and floor aren't discussed. The sides break for the holidays and expect to resume on all issues, the cap included, after New Year's.",
+      "source": {
+        "label": "FOX Sports/AP (Dec 17)",
+        "url": "https://www.foxsports.com/stories/mlb/mlb-mlbpa-meeting-news-details-salary-cap-proposal"
+      }
     }
   ],
   "explainer": [
@@ -676,6 +746,15 @@
         "fuzzy-manfred",
         "trd-braves-investor",
         "aa-manfred-nba"
+      ]
+    },
+    {
+      "q": "Does MLB lose money?",
+      "a": "MLB told Congress on Dec. 23 that the league as a whole has operated at a loss for the last seven seasons, though some clubs are profitable. It didn't include financial statements, and lawmakers had asked for team-by-team revenue, expenses and operating income. Only publicly owned clubs, such as the Braves, publish their books. Meanwhile franchise sale prices keep rising: the Padres sold at a $3.9 billion valuation. Leagues often count big expenses, such as debt payments, that make losses look larger than cash flow; without the books, outsiders can't settle it.",
+      "sources": [
+        "mlb-letter",
+        "espn-letter",
+        "yahoo-letter"
       ]
     },
     {
@@ -1523,16 +1602,32 @@
       ]
     },
     {
+      "id": "house-democrats",
+      "type": "official",
+      "who": "Rep. Dave Min (D-Calif.) and 11 other House Democrats",
+      "role": "Signers of a Dec. 10 letter to Manfred",
+      "stake": "No seat at the table; Congress can hold hearings and change the antitrust law MLB operates under.",
+      "view": "Their Dec. 10 letter asked whether MLB disputes claims that a cap is meant to raise franchise values, and requested 10 years of team finances. Manfred's Dec. 23 reply runs 25 pages but includes no team financial figures. Min, who had called the lockout \"pure greed,\" said the reply \"fails to answer the key questions we ask.\"",
+      "quote": "",
+      "think": "What could a letter from lawmakers change, if neither side has to answer to them at the table?",
+      "sources": [
+        "house-letter",
+        "yahoo-letter",
+        "mlb-letter"
+      ]
+    },
+    {
       "id": "fans",
       "type": "bystander",
       "who": "Fans",
-      "role": "ESPN/Seton Hall poll",
+      "role": "ESPN/Seton Hall and AP-Ipsos polls",
       "stake": "Lose games, and pay for tickets and TV either way.",
-      "view": "59% said the dispute isn't worth a lockout, yet 64% said a cap would bring competitive balance. Fans can want a cap and still blame the stoppage.",
+      "view": "In the ESPN/Seton Hall poll, 59% said the dispute isn't worth a lockout, yet 64% said a cap would bring competitive balance. An AP-Ipsos poll in December found about 6 in 10 baseball fans favor a salary cap. If 2027 games are canceled, 44% would blame both sides equally, 34% mostly owners and 9% mostly players; 40% say they'd be less likely to watch if games are lost, 51% if the whole season is. Fans can want a cap and still blame the stoppage.",
       "quote": "",
       "think": "Do both answers fit together, or do they pull against each other?",
       "sources": [
-        "cbs-timeline"
+        "cbs-timeline",
+        "des-ap-poll"
       ]
     }
   ],
@@ -2051,6 +2146,82 @@
     "trd-braves-investor": {
       "label": "The Real Deal: Braves' investor day (June 24, 2025)",
       "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
+    },
+    "house-letter": {
+      "label": "Dodger Blue: House Democrats' letter (Dec 11)",
+      "url": "https://dodgerblue.com/?p=2136864"
+    },
+    "des-ap-poll": {
+      "label": "Deseret News/AP: talks end the year; AP-Ipsos poll (Dec 18)",
+      "url": "https://www.deseret.com/sports/2026/12/18/mlb-lockout-talks-end-year-with-no-salary-cap-deal/"
+    },
+    "cbs-timeline-dec": {
+      "label": "CBS Sports timeline",
+      "url": "https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/"
+    },
+    "mlb-letter": {
+      "label": "MLB: Manfred's 25-page letter to Congress, PDF (league source, Dec 23)",
+      "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
+    },
+    "mlb-letter-story": {
+      "label": "MLB.com: MLB response to congressional inquiry (league source, Dec 23)",
+      "url": "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout"
+    },
+    "mlb-fan-letter": {
+      "label": "MLB.com: Manfred's letter to fans (league source, Dec 1)",
+      "url": "https://www.mlb.com/news/featured/commissioner-letter-to-fans-december-2026"
+    },
+    "mlb-faq-cba": {
+      "label": "MLB.com: FAQ on CBA negotiations (league source)",
+      "url": "https://www.mlb.com/news/why-is-there-a-lockout-in-mlb-2026-27"
+    },
+    "mlb-hope": {
+      "label": "MLB.com: \"Baseball has a distribution-of-hope problem\" (league source, Nov 30)",
+      "url": "https://www.mlb.com/news/mlb-fans-large-market-teams-chance-to-see-world-series-win"
+    },
+    "mlb-5050": {
+      "label": "MLB.com: the case for a 50-50 split (league source, Nov 30)",
+      "url": "https://www.mlb.com/news/benefits-of-a-50-50-revenue-split"
+    },
+    "espn-letter": {
+      "label": "ESPN: Manfred says MLB lost money 7 straight seasons (Dec 23)",
+      "url": "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
+    },
+    "cbsnews-letter": {
+      "label": "CBS News/AP: MLB defends cap push in letter to Congress (Dec 23)",
+      "url": "https://www.cbsnews.com/news/mlb-lockout-owners-congress-letter-salary-caps/"
+    },
+    "yahoo-letter": {
+      "label": "Yahoo Sports: MLB claims losses; Min responds (Dec 23)",
+      "url": "https://sports.yahoo.com/mlb/article/mlb-claims-it-has-operated-at-a-loss-in-response-to-house-democrats-who-asked-league-to-release-financial-numbers-203646025.html"
+    },
+    "fos-letter": {
+      "label": "Front Office Sports: Manfred defends cap push (Dec 23)",
+      "url": "https://frontofficesports.com/article/manfred-defends-salary-cap-push-in-25-page-letter-to-congress/"
+    },
+    "fansided-letter": {
+      "label": "FanSided: a critic's rebuttal of the letter (opinion, Dec 23)",
+      "url": "https://fansided.com/mlb/taking-apart-every-awful-argument-mlb-used-to-sell-congress-on-a-salary-cap"
+    },
+    "globe-letter": {
+      "label": "Boston Globe: MLB says it lost money seven straight seasons (Dec 23)",
+      "url": "https://www.bostonglobe.com/2026/12/23/sports/baseball-rob-manfred-letter-response-congress/"
+    },
+    "wiki-1972": {
+      "label": "Wikipedia: 1972 strike",
+      "url": "https://en.wikipedia.org/wiki/1972_Major_League_Baseball_strike"
+    },
+    "wiki-1981": {
+      "label": "Wikipedia: 1981 strike",
+      "url": "https://en.wikipedia.org/wiki/1981_Major_League_Baseball_strike"
+    },
+    "wiki-9495": {
+      "label": "Wikipedia: 1994-95 strike",
+      "url": "https://en.wikipedia.org/wiki/1994%E2%80%9395_Major_League_Baseball_strike"
+    },
+    "nbc-cap1994": {
+      "label": "NBC Sports/AP: first cap proposal since 1994-95 (May 2026)",
+      "url": "https://www.nbcsports.com/mlb/news/mlb-owners-have-proposed-a-salary-cap-for-the-first-time-since-baseballs-1994-95-strike"
     }
   },
   "arguments": [
@@ -2336,7 +2507,7 @@
     "now": "A lockout costs fans little in December. When does that change, and for whom?",
     "issues": "If you could win only one of these issues, which would you trade the others for?",
     "numbers": "Two honest counts of the same money differ by seven points. What would you need to know to pick one?",
-    "stakes": "Who pays for a stoppage without having a seat at the table?",
+    "stakes": "Every past fight ended with no cap. What's different enough this time that it might end another way?",
     "basics": "Can a rule that helps one group of players hurt another?",
     "timeline": "Which moment here changed the talks most, and what makes you think so?"
   },
@@ -2569,5 +2740,320 @@
         ]
       }
     }
-  ]
+  ],
+  "spotlight": {
+    "date": "2026-12-23",
+    "kicker": "New: MLB answers Congress",
+    "title": "MLB's 25-page case for a cap, claim by claim",
+    "dek": "On Dec. 10, twelve House Democrats asked Commissioner Rob Manfred nine questions about the lockout, including for 10 years of team finances. On Dec. 23 he answered with a 25-page letter. It's MLB's own case in a fight it's part of, so each claim below comes with the strongest pushback we found.",
+    "stats": [
+      {
+        "value": 7,
+        "label": "straight seasons MLB says the league lost money. No financial statements were included.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "espn-letter"
+        ]
+      },
+      {
+        "value": 46.9,
+        "decimals": 1,
+        "suffix": "%",
+        "label": "players' 2026 share of revenue, by MLB's count. The union puts it above 55%.",
+        "conf": "disputed",
+        "sources": [
+          "mlb-letter",
+          "cbsnews-letter"
+        ]
+      },
+      {
+        "value": 258,
+        "prefix": "$",
+        "suffix": "M",
+        "label": "proposed 2028 salary cap, with a $180M floor. 12 teams would add payroll, 8 would cut.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "mlb-faq-cba"
+        ]
+      },
+      {
+        "value": 285,
+        "prefix": "$",
+        "suffix": "K",
+        "label": "top ratification bonus per player MLB offers if a deal is done by Feb. 1.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "tag": "Money",
+        "mlb": "The league \"has operated at a loss for the last seven seasons,\" though some clubs make money. Revenue grew 2% in 2025 and 3% in 2026, below inflation.",
+        "push": "The letter includes no financial statements, though lawmakers asked for revenue, expenses and operating income for all 30 teams from 2017 to 2026. Their letter cited record 2026 revenue of $12.9 billion and the Padres' sale at a $3.9 billion valuation. Only publicly owned clubs such as the Braves disclose their books, so the claim can't be checked.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "espn-letter",
+          "yahoo-letter"
+        ]
+      },
+      {
+        "tag": "Why a cap",
+        "mlb": "The goal is competitive balance, not higher franchise values. The Dodgers' 2026 local revenue was about 9 times the Marlins'; their $526 million payroll, counting tax, was about 7 times the Guardians' $75 million.",
+        "push": "The lawmakers' letter cited an anonymous owner telling The Athletic the cap is largely about franchise values, and critics point to Manfred's 2025 remarks to Braves investors about \"unrealized franchise values.\" MLB's letter says that owner may have been a limited partner, not a controlling owner.",
+        "conf": "disputed",
+        "sources": [
+          "mlb-letter",
+          "espn-letter",
+          "fansided-letter"
+        ]
+      },
+      {
+        "tag": "Players' share",
+        "mlb": "Players' share of revenue fell from 57.6% in 2003-06 to 46.9% in 2026. Since 2003 players got about 39 cents of each new dollar, as teams moved money into scouting, analytics and player development ($596 million then, $3.0 billion now).",
+        "push": "The union says MLB's revenue definition leaves money out and subtracts expenses. By its count players already get more than 55%, so a 50-50 split would be a pay cut.",
+        "conf": "disputed",
+        "sources": [
+          "mlb-letter",
+          "cbsnews-letter",
+          "mlbpa-faq"
+        ]
+      },
+      {
+        "tag": "Winning",
+        "mlb": "From 1998 to 2026, the five biggest payrolls averaged 89 wins a year and the five smallest 75. Over the last decade, teams in the 10 biggest markets won 54% of their postseason games; the 10 smallest won 40%.",
+        "push": "Low payrolls keep breaking through: by MLB's own account, Milwaukee won the 2026 World Series, Tampa Bay reached it with the 27th-highest payroll, and Cleveland reached the ALCS with the lowest. Critics add that a big-market club like the Angels has gone more than a decade without the playoffs.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "mlb-5050",
+          "fansided-letter"
+        ]
+      },
+      {
+        "tag": "Other leagues",
+        "mlb": "Since 2012, average salaries rose 170% in the NBA, 112% in the NFL and 60% in the NHL, all capped leagues, against 46% in MLB. MLB says small-market NHL attendance rose 11% after that league's 2005 cap.",
+        "push": "The union says a cap limits what top players can earn and squeezes free agency; it says 35 contracts signed this offseason wouldn't have been allowed under MLB's plan. Interim union chief Bruce Meyer has called a cap \"a form of cheating.\"",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "fos-letter",
+          "espn-mlbpa-dec2"
+        ]
+      },
+      {
+        "tag": "Luxury tax",
+        "mlb": "Today's luxury tax is \"a total failure\" at creating balance. The top five payrolls averaged 3.4 times the bottom five in 1997-2002 and 4.3 times in 2022-26.",
+        "push": "The union wants to keep the tax and loosen it for top spenders, and to push low spenders with a \"competitive integrity tax\" on teams below a minimum payroll, instead of a hard floor.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "espn-mlbpa-dec2"
+        ]
+      },
+      {
+        "tag": "The offer",
+        "mlb": "Beyond the cap: a $1 million minimum salary, free agency a year early for 30-year-olds with five years of service, no more draft-pick compensation, and up to $285,000 per player if a deal is ratified by Feb. 1. MLB says at least 80% of players would benefit.",
+        "push": "The union says those gains don't make up for capping top salaries, and that higher pay for young players shouldn't require a cap.",
+        "conf": "party",
+        "sources": [
+          "mlb-letter",
+          "mlb-faq-cba",
+          "espn-mlbpa-dec2"
+        ]
+      },
+      {
+        "tag": "Congress",
+        "mlb": "The dispute belongs at the bargaining table, not in Congress. The letter asks lawmakers to urge the union to engage on a cap and floor.",
+        "push": "Rep. Dave Min said the reply \"fails to answer the key questions we ask\" and asked for fuller answers. The union said MLB \"completely ignored the congressional request for financial information.\"",
+        "conf": "confirmed",
+        "sources": [
+          "yahoo-letter",
+          "cbsnews-letter"
+        ]
+      }
+    ],
+    "sources": [
+      "mlb-letter",
+      "mlb-letter-story",
+      "espn-letter",
+      "cbsnews-letter",
+      "yahoo-letter",
+      "fos-letter",
+      "globe-letter"
+    ]
+  },
+  "hope": {
+    "annual": {
+      "top": 5.45,
+      "bottom": 1.21
+    },
+    "teams": 30,
+    "conf": "party",
+    "sources": [
+      "mlb-hope",
+      "mlb-letter"
+    ],
+    "note": "MLB's baseball operations staff counted World Series winners from 2005 to 2026 by market size and turned each group's yearly title odds into a lifetime chance. Manfred's letter uses a different window and gets ages 12 and 69. Market size isn't everything: Milwaukee, a small market, won the 2026 title."
+  },
+  "shareTrend": {
+    "conf": "party",
+    "sources": [
+      "mlb-letter"
+    ],
+    "union": {
+      "value": 55,
+      "label": "Union: more than 55% today",
+      "sources": [
+        "cbsnews-letter",
+        "mlbpa-faq"
+      ]
+    },
+    "points": [
+      [
+        "2003-06",
+        57.6
+      ],
+      [
+        "2007-11",
+        53.1
+      ],
+      [
+        "2012-16",
+        51.6
+      ],
+      [
+        "2017-21",
+        49.9
+      ],
+      [
+        "2022-26",
+        47.4
+      ],
+      [
+        "2026",
+        46.9
+      ]
+    ],
+    "note": "MLB's count of major-league players' share of its revenue, by bargaining period. The union counts differently (see below)."
+  },
+  "thenNow": {
+    "intro": "Think of the CBA as the rulebook for how baseball's money is split and how free players are to change teams. Every five years or so it runs out and the two sides have to write a new one. If they can't agree, one side can stop work: players can strike (refuse to play), or owners can lock out (refuse to let players work). Baseball has done this 10 times since 1972.",
+    "patterns": [
+      "It's nearly always about money and freedom: how much players get paid, and how easily they can move to a team that pays more.",
+      "Owners have pushed for a salary cap before, in 1990 and 1994. Players refused both times, and no cap came out of either fight.",
+      "Lost games hurt everyone. 1994's strike wiped out a World Series, and owners say avoiding a repeat is why they now lock out in the winter."
+    ],
+    "now": {
+      "who": "Owners (lockout)",
+      "when": "Off-season (Dec. 2)",
+      "cap": "Yes, the central fight",
+      "ended": "Not yet"
+    },
+    "eras": [
+      {
+        "years": "1972",
+        "eli12": "Players wanted owners to put more money into their pension fund, which pays them after they retire. They walked out at the start of the season for 13 days. Owners agreed to add $500,000 a year to the pension and to bring in salary arbitration. The 86 missed games were never made up, so teams played different numbers of games: Detroit won its division by half a game over Boston partly because it got to play one more game.",
+        "who": "Players (strike)",
+        "when": "Start of season",
+        "cap": "No",
+        "ended": "Pension money and salary arbitration for players",
+        "same": [
+          "A fight over money players get, then for retirement, now their share of revenue."
+        ],
+        "diff": [
+          "Players stopped work; today owners locked the doors.",
+          "Games were lost right away. Today's lockout began in the off-season, months before games."
+        ],
+        "sources": [
+          "wiki-1972",
+          "cbs-history"
+        ]
+      },
+      {
+        "years": "1981",
+        "eli12": "Owners wanted a rule that a team losing a star free agent would get a player back from the team that signed them. Players said that would scare teams off signing free agents and hold salaries down. They struck in the middle of the season for 50 days, and 713 games were lost. The season was split into two halves, and the Reds and Cardinals, the National League's two best teams, missed the playoffs. The compromise: teams that lost a top free agent could pick from a pool of players from every club.",
+        "who": "Players (strike)",
+        "when": "Mid-season",
+        "cap": "No",
+        "ended": "Compromise on free-agent compensation",
+        "same": [
+          "Owners wanted to change free agency, players' main way to earn more. MLB's plan today would cap free-agent deals at five years and about 15% of the cap."
+        ],
+        "diff": [
+          "The fight was over one rule inside the system, not a whole new system like a cap.",
+          "Players struck mid-season, so games were lost at once."
+        ],
+        "sources": [
+          "wiki-1981",
+          "bref"
+        ]
+      },
+      {
+        "years": "1990",
+        "eli12": "Owners locked players out of spring training for 32 days. Their ideas included a salary cap, sharing more revenue between teams, and changes to salary arbitration (where a neutral judge settles a player's pay). Players refused the cap, none was adopted, and the season started a week late. The schedule was stretched so no games were lost.",
+        "who": "Owners (lockout)",
+        "when": "Spring training",
+        "cap": "Proposed, then dropped",
+        "ended": "No cap; Opening Day a week late, all games played",
+        "same": [
+          "A lockout before the season, with a salary cap and revenue sharing on the table."
+        ],
+        "diff": [
+          "It began in February, leaving little time before Opening Day. This one began in December.",
+          "The cap faded early. Today Manfred says he can't imagine owners approving a deal without one."
+        ],
+        "sources": [
+          "mlb-stoppages",
+          "bref",
+          "nbc-history"
+        ]
+      },
+      {
+        "years": "1994-95",
+        "eli12": "The big one. Owners proposed a salary cap tied to sharing more revenue between teams. Players went on strike in August 1994, and the rest of the season was canceled, including the World Series, the first year without one since 1904. In December owners put their own cap in place without the players agreeing, and the next spring teams used replacement players in exhibition games. In March 1995 a federal judge, Sonia Sotomayor (now a Supreme Court justice), ordered owners back to the old rules. Players returned after 232 days, 1995 was cut to 144 games, and there was still no cap.",
+        "who": "Players (strike)",
+        "when": "Pennant race (August)",
+        "cap": "Yes, the central fight",
+        "ended": "A court order; no cap",
+        "same": [
+          "A salary cap is again the main fight. May 2026 was the first cap proposal since this strike.",
+          "MLB's letter to Congress cites 1994 as the reason owners locked out early this time."
+        ],
+        "diff": [
+          "Players struck in the middle of a season; today owners locked out in the winter.",
+          "Owners tried to impose a cap on their own and lost in court. This time talks continue, though lawyers and Congress are involved."
+        ],
+        "sources": [
+          "wiki-9495",
+          "nbc-cap1994",
+          "mlb-letter"
+        ]
+      },
+      {
+        "years": "2021-22",
+        "eli12": "The last deal ran out Dec. 1, 2021, and owners locked players out the next day, the same move as this year. It lasted 99 days. The fight was over the luxury tax (a fee teams pay for spending above a line), the minimum salary and pay for young players; owners didn't propose a cap. The deal added the designated hitter in the National League, a 12-team playoff, a $50 million bonus pool for young players, a draft lottery and a $700,000 minimum. Opening Day moved to April 7, but all 162 games were played.",
+        "who": "Owners (lockout)",
+        "when": "Off-season (Dec. 2)",
+        "cap": "No",
+        "ended": "New deal after 99 days; full season",
+        "same": [
+          "Same calendar and same move: a lockout the morning after the deal expired.",
+          "Pay for young players was a big issue then and is again."
+        ],
+        "diff": [
+          "Then the fight was over adjusting the system. Now owners want to replace it with a cap and floor, which the union calls a non-starter.",
+          "Talks restarted faster: the first meeting came about a week in, against six weeks in 2021-22."
+        ],
+        "sources": [
+          "wiki-2122",
+          "nbc-history"
+        ]
+      }
+    ]
+  }
 }
