@@ -67,9 +67,11 @@ npm run smoke
 # now (#38), so --delete removes it and .htaccess redirects its old URLs.
 # Password goes through LFTP_PASSWORD so it never appears in lftp's args.
 export LFTP_PASSWORD="$FTP_PASSWORD"
+# IPv4 only: over IPv6 the host rejects a command the upload needs.
 lftp -u "$FTP_USERNAME" --env-password "$FTP_SERVER" <<LFTP_EOF
   set ssl:verify-certificate false
   set ftp:ssl-allow true
+  set dns:order inet
   set net:timeout 30
   set net:max-retries 2
   mirror --reverse --delete --verbose $DRY_RUN \
