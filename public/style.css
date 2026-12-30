@@ -4070,6 +4070,29 @@ a.il-name:hover { color: var(--accent); }
 .event-team-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .event-team-head-row .event-updated { text-transform: none; letter-spacing: normal; font-weight: 500; }
 .trades-org-list { max-height: 720px; }
+/* The calendar's lead panel (trades.js, #16): one per season view */
+.trades-labor { margin-bottom: 12px; }
+.trades-view { position: relative; margin-bottom: 16px; padding: 16px 18px; background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); }
+.trades-view-head { display: flex; align-items: center; gap: 7px; color: var(--accent-text); }
+.trades-view-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.trades-view-kicker { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.trades-view-title { margin: 6px 0 0; font-size: 1.15rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+.trades-view-text { margin: 5px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--text-2); }
+.trades-view-count { margin: 10px 0 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-2); }
+.trades-view-count b { font-size: 2.3rem; line-height: 1; font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.trades-view-bar { height: 6px; margin-top: 10px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.trades-view-bar span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.trades-view-ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.68rem; color: var(--text-3); }
+.trades-view-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.trades-view-stats:empty { display: none; }
+.trades-view-stat { display: flex; flex-direction: column; align-items: center; padding: 10px 6px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.72rem; color: var(--text-2); }
+.trades-view-stat b { font-size: 1.6rem; line-height: 1.1; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.trades-view-link { display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+.trades-view-link:hover { filter: brightness(1.1); }
+.trades-sides { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 0.7rem; }
+.trades-side b { display: inline-block; min-width: 26px; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.trades-side--in b { color: #16a34a; }
+.trades-side--out b { color: #dc2626; }
 .mention-item {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 0; border-bottom: 1px solid var(--border);
