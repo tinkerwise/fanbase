@@ -1,4 +1,5 @@
 import { TEAM_CONFIG, LEGACY_ABBR } from './teamConfig.js';
+import { statsSeasonFor } from './statsSeason.js';
 
 export const PROXY =`${import.meta.env.BASE_URL}rss-proxy.php`;
 
@@ -27,6 +28,8 @@ export const TEAM_PAGE = {
 export const MLB = 'https://statsapi.mlb.com/api/v1';
 export const ORIOLES_ID = 110;
 export const SEASON = new Date().getFullYear();
+// Standings, leaders and stat lines: last season's until mid-March
+export const STATS_SEASON = statsSeasonFor();
 
 // ── Active team ───────────────────────────────────────────────────
 // Chosen in the team picker and kept in localStorage. `?team=bal` (abbr or

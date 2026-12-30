@@ -1,6 +1,7 @@
 // ── MLB Draft page ─────────────────────────────────────────────────
 import './theme.js';
-import { MLB, SEASON, TEAM_ID, TEAM_ABBR, TEAM_NICK, TEAM_ABBREV } from './config.js';
+import { MLB, SEASON, STATS_SEASON, TEAM_ID, TEAM_ABBR, TEAM_NICK, TEAM_ABBREV } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { requireTeam } from './teamPicker.js';
 import { loadWinterDrafts } from './draftWinter.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
@@ -35,7 +36,7 @@ const HIGHLIGHT_ICONS = [
 // `teams` in the JSON, keyed by team id; teams without any just skip them.
 async function fetchLiveDraft(season) {
   try {
-    const data = await fetch(`${MLB}/draft/${season}`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/draft/${season}`).then(r => r.json());
     return data.drafts?.rounds ?? null;
   } catch {
     return null;
@@ -462,12 +463,12 @@ async function fetchCurrentStatLine(playerId, position) {
   if (!playerId) return null;
   const group = PITCHER_POSITIONS.has(position) ? 'pitching' : 'hitting';
   try {
-    const data = await fetch(`${MLB}/people/${playerId}/stats?stats=season&season=${SEASON}&group=${group}`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/people/${playerId}/stats?stats=season&season=${STATS_SEASON}&group=${group}`).then(r => r.json());
     const stat = data.stats?.[0]?.splits?.[0]?.stat;
     if (!stat) return null;
     return group === 'hitting'
-      ? `${SEASON}: ${stat.avg ?? '.---'}/${stat.obp ?? '.---'}/${stat.slg ?? '.---'}, ${stat.homeRuns ?? 0} HR`
-      : `${SEASON}: ${stat.era ?? '-.--'} ERA, ${stat.strikeOuts ?? 0} K`;
+      ? `${STATS_SEASON}: ${stat.avg ?? '.---'}/${stat.obp ?? '.---'}/${stat.slg ?? '.---'}, ${stat.homeRuns ?? 0} HR`
+      : `${STATS_SEASON}: ${stat.era ?? '-.--'} ERA, ${stat.strikeOuts ?? 0} K`;
   } catch { return null; }
 }
 
@@ -497,7 +498,7 @@ function renderHistoryRow(h, idMap, statLine, avatarId) {
 async function fetchRecentTopPicks() {
   const years = [SEASON - 1, SEASON - 2, SEASON - 3];
   const drafts = await Promise.all(years.map(y =>
-    fetch(`${MLB}/draft/${y}?teamId=${TEAM_ID}`).then(r => r.json()).catch(() => null)));
+    mlbFetch(`${MLB}/draft/${y}?teamId=${TEAM_ID}`).then(r => r.json()).catch(() => null)));
   return drafts.flatMap((d, i) =>
     (d?.drafts?.rounds ?? [])
       .flatMap(r => r.picks)

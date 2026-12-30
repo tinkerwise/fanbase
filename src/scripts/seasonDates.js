@@ -6,6 +6,7 @@
 // all year (Brian's call): season dates rarely move, and a week is soon
 // enough to catch one that does.
 import { MLB } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 
 const KEY = 'fb_season_dates';
 const VERSION = 2;
@@ -37,7 +38,7 @@ export function loadSeasonDates(year) {
   if (pending.has(year)) return pending.get(year);
   const cached = read(year);
   if (cached && Date.now() - cached.at < TTL) return Promise.resolve(cached.season);
-  const load = fetch(`${MLB}/seasons/${year}?sportId=1`)
+  const load = mlbFetch(`${MLB}/seasons/${year}?sportId=1`)
     .then(r => (r.ok ? r.json() : Promise.reject(new Error(`seasons/${year} ${r.status}`))))
     .then(data => {
       const season = data.seasons?.[0];

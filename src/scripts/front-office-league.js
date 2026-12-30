@@ -9,6 +9,7 @@
 import './theme.js';
 import './teamPicker.js';
 import { MLB, MY_TEAM_ID, viewUrl } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { $, esc, localDateStr, teamLogoSrc } from './utils.js';
 import { loadAllTeamFiles, chainOfCommand, classifyTx, newestFirst, loadGoogleNews, loadCoaches } from './frontOfficeData.js';
@@ -132,7 +133,7 @@ async function loadLeagueTx() {
   const start = new Date();
   start.setDate(start.getDate() - 14);
   try {
-    const data = await fetch(`${MLB}/transactions?sportId=1&startDate=${start.toISOString().slice(0, 10)}&endDate=${localDateStr(0)}`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/transactions?sportId=1&startDate=${start.toISOString().slice(0, 10)}&endDate=${localDateStr(0)}`).then(r => r.json());
     // MLB teams only: the feed also carries minor league affiliates' moves
     // A trade is listed once per club; keep one
     const seen = new Set();

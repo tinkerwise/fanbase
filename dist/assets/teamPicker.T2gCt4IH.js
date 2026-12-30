@@ -1,0 +1,27 @@
+import{$ as e,B as t,G as n,J as r,L as i,R as a,Y as o,Z as s,nt as c,rt as l,s as u,z as d}from"./utils.C3G0Ip9A.js";var f=e=>`https://www.mlbstatic.com/team-logos/${e}.svg`,p=`News, scores, and your roster, in your colors. You can switch any time.`,m=null,h=!1;function g(){return location.pathname.startsWith(`/fanbase/`)?location.pathname.slice(9):``}function _(e){try{a||localStorage.setItem(d,`1`),localStorage.setItem(o,String(e))}catch{}let t=new URL(location.href);t.searchParams.delete(`team`),t.searchParams.delete(`view`),location.href=t.href}function v(){let e=Object.values(l).sort((e,t)=>e.name.localeCompare(t.name));m=document.createElement(`div`),m.className=`team-picker-overlay hidden`,m.setAttribute(`role`,`dialog`),m.setAttribute(`aria-modal`,`true`),m.setAttribute(`aria-labelledby`,`teamPickerTitle`),m.innerHTML=`
+    <div class="team-picker-modal">
+      <div class="team-picker-header">
+        <div>
+          <h2 class="team-picker-title" id="teamPickerTitle">Choose Your Team</h2>
+          <p class="team-picker-sub">${p}</p>
+          ${i?`<button class="team-picker-mode" type="button" data-mode-toggle>Just looking? Browse a team without switching</button>`:``}
+        </div>
+        ${t?`<button class="team-picker-close" aria-label="Close">✕</button>`:``}
+      </div>
+      <div class="team-picker-grid">
+        ${e.map(e=>`
+          <button class="team-picker-btn${e.id===(a??t)?` active`:``}" data-team-id="${e.id}" title="${u(e.fullName)}">
+            <img class="team-picker-logo" src="${f(e.id)}"
+              alt="${u(e.name)}" width="48" height="48" loading="lazy">
+            <span class="team-picker-name">${u(e.name)}</span>
+          </button>
+        `).join(``)}
+      </div>
+    </div>`,document.body.appendChild(m),m.addEventListener(`click`,e=>{let n=e.target.closest(`.team-picker-btn`);n?h?location.href=c(Number(n.dataset.teamId),g()):_(Number(n.dataset.teamId)):e.target.closest(`[data-mode-toggle]`)?y(!h):t&&(e.target===m||e.target.closest(`.team-picker-close`))&&x()}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&t&&!m.classList.contains(`hidden`)&&x()})}function y(e){h=e,m.classList.toggle(`team-picker-overlay--browse`,e),m.querySelector(`.team-picker-title`).textContent=e?`Browse a Team`:`Choose Your Team`,m.querySelector(`.team-picker-sub`).textContent=e?`See any team's news, scores and schedule.${i?` Your team stays the ${i.name}.`:``}`:p;let t=m.querySelector(`[data-mode-toggle]`);t&&(t.textContent=e?`Make a team yours instead`:`Just looking? Browse a team without switching`)}function b({browse:e=!1}={}){m||v(),y(e),m.classList.remove(`hidden`),document.body.style.overflow=`hidden`}function x(){m?.classList.add(`hidden`),document.body.style.overflow=``}function S(e){e.classList.remove(`btn-team-picker--tooltip`),e.querySelector(`.team-picker-tooltip`)?.remove()}function C(e){if(i)return;e.classList.add(`btn-team-picker--tooltip`);let t=document.createElement(`div`);t.className=`team-picker-tooltip`,t.textContent=`Pick your team!`,e.appendChild(t);let n=t=>{e.contains(t.target)||(S(e),document.removeEventListener(`click`,n,!0))};document.addEventListener(`click`,n,!0)}function w(){let e=document.querySelector(`.site-header .header-right`);if(!e)return;let t=document.createElement(`button`);t.className=`btn-team-picker`,t.type=`button`,t.setAttribute(`aria-label`,i?`My team: ${i.fullName}. Change team`:`Pick your team`),t.title=i?`My Team: ${i.name}`:`Pick your team`,t.innerHTML=i?`<img class="team-picker-active-logo" src="${f(a)}"
+        alt="" width="20" height="20" loading="eager" onerror="this.style.display='none'">
+       <span class="team-picker-active-name">${u(i.name)}</span>`:`<span class="team-picker-active-name">Pick team</span>`,t.addEventListener(`click`,()=>{S(t),b()}),e.prepend(t),C(t)}function T(){if(!e)return;let t=new URL(location.href);t.searchParams.delete(`view`);let a=document.createElement(`div`);a.className=`view-banner`,a.setAttribute(`role`,`status`),a.innerHTML=`
+    <img class="view-banner-logo" src="${f(r)}" alt="" width="22" height="22" decoding="async">
+    <span class="view-banner-text">Viewing as the <b>${u(n.fullName)}</b></span>
+    <button class="view-banner-btn" type="button" data-browse>Other teams</button>
+    ${i?`<a class="view-banner-btn view-banner-back" href="${u(t.href)}" data-no-view>Back to ${u(i.name)}</a>`:`<button class="view-banner-btn view-banner-back" type="button" data-pick>Pick your team</button>`}
+    <button class="view-banner-close" type="button" aria-label="Dismiss" data-dismiss>✕</button>`,a.addEventListener(`click`,e=>{e.target.closest(`[data-browse]`)?b({browse:!0}):e.target.closest(`[data-pick]`)?b():e.target.closest(`[data-dismiss]`)&&a.remove()});let o=document.querySelector(`.site-header`);o?o.after(a):document.body.prepend(a)}function E(){if(!t)return;let e=n.fullName.toLowerCase().replace(/\s+/g,`-`).replace(/[^a-z0-9-]/g,``),i={abbr:n.abbr.toLowerCase(),slug:e,page:s[r],id:r};document.querySelectorAll(`[data-team-text]`).forEach(e=>{e.textContent=n[e.dataset.teamText]??e.textContent}),document.querySelectorAll(`[data-team-href]`).forEach(e=>{e.href=e.dataset.teamHref.replace(/\{(\w+)\}/g,(e,t)=>i[t]??``)}),document.querySelectorAll(`img[data-team-logo]`).forEach(e=>{e.src=f(r)})}function D(){return t?!0:(document.documentElement.classList.add(`no-team`),b(),!1)}function O(){w(),T(),E()}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,O):O();export{D as t};
