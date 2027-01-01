@@ -143,6 +143,7 @@ const styleVersion = Math.floor(statSync(stylePath).mtimeMs);
         var id = view || mine;
         if (view && view !== mine) root.setAttribute('data-viewing', '');
         var colorId = id || ORIOLES;
+        root.setAttribute('data-team', String(colorId));
 
         var theme = prefs.theme || 'light';
         if (theme === 'system') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

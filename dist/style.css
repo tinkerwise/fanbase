@@ -4667,13 +4667,17 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 
 .hardball-banner {
   --hb2-ink: #f5f1e8;
+  /* Mowed outfield: two sets of wide stripes crossing */
+  --hb2-pattern:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 44px, transparent 44px 88px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 44px, transparent 44px 88px);
   position: relative; overflow: hidden;
   display: flex; align-items: stretch; gap: 14px;
   margin: 12px 16px 0; padding: 12px 14px;
   border-radius: var(--radius); color: var(--hb2-ink); text-decoration: none;
   background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--team-glow) 30%, transparent) 0%, transparent 55%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 8px, transparent 8px 16px),
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--team-glow) 24%, transparent) 0%, transparent 55%),
+    var(--hb2-pattern),
     var(--team-deep);
   border: 1px solid rgba(255,255,255,0.08);
   box-shadow: 0 2px 10px rgba(0,0,0,0.25);
@@ -4711,7 +4715,7 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hb2-stop--off { border-style: dashed; }
 .hb2-stop-label {
   position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-  font-size: 0.62rem; line-height: 1.15; white-space: nowrap; color: rgba(245,241,232,0.85);
+  font-size: 0.62rem; line-height: 1.15; white-space: nowrap; color: rgba(245,241,232,0.92);
 }
 .hb2-stop-label b { color: var(--hb2-ink); font-weight: 700; }
 .hb2-stop--low .hb2-stop-label { bottom: auto; top: 14px; }
@@ -4719,12 +4723,12 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hb2-stop--last .hb2-stop-label { left: auto; right: -2px; transform: none; }
 .hb2-today { position: absolute; top: 13px; width: 2px; height: 19px; margin-left: -1px; background: var(--team-trim); }
 .hb2-today span { display: none; }
-.hb2-meter { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: rgba(245,241,232,0.85); }
+.hb2-meter { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: rgba(245,241,232,0.92); }
 .hb2-meter[hidden] { display: none; }
 .hb2-meter-bar { flex: 0 1 140px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
 .hb2-meter-bar span { display: block; height: 100%; background: var(--team-trim); }
 .hb2-cta { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
-.hardball-banner-count { font-size: 0.72rem; color: rgba(245,241,232,0.85); text-align: right; max-width: 160px; }
+.hardball-banner-count { font-size: 0.72rem; color: rgba(245,241,232,0.92); text-align: right; max-width: 160px; }
 .hb2-cta-btn {
   display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px;
   background: var(--team-trim); color: var(--team-deep); font-size: 0.78rem; font-weight: 800; white-space: nowrap;
@@ -4748,6 +4752,13 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   .hb2-stop--last .hb2-stop-label { text-align: right; }
   .hb2-cta { flex-basis: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
   .hardball-banner-count { text-align: left; max-width: none; }
+}
+
+/* Orioles: the lockout banner is the Camden Yards warehouse, in brick */
+html[data-team="110"] .hardball-banner:not(.deadline-banner) {
+  --team-deep: #8E3B21;
+  --team-glow: #B5582F;
+  --hb2-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cpath fill='%23000' fill-opacity='.12' d='M13 1h47v11H13zM85 13h11v11H85zM0 13h36v11H0zM61 25h35v11H61zM0 25h12v11H0z'/%3E%3Cpath fill='%23fff' fill-opacity='.05' d='M37 13h47v11H37zM85 37h11v11H85zM0 37h36v11H0z'/%3E%3Cpath fill='none' stroke='%23F3E4C4' stroke-opacity='.15' d='M0 .5H96M0 12.5H96M0 24.5H96M0 36.5H96M12.5 0V12M60.5 0V12M36.5 12V24M84.5 12V24M12.5 24V36M60.5 24V36M36.5 36V48M84.5 36V48'/%3E%3C/svg%3E");
 }
 
 /* Home's trade-deadline countdown: the same team palette on a light card,
