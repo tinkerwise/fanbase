@@ -211,7 +211,7 @@ function loadDeadlineInfo({ deadline }) {
   `;
 }
 
-// ── Reporters to watch ───────────────────────────────────────────
+// ── Reporters to follow ───────────────────────────────────────────
 function loadReportersToWatch(data) {
   const el = $('tdReporters');
   if (!el) return;
