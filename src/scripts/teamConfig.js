@@ -9,7 +9,9 @@
 // `banner` colors Home's banners: [deep background, corner glow, trim for
 // numbers, bars and buttons], from the team's own palette and a shade darker
 // or lighter where text needs it. The trim must be readable on the deep color
-// (4.5:1). The Orioles use their City Connect green and cream.
+// (4.5:1). The Orioles use their City Connect green and cream; the Cardinals
+// lead with cardinal red and the Mariners with Northwest Green, so neither
+// reads as another club's navy.
 export const TEAM_CONFIG = {
   108: { id: 108, name: 'Angels',    fullName: 'Los Angeles Angels',    abbr: 'LAA', city: 'Los Angeles',   div: 'AL West',    color: '#BA0021', banner: ['#003263', '#BA0021', '#C4CED4'] },
   109: { id: 109, name: 'D-backs',   fullName: 'Arizona Diamondbacks',  abbr: 'AZ',  city: 'Arizona',       div: 'NL West',    color: '#A71930', banner: ['#A71930', '#000000', '#E3D4AD'] },
@@ -28,9 +30,9 @@ export const TEAM_CONFIG = {
   133: { id: 133, name: 'Athletics', fullName: 'Athletics',             abbr: 'ATH', city: 'Sacramento',     div: 'AL West',    color: '#EFB21E', banner: ['#003831', '#EFB21E', '#EFB21E'] },
   134: { id: 134, name: 'Pirates',   fullName: 'Pittsburgh Pirates',    abbr: 'PIT', city: 'Pittsburgh',    div: 'NL Central', color: '#FDB827', banner: ['#27251F', '#FDB827', '#FDB827'] },
   135: { id: 135, name: 'Padres',    fullName: 'San Diego Padres',      abbr: 'SD',  city: 'San Diego',     div: 'NL West',    color: '#2F241D', colorDark: '#FFC425', banner: ['#2F241D', '#FFC425', '#FFC425'] },
-  136: { id: 136, name: 'Mariners',  fullName: 'Seattle Mariners',      abbr: 'SEA', city: 'Seattle',       div: 'AL West',    color: '#0C2C56', colorDark: '#005C5C', banner: ['#0C2C56', '#005C5C', '#C4CED4'] },
+  136: { id: 136, name: 'Mariners',  fullName: 'Seattle Mariners',      abbr: 'SEA', city: 'Seattle',       div: 'AL West',    color: '#0C2C56', colorDark: '#005C5C', banner: ['#00494A', '#0C2C56', '#C4CED4'] },
   137: { id: 137, name: 'Giants',    fullName: 'San Francisco Giants',  abbr: 'SF',  city: 'San Francisco', div: 'NL West',    color: '#FD5A1E', banner: ['#27251F', '#FD5A1E', '#EFD19F'] },
-  138: { id: 138, name: 'Cardinals', fullName: 'St. Louis Cardinals',   abbr: 'STL', city: 'St. Louis',     div: 'NL Central', color: '#C41E3A', banner: ['#0C2340', '#C41E3A', '#FEDB00'] },
+  138: { id: 138, name: 'Cardinals', fullName: 'St. Louis Cardinals',   abbr: 'STL', city: 'St. Louis',     div: 'NL Central', color: '#C41E3A', banner: ['#8C1529', '#0C2340', '#F5F1E8'] },
   139: { id: 139, name: 'Rays',      fullName: 'Tampa Bay Rays',        abbr: 'TB',  city: 'Tampa Bay',     div: 'AL East',    color: '#8FBCE6', banner: ['#092C5C', '#8FBCE6', '#8FBCE6'] },
   140: { id: 140, name: 'Rangers',   fullName: 'Texas Rangers',         abbr: 'TEX', city: 'Texas',         div: 'AL West',    color: '#C0111F', banner: ['#003278', '#C0111F', '#F5F1E8'] },
   141: { id: 141, name: 'Blue Jays', fullName: 'Toronto Blue Jays',     abbr: 'TOR', city: 'Toronto',       div: 'AL East',    color: '#134A8E', banner: ['#134A8E', '#E8291C', '#F5F1E8'] },
