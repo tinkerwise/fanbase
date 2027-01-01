@@ -68,9 +68,9 @@ function renderView({ mode, deadline }) {
           : `${deadline.estimated ? `Expected around ${deadlineDay(deadline)}` : `Set for ${deadlineDay(deadline)} at ${deadlineTime(deadline)}`}. The countdown starts here on July 1.`);
     },
     offseason() {
-      return panel('cleanup', 'Offseason', 'Follow the offseason on Cleanup',
-        'Free agents, signings, claims and trades around the league are all on the Cleanup page until Opening Day.',
-        `<a class="trades-view-link" href="${BASE}cleanup/">Open Cleanup</a>`);
+      return panel('cleanup', 'Offseason', 'Follow the offseason on Hot Stove',
+        'Free agents, signings, claims and trades around the league are all on the Hot Stove page until Opening Day.',
+        `<a class="trades-view-link" href="${BASE}cleanup/">Open Hot Stove</a>`);
     },
   };
   el.dataset.mode = mode;
