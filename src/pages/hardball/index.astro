@@ -190,9 +190,12 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
             {c.id === 'lawmakers' && (
               <div id="hx-lawmakers" data-unit="lawmakers:all" data-unit-auto>
                 <p class="hb-section-sub" id="hxLawIntro"></p>
-                <div class="hx-powers" id="hxLawPowers"></div>
-                <div class="hx-pris" id="hxLawFilter" role="group" aria-label="Filter lawmakers by position"></div>
-                <div class="hx-voices" id="hxLawmakers"></div>
+                <div class="hx-pris hx-law-filter" id="hxLawFilter" role="group" aria-label="Filter lawmakers by position"></div>
+                <div class="hx-voices hx-laws" id="hxLawmakers"></div>
+                <details class="hbs-more">
+                  <summary>What can lawmakers actually do?</summary>
+                  <div class="hx-powers" id="hxLawPowers"></div>
+                </details>
                 <p class="hx-note" id="hxLawNote"></p>
                 <p><a class="hbs-chip hbs-chip--go" href="#take">Now try Your Take</a></p>
               </div>

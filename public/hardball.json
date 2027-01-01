@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one \"Consider This\" question per chapter (now, issues, numbers, stakes, basics, lawmakers, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison. Jan 2027: lawmakers is the Lawmakers' Takes chapter (intro, powers, tags, items[] with tags/stake/view/quote/think/sources and optional quoteBy, note); elected officials live there, not in voices. take[].lawmakers ({text, sources}) adds what lawmakers say to that statement's card, and take[].tag names a statement that has no issue. Append new take statements at the end: saved answers are keyed by position.",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one \"Consider This\" question per chapter (now, issues, numbers, stakes, basics, lawmakers, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison. Jan 2027: lawmakers is the Lawmakers' Takes chapter (intro, powers, tags, items[] with tags/stake/view/quote/think/sources and optional quoteBy, note); elected officials live there, not in voices. take[].lawmakers ({text, sources}) adds what lawmakers say to that statement's card, and take[].tag names a statement that has no issue. Append new take statements at the end: saved answers are keyed by position. Lawmaker cards show one line (short, or the quote when there is no short); view, stake, think and sources sit behind \"More\".",
   "lastUpdated": "2027-01-01",
   "visibility": "auto",
   "status": {
@@ -1598,7 +1598,7 @@
   ],
   "lawmakers": {
     "asOf": "2027-01-01",
-    "intro": "No politician has a seat at the bargaining table, but many are talking about it. Each card shows what they said, and what they could do about it.",
+    "intro": "No politician has a seat at the table, but many are weighing in. Tap More for the full story and sources.",
     "powers": [
       {
         "id": "change",
@@ -1620,9 +1620,10 @@
       {
         "id": "limit",
         "title": "They haven't forced a deal",
-        "text": "In the 1994–95 strike, President Clinton appointed a mediator, who couldn't get the two sides to agree.",
+        "text": "In the 1994–95 strike, President Clinton appointed a mediator, who couldn't get the two sides to agree. MLB's reply to Congress says the two sides must settle this at the bargaining table.",
         "sources": [
-          "shaikin-dc"
+          "shaikin-dc",
+          "mlb-response"
         ]
       }
     ],
@@ -1638,7 +1639,7 @@
       {
         "id": "trump",
         "who": "Donald Trump",
-        "role": "President of the United States",
+        "role": "President",
         "tags": [
           "cap"
         ],
@@ -1655,12 +1656,12 @@
       {
         "id": "durbin-lee",
         "who": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah)",
-        "role": "Sponsors of the Competition in Professional Baseball Act (S. 5714)",
+        "role": "U.S. senators",
         "tags": [
           "antitrust"
         ],
         "stake": "No seat at the table. Their bill would change the law the league operates under, but the Congress it was filed in ends Jan. 3, so it would have to be filed again. Durbin is also retiring from the Senate.",
-        "view": "Their bipartisan bill, filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
+        "view": "Their bipartisan bill, the Competition in Professional Baseball Act (S. 5714), filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
         "quote": "",
         "think": "Major-league players' pay has been outside the exemption since 1998. Who would a repeal actually affect?",
         "sources": [
@@ -1673,16 +1674,17 @@
           "fos-manfred-2022",
           "shaikin-dc",
           "politico-hill"
-        ]
+        ],
+        "short": "Their bill would end baseball's antitrust exemption."
       },
       {
         "id": "teixeira",
         "who": "Mark Teixeira (R-Texas)",
-        "role": "Representative-elect, Texas' 21st District; former Yankees first baseman and 2009 World Series champion",
+        "role": "Representative-elect, former Yankee",
         "tags": [
           "stayout"
         ],
-        "stake": "A former union member who takes office Jan. 3, in the House minority.",
+        "stake": "A former union member and 2009 World Series champion. Takes office Jan. 3 for Texas' 21st District, in the House minority.",
         "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground. On ESPN's Sources Tell Jeff Passan podcast in late December, he said Congress shouldn't step into the talks and called the Durbin–Lee antitrust bill dead on arrival. He suggested informal talks between Manfred and Meyer, and said owners should let an independent firm such as PwC or Ernst & Young check their claim that players would earn more under a cap. He also called the six-year wait for free agency too long.",
         "quote": "I don't believe that Congress should be getting involved in labor negotiations",
         "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
@@ -1713,7 +1715,7 @@
       {
         "id": "house-democrats",
         "who": "Reps. Dave Min (D-Calif.), Mark Pocan (D-Wis.) and 10 other House Democrats",
-        "role": "Signers of a Dec. 10 letter to Manfred",
+        "role": "U.S. representatives",
         "tags": [
           "answers"
         ],
@@ -1726,12 +1728,13 @@
           "yahoo-letter",
           "mlb-letter",
           "nats-hill"
-        ]
+        ],
+        "short": "They asked MLB to open its books, and say its reply fell short."
       },
       {
         "id": "sanders",
         "who": "Bernie Sanders (I-Vt.)",
-        "role": "U.S. senator, Vermont",
+        "role": "U.S. senator",
         "tags": [
           "players"
         ],
@@ -1742,12 +1745,13 @@
         "sources": [
           "x-sanders",
           "ys-sanders"
-        ]
+        ],
+        "short": "Cap owners' wealth and ticket prices, not salaries."
       },
       {
         "id": "house-players",
         "who": "Reps.-elect Claire Valdez and Brad Lander (D-N.Y.) and Rep. Chris Deluzio (D-Pa.)",
-        "role": "Incoming and current U.S. House members",
+        "role": "Incoming and current House members",
         "tags": [
           "players",
           "antitrust"
@@ -1766,24 +1770,22 @@
       {
         "id": "arizona",
         "who": "Gov. Katie Hobbs (D-Ariz.) and six Arizona mayors",
-        "role": "Leaders of Cactus League host cities, with the Salt River Pima-Maricopa Indian Community's president",
+        "role": "Cactus League leaders",
         "tags": [
           "local"
         ],
         "stake": "Jobs and tourism money, if spring training is delayed.",
-        "view": "Their December letter to Manfred, sent with the Cactus League, doesn't take a side on the cap. It warns that disrupting spring training would hurt fans and the state's tourism economy. A university study put the 2026 Cactus League's impact at $806.9 million.",
+        "view": "Their December letter to Manfred, also signed by the Cactus League and the president of the Salt River Pima-Maricopa Indian Community, doesn't take a side on the cap. It warns that disrupting spring training would hurt fans and the state's tourism economy. A university study put the 2026 Cactus League's impact at $806.9 million.",
         "quote": "",
         "think": "Should places that help pay for ballparks get a say when the gates are locked?",
         "sources": [
           "espn-cactus",
           "yb-cactus"
-        ]
+        ],
+        "short": "A disrupted spring training would hurt fans and tourism."
       }
     ],
-    "note": "Most of the comments found so far come from Democrats. That shows who has spoken up, not who is right. MLB's reply to Congress says the two sides must settle this at the bargaining table without expecting lawmakers to step in.",
-    "noteSources": [
-      "mlb-response"
-    ]
+    "note": "Most comments so far come from Democrats. That shows who has spoken up, not who is right."
   },
   "ripple": {
     "intro": "A lockout costs people who aren't at the table, but mostly once games are missed. Step through the calendar to see who's affected if there's still no deal.",

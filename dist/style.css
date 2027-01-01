@@ -5061,6 +5061,10 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hx-law-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .hx-law-tags span { padding: 2px 8px; border-radius: 999px; background: var(--accent-dim); color: var(--accent-text); font-size: 0.72rem; font-weight: 700; }
 .hx-voice-quote cite { display: block; font-style: normal; font-size: 0.76rem; color: var(--text-2); }
+.hx-laws { align-items: start; }
+.hx-law-line { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.45; }
+.hx-laws .hx-voice-quote { font-size: 0.95rem; }
+@media (max-width: 600px) { .hx-law-filter { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 6px; } .hx-law-filter .hx-pri { flex: none; } }
 .hx-powers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .hx-power { display: flex; gap: 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .hx-power svg { flex: none; color: var(--accent-text); }

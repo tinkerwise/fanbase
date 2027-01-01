@@ -137,6 +137,7 @@ const POWER_ICONS = {
   ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   limit: '<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',
 };
+const lawQuote = v => `<blockquote class="hx-voice-quote">“${esc(v.quote)}”${v.quoteBy ? ` <cite>${esc(v.quoteBy)}</cite>` : ''}</blockquote>`;
 function renderLawCards(filter = 'all') {
   const L = D.lawmakers;
   const used = Object.keys(L.tags).filter(t => L.items.some(v => v.tags.includes(t)));
@@ -146,11 +147,15 @@ function renderLawCards(filter = 'all') {
     <article class="hx-voice hx-voice--law">
       <p class="hx-law-tags">${v.tags.map(t => `<span>${esc(L.tags[t] ?? t)}</span>`).join('')}</p>
       <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
-      <p class="hx-voice-view">${esc(v.view)}</p>
-      ${v.quote ? `<blockquote class="hx-voice-quote">“${esc(v.quote)}”${v.quoteBy ? ` <cite>${esc(v.quoteBy)}</cite>` : ''}</blockquote>` : ''}
-      <p class="hx-voice-stake"><strong>Their part in it:</strong> ${esc(v.stake)}</p>
-      <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
-      <p class="hx-src">${links(v.sources)}</p>
+      ${v.short ? `<p class="hx-law-line">${esc(v.short)}</p>` : lawQuote(v)}
+      <details class="hbs-more hbs-more--sm">
+        <summary aria-label="${esc(`More on ${v.who}`)}">More</summary>
+        <p class="hx-voice-view">${esc(v.view)}</p>
+        ${v.short && v.quote ? lawQuote(v) : ''}
+        <p class="hx-voice-stake"><strong>Their part in it:</strong> ${esc(v.stake)}</p>
+        <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
+        <p class="hx-src">${links(v.sources)}</p>
+      </details>
     </article>`).join('');
 }
 
@@ -164,7 +169,7 @@ function wireLawmakers() {
       <div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="hx-src">${links(p.sources)}</p></div>
     </div>`).join('');
   const asOf = new Date(`${L.asOf}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  $('hxLawNote').innerHTML = `${esc(L.note)} ${links(L.noteSources)} · As of ${esc(asOf)}.`;
+  $('hxLawNote').innerHTML = `${esc(L.note)} As of ${esc(asOf)}.`;
   renderLawCards();
   $('hxLawFilter').addEventListener('click', e => {
     const b = e.target.closest('.hx-pri');

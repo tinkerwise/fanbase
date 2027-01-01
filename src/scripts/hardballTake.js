@@ -65,9 +65,9 @@ export function initTake(data) {
       return `<div class="hbs-con hbs-con--${other}">
         <p class="hbs-con-w">On "${esc(s.q.replace(/\.$/, ''))}": ${esc(c.who)}</p>
         <p>${esc(c.text)}</p>
-        ${s.lawmakers ? `<p class="hbs-con-law"><b>What lawmakers say:</b> ${esc(s.lawmakers.text)} <a href="#lawmakers">More takes</a></p>` : ''}
+        ${s.lawmakers ? `<details class="hbs-more hbs-more--sm"><summary>What lawmakers say</summary><p class="hbs-con-law">${esc(s.lawmakers.text)} <a href="#lawmakers">More takes</a></p><p class="hx-src">${links(s.lawmakers.sources)}</p></details>` : ''}
         <p class="hbs-con-q">${esc(s.ask)}</p>
-        <p class="hx-src">${links([...(c.sources ?? []), ...(s.lawmakers?.sources ?? [])].filter((x, i, all) => all.findIndex(y => y.url === x.url) === i))}</p>
+        <p class="hx-src">${links(c.sources)}</p>
       </div>`;
     });
     const unsure = keys.filter(k => ans[k] === 'unsure').map(k => T[k]);
