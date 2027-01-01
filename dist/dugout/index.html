@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Multi-team MLB news aggregator"><title>Dugout | Fanbase</title><link rel="icon" type="image/jpeg" href="/fanbase/favicon.jpg"><link rel="apple-touch-icon" href="/fanbase/favicon.jpg"><link rel="stylesheet" href="/fanbase/style.css?v=1798817200390"><!--
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="Multi-team MLB news aggregator"><title>Dugout | Fanbase</title><link rel="icon" type="image/jpeg" href="/fanbase/favicon.jpg"><link rel="apple-touch-icon" href="/fanbase/favicon.jpg"><link rel="stylesheet" href="/fanbase/style.css?v=1798817432227"><!--
       Theme and team accent, applied before first paint so the page never
       flashes the default. Mirrors theme.js (City Connect is Orioles-only and
       turns on automatically on Fridays). Brand colors are stored as-is in
@@ -48,7 +48,6 @@ const legacyAbbr = {"ARI":109,"OAK":133};
         var id = view || mine;
         if (view && view !== mine) root.setAttribute('data-viewing', '');
         var colorId = id || ORIOLES;
-        root.setAttribute('data-team', String(colorId));
 
         var theme = prefs.theme || 'light';
         if (theme === 'system') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
