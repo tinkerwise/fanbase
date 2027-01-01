@@ -1,0 +1,1 @@
+import"./theme.COGrAV7o.js";import{t as e}from"./teamPicker.BvjRmdWK.js";import{n as t,t as n}from"./feedControls.e2uwYvkf.js";function r(){n(),e()&&(t(),document.querySelectorAll(`[data-refresh]`).forEach(e=>{e.hidden=!1,e.addEventListener(`click`,()=>t())}))}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,r):r();

@@ -8,9 +8,9 @@ interface Props {
   title?: string;
 }
 const { title = 'Fanbase' } = Astro.props;
-// id → [light-theme color, dark-theme color, abbr] for the head script below
+// id → [light-theme color, dark-theme color, abbr, banner palette] for the head script below
 const teamColors = Object.fromEntries(
-  Object.values(TEAM_CONFIG).map(t => [t.id, [t.color, t.colorDark ?? t.color, t.abbr]])
+  Object.values(TEAM_CONFIG).map(t => [t.id, [t.color, t.colorDark ?? t.color, t.abbr, t.banner]])
 );
 const base = import.meta.env.BASE_URL;
 const pathname = Astro.url.pathname;
@@ -203,6 +203,9 @@ const styleVersion = Math.floor(statSync(stylePath).mtimeMs);
           '[data-theme="light"]' + vars(teamColors[colorId][0], [245, 245, 245], BLACK) +
           '[data-theme="city-connect"]' + vars('#c84b11', [255, 255, 255], BLACK) +
           '[data-theme="opacy"]' + vars('#ff6b1a', [26, 10, 0], WHITE);
+        // Home's banners: the team's own pairing, the same in every theme
+        var banner = teamColors[colorId][3];
+        css += ':root{--team-deep:' + banner[0] + ';--team-glow:' + banner[1] + ';--team-trim:' + banner[2] + ';}';
         var style = document.createElement('style');
         style.id = 'teamAccent';
         style.textContent = css;

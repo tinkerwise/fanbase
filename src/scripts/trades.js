@@ -1,55 +1,152 @@
 // ── Trades page ──────────────────────────────────────────────────
-// The trade deadline hub for the active team: its confirmed trades, its
-// names in the rumor mill, and its whole organization cross-checked
-// against rumor text. League-wide details (deadline, reporters) come from
-// public/trades.json.
+// The active team's confirmed trades, its names in the rumor mill, and its
+// whole organization cross-checked against rumor text. What leads the page
+// follows the calendar (tradeSeason.js, #16): a countdown in July, a recap
+// after the deadline, then the season, then a hand-off to Cleanup.
+// League-wide details (deadlines, reporters) come from public/trades.json.
+//
+// ?asOf=YYYY-MM-DD previews another day (last July, say). Rumors and
+// rosters stay current: only the view and the trades follow it.
 import './theme.js';
 import { MLB, TEAM_ID, TEAM, TEAM_NICK, SEASON, STATS_SEASON } from './config.js';
 import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { requireTeam } from './teamPicker.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
-import { $, esc, relativeDate, cleanFeedText, extractThumbnail, renderNewsThumbCard, fetchOgImage, fetchPlayerIndex, savantUrl, teamLogoSrc, decodeHtmlEntities, mlbPlayerUrl } from './utils.js';
+import { isOffseason, loadHardball, localDate, offseasonWindow } from './season.js';
+import { loadSeasonDates } from './seasonDates.js';
+import { tradeView, deadlineProgress, groupTrades, countdown, deadlineDay, deadlineTime } from './tradeSeason.js';
+import { $, esc, safeUrl, cleanFeedText, extractThumbnail, renderNewsThumbCard, fetchOgImage, fetchPlayerIndex, savantUrl, teamLogoSrc, decodeHtmlEntities, mlbPlayerUrl } from './utils.js';
 
-// ── Team Moves — confirmed trades only, straight from MLB's own
-// transaction log (not the rumor mill above) ─────────────────────
-async function loadTeamMoves() {
+const BASE = import.meta.env.BASE_URL;
+const asOfParam = new URLSearchParams(location.search).get('asOf');
+const NOW = /^\d{4}-\d{2}-\d{2}$/.test(asOfParam ?? '') ? new Date(`${asOfParam}T12:00:00`) : new Date();
+const TODAY = localDate(NOW);
+const DAY = 864e5;
+
+const ICONS = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  swap: '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',
+  cleanup: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+};
+const icon = name => `<svg class="trades-view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// ── The lead panel ──
+function renderView({ mode, deadline }) {
+  const el = $('tdView');
+  const panel = (iconName, kicker, title, text, extra = '') => `
+    <div class="trades-view-head">${icon(iconName)}<span class="trades-view-kicker">${esc(kicker)}</span></div>
+    <h2 class="trades-view-title">${esc(title)}</h2>
+    ${text ? `<p class="trades-view-text">${esc(text)}</p>` : ''}
+    ${extra}`;
+  const views = {
+    deadline() {
+      const left = countdown(NOW, deadline);
+      const pct = deadlineProgress(NOW, deadline).toFixed(1);
+      return panel('clock', 'Deadline season',
+        left ? `${deadline.estimated ? 'Expected around' : 'Trades close'} ${deadlineDay(deadline, { weekday: deadline.estimated ? undefined : 'long', month: 'long', day: 'numeric' })}` : 'The deadline is due any day',
+        deadline.estimated
+          ? `The exact ${deadline.year} date isn't confirmed here yet. MLB usually picks a day between July 28 and August 3.`
+          : `Every team has until ${deadlineTime(deadline)} that day to make a trade.`,
+        `${left ? `<p class="trades-view-count">${left.pre ?? ''}<b>${left.num}</b>${left.unit} to go</p>` : ''}
+        <div class="trades-view-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+        <div class="trades-view-ends" aria-hidden="true"><span>Jul 1</span><span>${deadlineDay(deadline, { month: 'short', day: 'numeric' })}</span></div>`);
+    },
+    recap() {
+      return panel('check', 'Deadline recap', `The ${deadline.year} deadline has passed`,
+        `What the ${TEAM_NICK} did, June 1 through the deadline.`,
+        '<div class="trades-view-stats" id="tdRecap"></div>');
+    },
+    season() {
+      const past = NOW > deadline.closes;
+      return panel('swap', `${deadline.year} season`, past ? 'After the deadline' : 'Next up: the trade deadline',
+        past
+          ? `The deadline was ${deadlineDay(deadline)}. Until the season ends, teams mostly add players through waivers and minor-league deals.`
+          : `${deadline.estimated ? `Expected around ${deadlineDay(deadline)}` : `Set for ${deadlineDay(deadline)} at ${deadlineTime(deadline)}`}. The countdown starts here on July 1.`);
+    },
+    offseason() {
+      return panel('cleanup', 'Offseason', 'Follow the offseason on Cleanup',
+        'Free agents, signings, claims and trades around the league are all on the Cleanup page until Opening Day.',
+        `<a class="trades-view-link" href="${BASE}cleanup/">Open Cleanup</a>`);
+    },
+  };
+  el.dataset.mode = mode;
+  el.innerHTML = views[mode]();
+  el.hidden = false;
+  $('tdTitle').textContent = mode === 'deadline' || mode === 'recap' ? `${deadline.year} Trade Deadline` : 'Trades';
+}
+
+// During a lockout nobody on a 40-man roster can be traded, whatever the month
+async function renderLabor() {
+  const el = $('tdLabor');
+  const data = await loadHardball().catch(() => null);
+  if (data?.status?.code !== 'lockout' || NOW < new Date(data.status.since ?? 0)) return;
+  el.dataset.tone = 'stop';
+  el.innerHTML = `<strong>Lockout: major-league trades are frozen.</strong> They're on hold until there's a new CBA. <a href="${BASE}hardball/">Follow it on Hardball</a>.`;
+  el.hidden = false;
+}
+
+// ── Team trades, straight from MLB's own transaction log (not the
+// rumor mill below) ───────────────────────────────────────────────
+// The stretch each view covers, and what to call it
+async function movesWindow({ mode, deadline }) {
+  if (mode === 'deadline') return { start: `${deadline.year}-06-01`, end: TODAY, head: 'Deadline Moves', empty: 'No trades made yet this deadline season' };
+  if (mode === 'recap') {
+    // Trades made at the buzzer can be filed the next day
+    const end = localDate(new Date(deadline.closes.getTime() + DAY));
+    return { start: `${deadline.year}-06-01`, end: end < TODAY ? end : TODAY, head: 'Deadline Moves', empty: `The ${TEAM_NICK} made no trades this deadline season` };
+  }
+  if (mode === 'season') {
+    const dates = await loadSeasonDates(deadline.year).catch(() => null);
+    return { start: dates?.regularSeasonStartDate ?? `${deadline.year}-03-25`, end: TODAY, head: 'Trades This Season', empty: 'No trades yet this season' };
+  }
+  const { start } = await offseasonWindow(NOW);
+  return { start, end: TODAY, head: 'Trades This Offseason', empty: 'No trades yet this offseason' };
+}
+
+function tradeText(trade) {
+  // Longest names first, so one player's name can't match inside another's
+  const byName = new Map(trade.players.map(p => [esc(p.name), p]));
+  const names = [...byName.keys()].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const text = esc(trade.description);
+  if (!names.length) return text;
+  return text.replace(new RegExp(names.join('|'), 'g'), n =>
+    `<a class="txn-player" href="${mlbPlayerUrl(byName.get(n).id)}" target="_blank" rel="noopener">${n}</a>`);
+}
+
+function renderRecap(trades) {
+  const el = $('tdRecap');
+  if (!el) return;
+  const count = key => trades.reduce((n, t) => n + t[key].length, 0);
+  const stat = (n, label) => `<div class="trades-view-stat"><b>${n}</b><span>${label}</span></div>`;
+  el.innerHTML = stat(trades.length, trades.length === 1 ? 'trade' : 'trades')
+    + stat(count('acquired'), 'players in') + stat(count('dealt'), 'players out');
+}
+
+async function loadTeamMoves(view) {
   const el = $('tdMoves');
   if (!el) return;
   try {
-    const start = `${SEASON}-06-01`;
-    const end = new Date().toISOString().slice(0, 10);
-    const data = await mlbFetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${start}&endDate=${end}`).then(r => r.json());
-    // MLB's own transaction log double-lists some trades (same description,
-    // same date, once per team side of the query) — dedupe on that pair.
-    const seen = new Set();
-    const trades = (data.transactions ?? [])
-      .filter(t => t.typeCode === 'TR')
-      .filter(t => {
-        const key = `${t.date || t.effectiveDate}|${t.description}`;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      })
-      .sort((a, b) => new Date(b.date || b.effectiveDate) - new Date(a.date || a.effectiveDate));
+    const win = await movesWindow(view);
+    $('tdMovesHead').textContent = win.head;
+    const res = await mlbFetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${win.start}&endDate=${win.end}`);
+    if (!res.ok) throw new Error(`transactions ${res.status}`);
+    const trades = groupTrades((await res.json()).transactions, TEAM_ID);
+    renderRecap(trades);
 
     if (!trades.length) {
-      el.innerHTML = '<span class="sidebar-msg">No trades made yet this deadline season</span>';
+      el.innerHTML = `<span class="sidebar-msg">${esc(win.empty)}</span>`;
       return;
     }
 
     el.innerHTML = `<div class="txn-list">${trades.map(t => {
-      const date = new Date(t.date || t.effectiveDate);
-      const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      const pid = t.person?.id;
-      const playerName = t.person?.fullName ?? '';
-      const desc = t.description || '';
-      const descHtml = pid && playerName
-        ? desc.replace(playerName, `<a class="txn-player" href="${mlbPlayerUrl(pid)}" target="_blank" rel="noopener">${esc(playerName)}</a>`)
-        : esc(desc);
+      const day = new Date(`${t.date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       return `<div class="txn-item">
-        <span class="txn-date">${esc(dateStr)}</span>
-        <span class="txn-desc">${descHtml}</span>
+        <span class="txn-date">${esc(day)}</span>
+        <span class="txn-desc">${tradeText(t)}${tradeSides(t)}</span>
       </div>`;
     }).join('')}</div>`;
   } catch {
@@ -57,32 +154,40 @@ async function loadTeamMoves() {
   }
 }
 
+function tradeSides(t) {
+  if (!t.acquired.length && !t.dealt.length) return '';
+  const side = (cls, label, players) => (players.length
+    ? `<span class="trades-side trades-side--${cls}"><b>${label}</b> ${players.map(p => esc(p.name)).join(', ')}</span>` : '');
+  return `<span class="trades-sides">${side('in', 'In', t.acquired)}${side('out', 'Out', t.dealt)}</span>`;
+}
+
 // ── Deadline info (date + countdown) ────────────────────────────
-function loadDeadlineInfo(data) {
+function loadDeadlineInfo({ deadline }) {
   const el = $('tdInfo');
   if (!el) return;
-
-  let countdownHtml = '';
-  const deadline = data.deadlineTime ? new Date(data.deadlineTime) : null;
-  const diffMs = deadline ? deadline.getTime() - Date.now() : 0;
-  if (diffMs > 0) {
-    const days = Math.floor(diffMs / 864e5);
-    const hours = Math.floor((diffMs % 864e5) / 36e5);
-    countdownHtml = `<div class="event-countdown">${days}d ${hours}h until the deadline</div>`;
-  } else {
-    countdownHtml = '<div class="event-countdown">The deadline has passed</div>';
-  }
-
+  const passed = NOW >= deadline.closes;
+  // Rounded like the countdown panel
+  const left = (deadline.at - NOW) / DAY;
+  const days = deadline.estimated ? Math.ceil(left) : Math.floor(left);
+  const line = passed ? 'The deadline has passed'
+    : left <= 0 ? 'Due any day'
+    : days < 1 ? 'Less than a day away'
+    : `${deadline.estimated ? 'About ' : ''}${plural(days, 'day')} away`;
+  const source = deadline.source ? safeUrl(deadline.source) : '';
   el.innerHTML = `
     <div class="event-game-card">
-      <div class="event-game-date">${esc(data.dates ?? '')}</div>
-      ${countdownHtml}
+      <div class="event-game-date">${deadline.estimated
+        ? `Around July 31, ${deadline.year}`
+        : `${esc(deadlineDay(deadline))}, ${deadline.year}`}</div>
+      <div class="event-countdown">${line}</div>
+      <div class="event-history-meta">${deadline.estimated ? 'Expected date, not confirmed here yet' : `${esc(deadlineTime(deadline))}`}</div>
     </div>
+    ${source ? `<a class="widget-link" href="${esc(source)}" target="_blank" rel="noopener">MLB's announcement ↗</a>` : ''}
     <a class="widget-link" href="https://www.mlb.com/trade-deadline" target="_blank" rel="noopener">MLB Trade Deadline hub ↗</a>
   `;
 }
 
-// ── Reporters to watch ───────────────────────────────────────────
+// ── Reporters to follow ───────────────────────────────────────────
 function loadReportersToWatch(data) {
   const el = $('tdReporters');
   if (!el) return;
@@ -99,23 +204,17 @@ function loadReportersToWatch(data) {
   `).join('');
 }
 
-async function loadOverview(data) {
-  const updatedEl = $('tdUpdated');
-  if (updatedEl && data.lastUpdated) {
-    updatedEl.textContent = `Updated ${relativeDate(data.lastUpdated)}`;
-  }
-  loadDeadlineInfo(data);
-  loadReportersToWatch(data);
-}
-
 async function init() {
-  try {
-    const data = await fetch(`${import.meta.env.BASE_URL}trades.json`).then(r => r.json());
-    loadOverview(data);
-  } catch {
-    $('tdInfo').innerHTML = '<span class="sidebar-msg">Unavailable</span>';
-    $('tdReporters').innerHTML = '<span class="sidebar-msg">Unavailable</span>';
-  }
+  // Without trades.json the calendar still works, on the usual date
+  const [data, offseason] = await Promise.all([
+    fetch(`${BASE}trades.json`).then(r => (r.ok ? r.json() : Promise.reject(new Error(`trades.json ${r.status}`)))).catch(() => ({})),
+    isOffseason(NOW),
+  ]);
+  const view = tradeView(NOW, { deadlines: data.deadlines, offseason });
+  renderView(view);
+  loadDeadlineInfo(view);
+  loadReportersToWatch(data);
+  loadTeamMoves(view);
 }
 
 // ── On the Block — the team's names mentioned in trade rumors ────
@@ -482,6 +581,6 @@ function setupAccordion() {
 setupAccordion();
 if (requireTeam()) {
   init();
-  loadTeamMoves();
+  renderLabor();
   loadDeadlineNews();
 }

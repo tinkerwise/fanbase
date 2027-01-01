@@ -1,12 +1,16 @@
 {
-  "_readme": "League-wide trade deadline details for /trades/. Team-specific content (moves, rumor mentions, organization roster) is loaded live for the selected team.",
-  "season": 2026,
-  "lastUpdated": "2026-07-09",
-  "dates": "August 3, 2026, 6:00 PM ET",
-  "deadlineTime": "2026-08-03T18:00:00-04:00",
-  "sources": [
-    "https://www.mlb.com/news/when-is-the-mlb-trade-deadline-2026-date-time-candidates-storylines"
-  ],
+  "_readme": "League-wide details for /trades/. `deadlines` holds the trade deadlines MLB has announced, by year: { time (ISO with offset), source }. Add one when MLB announces it, usually in January; until then the page expects July 31, 6 p.m. ET and says so. The page changes with the calendar by itself (src/scripts/tradeSeason.js). Team-specific content (moves, rumor mentions, organization roster) is loaded live for the selected team.",
+  "lastUpdated": "2026-12-30",
+  "deadlines": {
+    "2025": {
+      "time": "2025-07-31T18:00:00-04:00",
+      "source": "https://www.mlb.com/news/mlb-2025-trade-deadline-date-set-for-july-31"
+    },
+    "2026": {
+      "time": "2026-08-03T18:00:00-04:00",
+      "source": "https://www.mlb.com/news/mlb-trade-deadline-2026-date-time"
+    }
+  },
   "reporters": [
     {
       "name": "Jeff Passan",

@@ -13,20 +13,26 @@ const base = import.meta.env.BASE_URL;
       <div class="event-main">
         <div class="event-main-head">
           <h1 class="event-title">
-            2026 Trade Deadline
+            <span id="tdTitle">Trades</span>
             <span class="info-trigger" tabindex="0">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
               <span class="info-popover">
-                <p>Every team has until <strong>August 3 at 6:00 PM ET</strong> to make a trade before rosters lock in for the stretch run. Contenders look to add; rebuilding teams look to sell rentals and pending free agents for prospects. Nothing here is confirmed until a team announces it — rumors and reporting are labeled as such, not completed trades.</p>
-                <p>Speculation is part of the deadline — it always is — but this page only pulls from outlets with named-reporter bylines and a track record of accurate sourcing. The "Reporters to Watch" list links straight to the insiders who break most of the real news, since the fastest-moving rumors often land on social media before any outlet publishes.</p>
+                <p id="tdAbout">Contenders look to add; rebuilding teams look to sell rentals and pending free agents for prospects. Nothing here is confirmed until a team announces it. Rumors and reporting are labeled as such, not completed trades.</p>
+                <p>This page only pulls from outlets with named-reporter bylines and a track record of accurate sourcing. The "Reporters to Follow" list links straight to the insiders who break most of the real news, since the fastest-moving rumors often land on social media before any outlet publishes.</p>
               </span>
             </span>
           </h1>
-          <span class="event-updated" id="tdUpdated"></span>
         </div>
 
+        <!-- Lockout freeze notice, linking to Hardball -->
+        <div class="cu-labor trades-labor" id="tdLabor" hidden></div>
+
+        <!-- The calendar's view (tradeSeason.js): deadline countdown, recap,
+             season or the offseason's hand-off to Cleanup (#16) -->
+        <section class="trades-view" id="tdView" aria-live="polite" hidden></section>
+
         <div class="event-team-col">
-          <div class="event-team-head"><span data-team-text="nick">Team</span> Moves</div>
+          <div class="event-team-head"><span data-team-text="nick">Team</span> <span id="tdMovesHead">Trades</span></div>
           <div id="tdMoves"><span class="sidebar-msg">Loading…</span></div>
         </div>
 
@@ -76,7 +82,7 @@ const base = import.meta.env.BASE_URL;
 
         <div class="sidebar-section collapsible" data-section="trades-reporters">
           <h3 class="section-label section-toggle" data-target="trades-reporters">
-            Reporters to Watch
+            Reporters to Follow
             <svg class="section-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
           </h3>
           <div class="section-body" id="tdReporters">
