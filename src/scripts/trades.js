@@ -15,7 +15,7 @@ import { requireTeam } from './teamPicker.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
 import { isOffseason, loadHardball, localDate, offseasonWindow } from './season.js';
 import { loadSeasonDates } from './seasonDates.js';
-import { tradeView, deadlineProgress, groupTrades } from './tradeSeason.js';
+import { tradeView, deadlineProgress, groupTrades, countdown, deadlineDay, deadlineTime } from './tradeSeason.js';
 import { $, esc, safeUrl, cleanFeedText, extractThumbnail, renderNewsThumbCard, fetchOgImage, fetchPlayerIndex, savantUrl, teamLogoSrc, decodeHtmlEntities, mlbPlayerUrl } from './utils.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -32,26 +32,7 @@ const ICONS = {
 };
 const icon = name => `<svg class="trades-view-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
-const eastern = (d, opts) => d.toLocaleDateString('en-US', { timeZone: 'America/New_York', ...opts });
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-function deadlineDay(deadline, opts = { month: 'long', day: 'numeric' }) {
-  return eastern(deadline.at, opts);
-}
-
-/** "2 days 5h", "5h 12m", or days alone while the date is only an estimate */
-function countdown(deadline) {
-  const ms = deadline.at - NOW;
-  if (ms <= 0) return null;
-  const days = Math.floor(ms / DAY);
-  const hours = Math.floor((ms % DAY) / 36e5);
-  if (deadline.estimated) {
-    const about = Math.ceil(ms / DAY);
-    return { pre: 'About ', num: String(about), unit: about === 1 ? ' day' : ' days' };
-  }
-  if (days) return { num: String(days), unit: `${days === 1 ? ' day' : ' days'} ${hours}h` };
-  return { num: String(hours), unit: `h ${Math.floor((ms % 36e5) / 6e4)}m` };
-}
 
 // ── The lead panel ──
 function renderView({ mode, deadline }) {
@@ -63,13 +44,13 @@ function renderView({ mode, deadline }) {
     ${extra}`;
   const views = {
     deadline() {
-      const left = countdown(deadline);
+      const left = countdown(NOW, deadline);
       const pct = deadlineProgress(NOW, deadline).toFixed(1);
       return panel('clock', 'Deadline season',
         left ? `${deadline.estimated ? 'Expected around' : 'Trades close'} ${deadlineDay(deadline, { weekday: deadline.estimated ? undefined : 'long', month: 'long', day: 'numeric' })}` : 'The deadline is due any day',
         deadline.estimated
           ? `The exact ${deadline.year} date isn't confirmed here yet. MLB usually picks a day between July 28 and August 3.`
-          : `Every team has until ${announcedTime(deadline).split(' at ')[1]} that day to make a trade.`,
+          : `Every team has until ${deadlineTime(deadline)} that day to make a trade.`,
         `${left ? `<p class="trades-view-count">${left.pre ?? ''}<b>${left.num}</b>${left.unit} to go</p>` : ''}
         <div class="trades-view-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
         <div class="trades-view-ends" aria-hidden="true"><span>Jul 1</span><span>${deadlineDay(deadline, { month: 'short', day: 'numeric' })}</span></div>`);
@@ -84,7 +65,7 @@ function renderView({ mode, deadline }) {
       return panel('swap', `${deadline.year} season`, past ? 'After the deadline' : 'Next up: the trade deadline',
         past
           ? `The deadline was ${deadlineDay(deadline)}. Until the season ends, teams mostly add players through waivers and minor-league deals.`
-          : `${deadline.estimated ? `Expected around ${deadlineDay(deadline)}` : `Set for ${announcedTime(deadline)}`}. The countdown starts here on July 1.`);
+          : `${deadline.estimated ? `Expected around ${deadlineDay(deadline)}` : `Set for ${deadlineDay(deadline)} at ${deadlineTime(deadline)}`}. The countdown starts here on July 1.`);
     },
     offseason() {
       return panel('cleanup', 'Offseason', 'Follow the offseason on Cleanup',
@@ -96,11 +77,6 @@ function renderView({ mode, deadline }) {
   el.innerHTML = views[mode]();
   el.hidden = false;
   $('tdTitle').textContent = mode === 'deadline' || mode === 'recap' ? `${deadline.year} Trade Deadline` : 'Trades';
-}
-
-function announcedTime(deadline) {
-  const time = deadline.at.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
-  return `${deadlineDay(deadline)} at ${time.replace(':00', '').replace('AM', 'a.m.').replace('PM', 'p.m.')} ET`;
 }
 
 // During a lockout nobody on a 40-man roster can be traded, whatever the month
@@ -204,7 +180,7 @@ function loadDeadlineInfo({ deadline }) {
         ? `Around July 31, ${deadline.year}`
         : `${esc(deadlineDay(deadline))}, ${deadline.year}`}</div>
       <div class="event-countdown">${line}</div>
-      <div class="event-history-meta">${deadline.estimated ? 'Expected date, not confirmed here yet' : `${esc(announcedTime(deadline).split(' at ')[1])}`}</div>
+      <div class="event-history-meta">${deadline.estimated ? 'Expected date, not confirmed here yet' : `${esc(deadlineTime(deadline))}`}</div>
     </div>
     ${source ? `<a class="widget-link" href="${esc(source)}" target="_blank" rel="noopener">MLB's announcement ↗</a>` : ''}
     <a class="widget-link" href="https://www.mlb.com/trade-deadline" target="_blank" rel="noopener">MLB Trade Deadline hub ↗</a>

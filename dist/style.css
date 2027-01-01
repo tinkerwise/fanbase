@@ -4749,6 +4749,12 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   .hardball-banner-count { text-align: left; max-width: none; }
 }
 
+/* Home's trade-deadline countdown: the same scoreboard strip, in July */
+.deadline-banner[hidden] { display: none; }
+.deadline-banner-bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.deadline-banner-bar span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ffb347, #ff4d4d); }
+.deadline-banner-ends { display: flex; justify-content: space-between; font-size: 0.68rem; color: rgba(245,241,232,0.7); }
+
 .hb-page { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 22px; }
 .hb-kicker { margin: 0 0 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
 .hb-title { margin: 0; font-size: 1.7rem; font-weight: 800; }

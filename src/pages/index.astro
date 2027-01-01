@@ -78,7 +78,26 @@ import { LATEST_WS } from '../scripts/franchiseHistory.js';
     </span>
   </a>
 
-
+  <!-- Trade deadline countdown: July 1 to the deadline (deadlineBanner.js) -->
+  <a class="hardball-banner deadline-banner" id="deadlineBanner" href={`${import.meta.env.BASE_URL}trades/`} hidden>
+    <span class="hb2-clock" aria-hidden="true">
+      <span class="hb2-clock-top" id="deadlineBannerTop"></span>
+      <span class="hb2-clock-num" id="deadlineBannerNum"></span>
+      <span class="hb2-clock-sub" id="deadlineBannerSub"></span>
+    </span>
+    <span class="hb2-main">
+      <span class="hardball-banner-kicker"><span class="hb2-pulse" aria-hidden="true"></span><span id="deadlineBannerKicker"></span></span>
+      <span class="hardball-banner-text" id="deadlineBannerText"></span>
+      <span class="deadline-banner-bar" aria-hidden="true"><span id="deadlineBannerFill"></span></span>
+      <span class="deadline-banner-ends" aria-hidden="true"><span>Jul 1</span><span id="deadlineBannerEnd"></span></span>
+    </span>
+    <span class="hb2-cta">
+      <span class="hardball-banner-count" id="deadlineBannerCount"></span>
+      <span class="hb2-cta-btn">Rumors &amp; trades
+        <svg class="hardball-banner-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </span>
+    </span>
+  </a>
 
   <!-- Page Layout -->
   <div class="page-layout">
@@ -208,4 +227,5 @@ import { LATEST_WS } from '../scripts/franchiseHistory.js';
 
 <script>
   import '../scripts/app.js';
+  import '../scripts/deadlineBanner.js';
 </script>

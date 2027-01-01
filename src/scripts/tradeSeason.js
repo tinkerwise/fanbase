@@ -1,4 +1,5 @@
 // ── Which view the Trades page shows (#16) ────────────────────────
+// Home's deadline banner (deadlineBanner.js) uses the same dates.
 // Trades follows the calendar, with no yearly edit needed:
 //
 //   deadline   July 1 to the trade deadline: countdown, deadline moves
@@ -53,6 +54,34 @@ export function tradeView(now, { deadlines, offseason = false } = {}) {
 export function deadlineProgress(now, deadline) {
   const start = new Date(deadline.year, 6, 1).getTime();
   return Math.min(100, Math.max(0, ((now - start) / (deadline.at - start)) * 100));
+}
+
+/** 'August 3', Eastern */
+export function deadlineDay(deadline, opts = { month: 'long', day: 'numeric' }) {
+  return deadline.at.toLocaleDateString('en-US', { timeZone: 'America/New_York', ...opts });
+}
+
+/** '6 p.m. ET' */
+export function deadlineTime(deadline) {
+  const time = deadline.at.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  return `${time.replace(':00', '').replace('AM', 'a.m.').replace('PM', 'p.m.')} ET`;
+}
+
+/**
+ * Time left as { pre?, num, unit }: "2 days 5h", "5h 12m", or "About 9
+ * days" while the date is only an estimate. null once `at` has passed.
+ */
+export function countdown(now, deadline) {
+  const ms = deadline.at - now;
+  if (ms <= 0) return null;
+  const days = Math.floor(ms / DAY);
+  const hours = Math.floor((ms % DAY) / 36e5);
+  if (deadline.estimated) {
+    const about = Math.ceil(ms / DAY);
+    return { pre: 'About ', num: String(about), unit: about === 1 ? ' day' : ' days' };
+  }
+  if (days) return { num: String(days), unit: `${days === 1 ? ' day' : ' days'} ${hours}h` };
+  return { num: String(hours), unit: `h ${Math.floor((ms % 36e5) / 6e4)}m` };
 }
 
 /**
