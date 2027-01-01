@@ -314,7 +314,7 @@ function renderExplainer(data) {
 function renderChapterText(data) {
   document.querySelectorAll('[data-think]').forEach(p => {
     const q = data.think?.[p.dataset.think];
-    if (q) { p.innerHTML = `<b>Think</b><span>${esc(q)}</span>`; p.hidden = false; }
+    if (q) { p.innerHTML = `<b>Consider This:</b><span>${esc(q)}</span>`; p.hidden = false; }
   });
   const issues = data.issues ?? [];
   const apart = issues.filter(i => i.gap === 'apart').length;
@@ -325,6 +325,7 @@ function renderChapterText(data) {
     numbers: 'Payrolls against the proposed cap and floor, when fans can expect a title, what players make, and the 50-50 question.',
     stakes: 'When pressure builds, every work stoppage since 1972, and how past fights compare with this one.',
     basics: `How a player's pay works, and ${data.explainer?.length ?? 0} plain-English answers.`,
+    lawmakers: 'What elected officials are saying, and what they could actually do about it.',
     take: `${data.take?.length ?? 0} statements, where your answers lean, and the case you may not have heard.`,
     timeline: `${data.timeline?.length ?? 0} moments from the 2021 lockout to what's next.`,
   };

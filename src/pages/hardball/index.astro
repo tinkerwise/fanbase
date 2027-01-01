@@ -14,6 +14,7 @@ const CHAPTERS = [
   { id: 'numbers', title: 'The Numbers', icon: '<path d="M5 20V10M12 20V4M19 20v-7"/>' },
   { id: 'stakes', title: 'At Stake', icon: '<path d="M12 3 2 21h20z"/><path d="M12 10v5"/>' },
   { id: 'basics', title: 'The Basics', icon: '<path d="M4 5h11a4 4 0 0 1 4 4v10H8a4 4 0 0 1-4-4z"/>' },
+  { id: 'lawmakers', title: 'Lawmakers’ Takes', icon: '<path d="M3 21h18M5 21v-9M10 21v-9M14 21v-9M19 21v-9M3 12h18M12 3 4 9h16z"/>' },
   { id: 'take', title: 'Your Take', icon: '<path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/>' },
   { id: 'timeline', title: 'Timeline', icon: '<path d="M12 3v18M7 7h5M12 12h5M7 17h5"/>' },
 ];
@@ -93,7 +94,7 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
                 <div class="hb-video" data-video-section="sides" hidden></div>
                 <details class="hbs-more" data-unit="issues:voices">
                   <summary>Voices: perspectives from inside and outside the talks<span class="hbs-tick" data-tick="issues:voices">✓</span></summary>
-                  <p class="hb-section-sub">Each one says who's speaking and what they stand to gain or lose, with a question to think about.</p>
+                  <p class="hb-section-sub">Each one says who's speaking and what they stand to gain or lose, with a question to consider. For elected officials, see <a href="#lawmakers">Lawmakers’ Takes</a>.</p>
                   <div class="hx-pris hx-vfilter" id="hxVoiceFilter" role="group" aria-label="Filter voices"></div>
                   <div class="hx-voices" id="hxVoices"></div>
                 </details>
@@ -186,9 +187,20 @@ const chev = '<path d="m6 9 6 6 6-6"/>';
               </Fragment>
             )}
 
+            {c.id === 'lawmakers' && (
+              <div id="hx-lawmakers" data-unit="lawmakers:all" data-unit-auto>
+                <p class="hb-section-sub" id="hxLawIntro"></p>
+                <div class="hx-powers" id="hxLawPowers"></div>
+                <div class="hx-pris" id="hxLawFilter" role="group" aria-label="Filter lawmakers by position"></div>
+                <div class="hx-voices" id="hxLawmakers"></div>
+                <p class="hx-note" id="hxLawNote"></p>
+                <p><a class="hbs-chip hbs-chip--go" href="#take">Now try Your Take</a></p>
+              </div>
+            )}
+
             {c.id === 'take' && (
               <Fragment>
-                <p class="hb-section-sub">Eight statements from the fight, four that MLB would agree with and four the players would. Answer honestly; "Not sure" is a fine answer. Your answers stay on this device.</p>
+                <p class="hb-section-sub">Ten statements from the fight, five that MLB would agree with and five the players would. Answer honestly; "Not sure" is a fine answer. Your answers stay on this device.</p>
                 <ol class="hbs-tq" id="hbTake"></ol>
                 <div class="hbs-tres" id="hbTakeResult" aria-live="polite"></div>
               </Fragment>

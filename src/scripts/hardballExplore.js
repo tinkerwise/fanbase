@@ -116,7 +116,7 @@ function renderVoices(filter = 'all') {
       <p class="hx-voice-stake"><strong>At stake:</strong> ${esc(v.stake)}</p>
       <p class="hx-voice-view">${esc(v.view)}</p>
       ${v.quote ? `<blockquote class="hx-voice-quote">“${esc(v.quote)}”</blockquote>` : ''}
-      <p class="hx-voice-think"><strong>Think about it:</strong> ${esc(v.think)}</p>
+      <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
       <p class="hx-src">${links(v.sources)}</p>
     </article>`).join('');
 }
@@ -126,6 +126,51 @@ function wireVoices() {
   $('hxVoiceFilter').addEventListener('click', e => {
     const b = e.target.closest('.hx-pri');
     if (b) renderVoices(b.dataset.type);
+  });
+}
+
+// ── Lawmakers' takes (data.lawmakers, Jan 2027) ──────────────────
+// What elected officials say, filtered by position tag (an official can
+// carry more than one), plus what lawmakers can and can't do.
+const POWER_ICONS = {
+  change: '<path d="M4 20l4-1L19 8l-3-3L5 16zM13 20h7"/>',
+  ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  limit: '<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',
+};
+function renderLawCards(filter = 'all') {
+  const L = D.lawmakers;
+  const used = Object.keys(L.tags).filter(t => L.items.some(v => v.tags.includes(t)));
+  $('hxLawFilter').innerHTML = [['all', 'Everyone'], ...used.map(t => [t, L.tags[t]])]
+    .map(([id, label]) => `<button type="button" class="hx-pri" data-tag="${esc(id)}" aria-pressed="${id === filter}">${esc(label)}</button>`).join('');
+  $('hxLawmakers').innerHTML = L.items.filter(v => filter === 'all' || v.tags.includes(filter)).map(v => `
+    <article class="hx-voice hx-voice--law">
+      <p class="hx-law-tags">${v.tags.map(t => `<span>${esc(L.tags[t] ?? t)}</span>`).join('')}</p>
+      <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
+      <p class="hx-voice-view">${esc(v.view)}</p>
+      ${v.quote ? `<blockquote class="hx-voice-quote">“${esc(v.quote)}”${v.quoteBy ? ` <cite>${esc(v.quoteBy)}</cite>` : ''}</blockquote>` : ''}
+      <p class="hx-voice-stake"><strong>Their part in it:</strong> ${esc(v.stake)}</p>
+      <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
+      <p class="hx-src">${links(v.sources)}</p>
+    </article>`).join('');
+}
+
+function wireLawmakers() {
+  const L = D.lawmakers;
+  if (!L) return;
+  $('hxLawIntro').textContent = L.intro;
+  $('hxLawPowers').innerHTML = L.powers.map(p => `
+    <div class="hx-power">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${POWER_ICONS[p.id] ?? ''}</svg>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="hx-src">${links(p.sources)}</p></div>
+    </div>`).join('');
+  const asOf = new Date(`${L.asOf}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  $('hxLawNote').innerHTML = `${esc(L.note)} ${links(L.noteSources)} · As of ${esc(asOf)}.`;
+  renderLawCards();
+  $('hxLawFilter').addEventListener('click', e => {
+    const b = e.target.closest('.hx-pri');
+    if (!b) return;
+    renderLawCards(b.dataset.tag);
+    $('hxLawFilter').querySelector('[aria-pressed="true"]')?.focus();
   });
 }
 
@@ -367,7 +412,7 @@ function renderHistory() {
 // ── Init (called by hardball.js with the loaded hardball.json) ────
 export function initExplorer(data) {
   D = data;
-  const parts = [renderLegend, wireCareer, renderArgs, wireVoices, wireRipple, wirePayroll, renderSalaries, renderSplit, renderHistory];
+  const parts = [renderLegend, wireCareer, renderArgs, wireVoices, wireLawmakers, wireRipple, wirePayroll, renderSalaries, renderSplit, renderHistory];
   // One broken part shouldn't take the rest of the page down
   for (const part of parts) {
     try { part(); } catch (err) { console.error('Hardball:', part.name, err); }

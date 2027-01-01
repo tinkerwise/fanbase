@@ -3,8 +3,9 @@
 // would agree with, half the players would. Agree / Not sure / Disagree.
 // After four answers it shows where the answers lean, then, for each firm
 // answer, the strongest sourced point from the side the reader didn't
-// pick (the ones behind the lean first), a question for each "Not sure",
-// the check-it-yourself list, and a "Copy my take" text for sharing.
+// pick (the ones behind the lean first) with what lawmakers say about it
+// (s.lawmakers, where there is any), a question for each "Not sure", the
+// check-it-yourself list, and a "Copy my take" text for sharing.
 // Answers stay on this device. The lean describes the answers, never the
 // reader, and every card ends with a question rather than a conclusion.
 import { esc, safeUrl } from './utils.js';
@@ -26,11 +27,12 @@ export function initTake(data) {
   const T = data.take ?? [];
   if (!list || !T.length) return;
   const name = id => data.issues?.find(i => i.id === id)?.short ?? 'The lockout';
+  const tag = s => s.tag ?? name(s.issue);
   let ans = load();
 
   list.innerHTML = T.map((s, n) => `
     <li>
-      <p class="hbs-tq-q">${n + 1}. ${esc(s.q)}<span class="hbs-tq-tag">${esc(name(s.issue))}</span></p>
+      <p class="hbs-tq-q">${n + 1}. ${esc(s.q)}<span class="hbs-tq-tag">${esc(tag(s))}</span></p>
       <div class="hbs-group" role="group" aria-label="Your answer to statement ${n + 1}">
         ${ANSWERS.map(([a, l]) => `<button type="button" class="hbs-chip" data-q="${n}" data-a="${a}" aria-pressed="false">${l}</button>`).join('')}
       </div>
@@ -49,9 +51,10 @@ export function initTake(data) {
     const firm = keys.filter(k => ans[k] !== 'unsure');
     const m = firm.filter(k => toward(k) === 'mlb').length;
     const p = firm.length - m;
+    const most = Math.ceil(T.length * 0.6);
     const label = Math.abs(p - m) <= 1 ? 'In between'
-      : p > m ? (p - m >= 5 ? 'Mostly with the players' : 'Leaning toward the players')
-        : (m - p >= 5 ? 'Mostly with MLB' : 'Leaning toward MLB');
+      : p > m ? (p - m >= most ? 'Mostly with the players' : 'Leaning toward the players')
+        : (m - p >= most ? 'Mostly with MLB' : 'Leaning toward MLB');
     const lean = p > m ? 'mlbpa' : m > p ? 'mlb' : null;
     const pos = 50 + ((p - m) / T.length) * 50;
     const ordered = [...firm].sort((a, b) => (toward(b) === lean) - (toward(a) === lean));
@@ -62,8 +65,9 @@ export function initTake(data) {
       return `<div class="hbs-con hbs-con--${other}">
         <p class="hbs-con-w">On "${esc(s.q.replace(/\.$/, ''))}": ${esc(c.who)}</p>
         <p>${esc(c.text)}</p>
+        ${s.lawmakers ? `<p class="hbs-con-law"><b>What lawmakers say:</b> ${esc(s.lawmakers.text)} <a href="#lawmakers">More takes</a></p>` : ''}
         <p class="hbs-con-q">${esc(s.ask)}</p>
-        <p class="hx-src">${links(c.sources)}</p>
+        <p class="hx-src">${links([...(c.sources ?? []), ...(s.lawmakers?.sources ?? [])].filter((x, i, all) => all.findIndex(y => y.url === x.url) === i))}</p>
       </div>`;
     });
     const unsure = keys.filter(k => ans[k] === 'unsure').map(k => T[k]);
@@ -89,8 +93,8 @@ export function initTake(data) {
     $('hbConsMore')?.addEventListener('click', e => { $('hbCons').innerHTML = cards.join(''); e.target.remove(); });
     $('hbTakeReset').addEventListener('click', () => { ans = {}; save(ans); draw(); });
     $('hbTakeCopy').addEventListener('click', e => {
-      const withMlb = firm.filter(k => toward(k) === 'mlb').map(k => name(T[k].issue));
-      const withPa = firm.filter(k => toward(k) === 'mlbpa').map(k => name(T[k].issue));
+      const withMlb = firm.filter(k => toward(k) === 'mlb').map(k => tag(T[k]));
+      const withPa = firm.filter(k => toward(k) === 'mlbpa').map(k => tag(T[k]));
       const q = T[ordered[0] ?? 0].ask;
       const text = `My take on the MLB lockout: ${label.toLowerCase()}.\n`
         + (withMlb.length ? `Where I side with MLB: ${[...new Set(withMlb)].join(', ')}.\n` : '')
