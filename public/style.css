@@ -4749,11 +4749,26 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   .hardball-banner-count { text-align: left; max-width: none; }
 }
 
-/* Home's trade-deadline countdown: the same scoreboard strip, in July */
+/* Home's trade-deadline countdown: the scoreboard strip's layout in the
+   team's own colors and the current theme, so it reads apart from the dark
+   lockout banner */
+.deadline-banner {
+  color: var(--text);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 12%, var(--card)) 0%, var(--card) 60%);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
 .deadline-banner[hidden] { display: none; }
-.deadline-banner-bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
-.deadline-banner-bar span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ffb347, #ff4d4d); }
-.deadline-banner-ends { display: flex; justify-content: space-between; font-size: 0.68rem; color: rgba(245,241,232,0.7); }
+.deadline-banner:hover { box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+.deadline-banner .hb2-clock { background: var(--accent); border-color: transparent; box-shadow: none; }
+.deadline-banner :is(.hb2-clock-top, .hb2-clock-num, .hb2-clock-sub) { color: var(--on-accent); text-shadow: none; }
+.deadline-banner .hardball-banner-kicker { color: color-mix(in srgb, var(--accent-text) 65%, var(--text)); }
+.deadline-banner .hb2-pulse { background: var(--accent); animation: none; }
+.deadline-banner .hardball-banner-count, .deadline-banner-ends { color: var(--text-2); }
+.deadline-banner .hb2-cta-btn { background: var(--accent); color: var(--on-accent); }
+.deadline-banner-bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 15%, transparent); overflow: hidden; }
+.deadline-banner-bar span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.deadline-banner-ends { display: flex; justify-content: space-between; font-size: 0.68rem; }
 
 .hb-page { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 22px; }
 .hb-kicker { margin: 0 0 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
