@@ -33,6 +33,9 @@
   --accent-rgb: 223, 70, 1;
   --accent-dim: rgba(var(--accent-rgb), 0.13);
   --on-accent: #ffffff;
+  --team-deep: #1F4A33;
+  --team-glow: #3F7D5A;
+  --team-trim: #F3E4C4;
   --bg: #0d0d0d;
   --surface: #171717;
   --card: #1c1c1c;
@@ -4669,9 +4672,9 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   margin: 12px 16px 0; padding: 12px 14px;
   border-radius: var(--radius); color: var(--hb2-ink); text-decoration: none;
   background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 38%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--team-glow) 30%, transparent) 0%, transparent 55%),
     repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 8px, transparent 8px 16px),
-    linear-gradient(100deg, #15181d 0%, #1f242b 100%);
+    var(--team-deep);
   border: 1px solid rgba(255,255,255,0.08);
   box-shadow: 0 2px 10px rgba(0,0,0,0.25);
   transition: transform 0.15s, box-shadow 0.15s;
@@ -4682,21 +4685,19 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hb2-clock {
   flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
   min-width: 78px; padding: 6px 8px; border-radius: 8px;
-  background: #0b0d10; border: 1px solid rgba(255,255,255,0.1);
-  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.4), inset 0 0 18px rgba(245,241,232,0.05);
+  background: color-mix(in srgb, var(--team-deep) 65%, #000); border: 1px solid rgba(255,255,255,0.14);
   font-variant-numeric: tabular-nums; text-align: center;
 }
-.hb2-clock-top, .hb2-clock-sub { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,232,0.6); line-height: 1.2; }
+.hb2-clock-top, .hb2-clock-sub { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,241,232,0.8); line-height: 1.2; }
 .hb2-clock-sub { max-width: 84px; }
 .hb2-clock-num {
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 2rem; font-weight: 800; line-height: 1.05; color: var(--hb2-ink);
-  text-shadow: 0 0 10px rgba(245,241,232,0.3);
+  font-size: 2rem; font-weight: 800; line-height: 1.05; color: var(--team-trim);
 }
 .hb2-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.hardball-banner-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hb2-ink); }
-.hb2-pulse { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 0 rgba(255,77,77,0.6); animation: hb2-pulse 1.8s infinite; }
-@keyframes hb2-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,77,0.6); } 70% { box-shadow: 0 0 0 8px rgba(255,77,77,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,77,0); } }
+.hardball-banner-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--team-trim); }
+.hb2-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--team-trim); box-shadow: 0 0 0 0 rgba(245,241,232,0.6); animation: hb2-pulse 1.8s infinite; }
+@keyframes hb2-pulse { 0% { box-shadow: 0 0 0 0 rgba(245,241,232,0.6); } 70% { box-shadow: 0 0 0 8px rgba(245,241,232,0); } 100% { box-shadow: 0 0 0 0 rgba(245,241,232,0); } }
 @media (prefers-reduced-motion: reduce) { .hb2-pulse { animation: none; } }
 .hardball-banner-text { font-weight: 800; font-size: 1.02rem; line-height: 1.25; min-width: 0; }
 /* Mini timeline: rail, progress to today, stops with labels alternating above/below */
@@ -4704,29 +4705,29 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
 .hb2-track[hidden] { display: none; }
 .hb2-rail, .hb2-fill { position: absolute; left: 0; top: 21px; height: 3px; border-radius: 2px; }
 .hb2-rail { right: 0; background: rgba(255,255,255,0.18); }
-.hb2-fill { background: #ff4d4d; }
-.hb2-stop { position: absolute; top: 17px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #1b1f25; border: 2px solid rgba(255,255,255,0.45); }
-.hb2-stop--past { background: #ff4d4d; border-color: #ff4d4d; }
+.hb2-fill { background: var(--team-trim); }
+.hb2-stop { position: absolute; top: 17px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--team-deep); border: 2px solid rgba(255,255,255,0.55); }
+.hb2-stop--past { background: var(--team-trim); border-color: var(--team-trim); }
 .hb2-stop--off { border-style: dashed; }
 .hb2-stop-label {
   position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-  font-size: 0.62rem; line-height: 1.15; white-space: nowrap; color: rgba(245,241,232,0.75);
+  font-size: 0.62rem; line-height: 1.15; white-space: nowrap; color: rgba(245,241,232,0.85);
 }
 .hb2-stop-label b { color: var(--hb2-ink); font-weight: 700; }
 .hb2-stop--low .hb2-stop-label { bottom: auto; top: 14px; }
 .hb2-stop--first .hb2-stop-label { left: -2px; transform: none; }
 .hb2-stop--last .hb2-stop-label { left: auto; right: -2px; transform: none; }
-.hb2-today { position: absolute; top: 13px; width: 2px; height: 19px; margin-left: -1px; background: #ff4d4d; }
+.hb2-today { position: absolute; top: 13px; width: 2px; height: 19px; margin-left: -1px; background: var(--team-trim); }
 .hb2-today span { display: none; }
-.hb2-meter { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: rgba(245,241,232,0.7); }
+.hb2-meter { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; color: rgba(245,241,232,0.85); }
 .hb2-meter[hidden] { display: none; }
 .hb2-meter-bar { flex: 0 1 140px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.15); overflow: hidden; }
-.hb2-meter-bar span { display: block; height: 100%; background: #ff4d4d; }
+.hb2-meter-bar span { display: block; height: 100%; background: var(--team-trim); }
 .hb2-cta { flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; }
-.hardball-banner-count { font-size: 0.72rem; color: rgba(245,241,232,0.7); text-align: right; max-width: 160px; }
+.hardball-banner-count { font-size: 0.72rem; color: rgba(245,241,232,0.85); text-align: right; max-width: 160px; }
 .hb2-cta-btn {
   display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px;
-  background: var(--hb2-ink); color: #15181d; font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+  background: var(--team-trim); color: var(--team-deep); font-size: 0.78rem; font-weight: 800; white-space: nowrap;
 }
 .hardball-banner-arrow { color: currentColor; flex: none; }
 @media (max-width: 700px) {
@@ -4749,25 +4750,28 @@ html:not([data-hardball]) [data-offseason-only] { display: none !important; }
   .hardball-banner-count { text-align: left; max-width: none; }
 }
 
-/* Home's trade-deadline countdown: the scoreboard strip's layout in the
-   team's own colors and the current theme, so it reads apart from the dark
-   lockout banner */
+/* Home's trade-deadline countdown: the same team palette on a light card,
+   so it reads apart from the solid lockout banner. The dark themes swap the
+   two colors, since the deep one wouldn't show. */
 .deadline-banner {
+  --dl-fill: var(--team-deep);
+  --dl-on: var(--team-trim);
   color: var(--text);
-  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 12%, var(--card)) 0%, var(--card) 60%);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: linear-gradient(100deg, color-mix(in srgb, var(--dl-fill) 12%, var(--card)) 0%, var(--card) 60%);
+  border-color: color-mix(in srgb, var(--dl-fill) 40%, var(--border));
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
+:is([data-theme="dark"], [data-theme="opacy"]) .deadline-banner { --dl-fill: var(--team-trim); --dl-on: var(--team-deep); }
 .deadline-banner[hidden] { display: none; }
 .deadline-banner:hover { box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
-.deadline-banner .hb2-clock { background: var(--accent); border-color: transparent; box-shadow: none; }
-.deadline-banner :is(.hb2-clock-top, .hb2-clock-num, .hb2-clock-sub) { color: var(--on-accent); text-shadow: none; }
-.deadline-banner .hardball-banner-kicker { color: color-mix(in srgb, var(--accent-text) 65%, var(--text)); }
-.deadline-banner .hb2-pulse { background: var(--accent); animation: none; }
+.deadline-banner .hb2-clock { background: var(--dl-fill); border-color: transparent; }
+.deadline-banner :is(.hb2-clock-top, .hb2-clock-num, .hb2-clock-sub) { color: var(--dl-on); }
+.deadline-banner .hardball-banner-kicker { color: var(--dl-fill); }
+.deadline-banner .hb2-pulse { background: var(--dl-fill); animation: none; }
 .deadline-banner .hardball-banner-count, .deadline-banner-ends { color: var(--text-2); }
-.deadline-banner .hb2-cta-btn { background: var(--accent); color: var(--on-accent); }
+.deadline-banner .hb2-cta-btn { background: var(--dl-fill); color: var(--dl-on); }
 .deadline-banner-bar { display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 15%, transparent); overflow: hidden; }
-.deadline-banner-bar span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.deadline-banner-bar span { display: block; height: 100%; border-radius: 3px; background: var(--dl-fill); }
 .deadline-banner-ends { display: flex; justify-content: space-between; font-size: 0.68rem; }
 
 .hb-page { max-width: 1100px; margin: 0 auto; padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 22px; }
