@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison.",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one \"Consider This\" question per chapter (now, issues, numbers, stakes, basics, lawmakers, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison. Jan 2027: lawmakers is the Lawmakers' Takes chapter (intro, powers, tags, items[] with tags/stake/view/quote/think/sources and optional quoteBy, note); elected officials live there, not in voices. take[].lawmakers ({text, sources}) adds what lawmakers say to that statement's card, and take[].tag names a statement that has no issue. Append new take statements at the end: saved answers are keyed by position. Lawmaker items are trading cards: the front shows marks (initials), the first tag's color and art, and one line (short, or the quote when there is no short); the back shows wants, power and think, with view, stake and sources behind \"Full story and sources\".",
   "lastUpdated": "2027-01-01",
   "visibility": "auto",
   "status": {
@@ -1440,7 +1440,8 @@
     "Who published this? MLB.com is run by the league; mlbplayers.com by the union. Both are sides in the fight.",
     "What do two other outlets say? AP, ESPN, CBS Sports and MLB Trade Rumors report on both sides.",
     "How was it measured? Payroll and salary figures change with deferrals, roster dates and benefits.",
-    "What's left out? A single season, team or championship can be a small sample."
+    "What's left out? A single season, team or championship can be a small sample.",
+    "Is a politician speaking? Look at what they could actually do about it, and who they are speaking to."
   ],
   "voiceTypes": {
     "party": {
@@ -1462,10 +1463,6 @@
     "bystander": {
       "label": "Caught in between",
       "desc": "Loses income or access if games stop, with no say in the deal."
-    },
-    "official": {
-      "label": "Elected official",
-      "desc": "Holds public office or has been elected to it: no seat at the bargaining table, but can use a public platform or change the law around it."
     }
   },
   "voices": [
@@ -1585,83 +1582,6 @@
       ]
     },
     {
-      "id": "trump",
-      "type": "official",
-      "who": "Donald Trump",
-      "role": "President of the United States",
-      "stake": "No role in bargaining; speaks from the most visible platform in the country.",
-      "view": "Asked by reporters aboard Air Force One on June 5, he backed the owners' central demand, saying baseball should have adopted a salary cap long ago, as football did. In July, Manfred said the president is interested in the talks but the league isn't seeking his help.",
-      "quote": "If you don't have a salary cap, you don't have a sport.",
-      "think": "Can a president's opinion move a private labor dispute, and should it?",
-      "sources": [
-        "cbs-trump",
-        "fortune-trump",
-        "fox-manfred-trump"
-      ]
-    },
-    {
-      "id": "durbin-lee",
-      "type": "official",
-      "who": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah)",
-      "role": "Sponsors of the Competition in Professional Baseball Act (S. 5714)",
-      "stake": "No seat at the table; their bill would change the law the league operates under.",
-      "view": "Their bipartisan bill, filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
-      "quote": "",
-      "think": "Major-league players' pay has been outside the exemption since 1998. Who would a repeal actually affect?",
-      "sources": [
-        "wtvo-durbin",
-        "heavy-antitrust",
-        "afp-antitrust",
-        "s5714",
-        "lee-amicus",
-        "fos-manfred-2022"
-      ]
-    },
-    {
-      "id": "teixeira",
-      "type": "official",
-      "who": "Mark Teixeira (R-Texas)",
-      "role": "Representative-elect, Texas' 21st District; former Yankees first baseman and 2009 World Series champion",
-      "stake": "A former union member who takes office in January, in the House minority.",
-      "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground. On ESPN's Sources Tell Jeff Passan podcast in late December, he said Congress shouldn't step into the talks and called the Durbin–Lee antitrust bill dead on arrival. He suggested informal talks between Manfred and Meyer, and said owners should let an independent firm such as PwC or Ernst & Young check their claim that players would earn more under a cap. He also called the six-year wait for free agency too long.",
-      "quote": "",
-      "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
-      "sources": [
-        "fox-teixeira",
-        "dw-teixeira",
-        "fos-teixeira"
-      ]
-    },
-    {
-      "id": "el-sayed",
-      "type": "official",
-      "who": "Abdul El-Sayed (D-Mich.)",
-      "role": "U.S. senator-elect, Michigan",
-      "stake": "Takes office in January, when he could vote on the bill to repeal baseball's antitrust exemption.",
-      "view": "On the lockout's first day, he sided with the players: he said owners are trying to lock out their workforce for a season at fans' expense, called it a symptom of monopoly, and urged passage of the Durbin–Lee bill to end the antitrust exemption.",
-      "quote": "Capping worker earnings, however well paid they are, is anti-worker.",
-      "think": "Players' salaries are already outside the exemption. Would repealing it change this fight, or the ones around it?",
-      "sources": [
-        "x-elsayed",
-        "gv-elsayed"
-      ]
-    },
-    {
-      "id": "house-democrats",
-      "type": "official",
-      "who": "Rep. Dave Min (D-Calif.) and 11 other House Democrats",
-      "role": "Signers of a Dec. 10 letter to Manfred",
-      "stake": "No seat at the table; Congress can hold hearings and change the antitrust law MLB operates under.",
-      "view": "Their Dec. 10 letter asked whether MLB disputes claims that a cap is meant to raise franchise values, and requested 10 years of team finances. Manfred's Dec. 23 reply runs 25 pages but includes no team financial figures. Min, who had called the lockout \"pure greed,\" said the reply \"fails to answer the key questions we ask.\"",
-      "quote": "",
-      "think": "What could a letter from lawmakers change, if neither side has to answer to them at the table?",
-      "sources": [
-        "house-letter",
-        "yahoo-letter",
-        "mlb-letter"
-      ]
-    },
-    {
       "id": "fans",
       "type": "bystander",
       "who": "Fans",
@@ -1676,6 +1596,243 @@
       ]
     }
   ],
+  "lawmakers": {
+    "asOf": "2027-01-01",
+    "intro": "No politician has a seat at the table, but many are weighing in. Tap a card to flip it.",
+    "powers": [
+      {
+        "id": "change",
+        "title": "They can change the law",
+        "text": "Congress could end baseball's antitrust exemption. That would reach the minor leagues, the draft and team moves. Major-league pay has been outside the exemption since 1998.",
+        "sources": [
+          "s5714",
+          "afp-antitrust"
+        ]
+      },
+      {
+        "id": "ask",
+        "title": "They can ask questions",
+        "text": "Letters and hearings put answers on the record. No hearing on the lockout is scheduled.",
+        "sources": [
+          "shaikin-dc"
+        ]
+      },
+      {
+        "id": "limit",
+        "title": "They haven't forced a deal",
+        "text": "In the 1994–95 strike, President Clinton appointed a mediator, who couldn't get the two sides to agree. MLB's reply to Congress says the two sides must settle this at the bargaining table.",
+        "sources": [
+          "shaikin-dc",
+          "mlb-response"
+        ]
+      }
+    ],
+    "tags": {
+      "players": "Backs the players",
+      "cap": "Backs a cap",
+      "antitrust": "End the exemption",
+      "answers": "Wants answers",
+      "stayout": "Keep Congress out",
+      "local": "Local impact"
+    },
+    "items": [
+      {
+        "id": "trump",
+        "who": "Donald Trump",
+        "role": "President",
+        "tags": [
+          "cap"
+        ],
+        "stake": "No role in bargaining; speaks from the most visible platform in the country.",
+        "view": "Backs the owners' central demand: in June he said baseball should have adopted a salary cap long ago, as football did. On Dec. 4 he said he had been asked to get involved, without saying by whom, and would do so \"at the right point, if it helps.\" For now, he said, the sides should fight it out.",
+        "quote": "If you don't have a salary cap, you don't have a sport.",
+        "think": "Can a president's opinion move a private labor dispute, and should it?",
+        "sources": [
+          "cbs-trump",
+          "fortune-trump",
+          "ys-trump-dec4"
+        ],
+        "marks": [
+          "DT"
+        ],
+        "wants": "A salary cap, like the other major leagues.",
+        "power": "A very public platform, and the option to get involved."
+      },
+      {
+        "id": "durbin-lee",
+        "who": "Sens. Dick Durbin (D-Ill.) and Mike Lee (R-Utah)",
+        "role": "U.S. senators",
+        "tags": [
+          "antitrust"
+        ],
+        "stake": "No seat at the table. Their bill would change the law the league operates under, but the Congress it was filed in ends Jan. 3, so it would have to be filed again. Durbin is also retiring from the Senate.",
+        "view": "Their bipartisan bill, the Competition in Professional Baseball Act (S. 5714), filed Nov. 10, would repeal what remains of baseball's antitrust exemption and put it under the same rules as the NFL, NBA and NHL. Durbin calls the exemption a court-made mistake that lets MLB operate as a protected monopoly. Lee, with Sen. Cory Booker (D-N.J.), had asked the Supreme Court in 2025 to overturn the 1922 ruling behind it. The players' union backs the bill; MLB has defended the exemption as what lets it support minor-league towns.",
+        "quote": "",
+        "think": "Major-league players' pay has been outside the exemption since 1998. Who would a repeal actually affect?",
+        "sources": [
+          "durbin-release",
+          "wtvo-durbin",
+          "heavy-antitrust",
+          "afp-antitrust",
+          "s5714",
+          "lee-amicus",
+          "fos-manfred-2022",
+          "shaikin-dc",
+          "politico-hill"
+        ],
+        "short": "Their bill would end baseball's antitrust exemption.",
+        "marks": [
+          "DD",
+          "ML"
+        ],
+        "wants": "Baseball under the same antitrust rules as the NFL, NBA and NHL.",
+        "power": "A bill, but it must be filed again after Jan. 3."
+      },
+      {
+        "id": "teixeira",
+        "who": "Mark Teixeira (R-Texas)",
+        "role": "Representative-elect, former Yankee",
+        "tags": [
+          "stayout"
+        ],
+        "stake": "A former union member and 2009 World Series champion. Takes office Jan. 3 for Texas' 21st District, in the House minority.",
+        "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground. On ESPN's Sources Tell Jeff Passan podcast in late December, he said Congress shouldn't step into the talks and called the Durbin–Lee antitrust bill dead on arrival. He suggested informal talks between Manfred and Meyer, and said owners should let an independent firm such as PwC or Ernst & Young check their claim that players would earn more under a cap. He also called the six-year wait for free agency too long.",
+        "quote": "I don't believe that Congress should be getting involved in labor negotiations",
+        "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
+        "sources": [
+          "fox-teixeira",
+          "dw-teixeira",
+          "fos-teixeira"
+        ],
+        "marks": [
+          "MT"
+        ],
+        "wants": "An outside firm to check the owners' claims.",
+        "power": "A House vote from Jan. 3."
+      },
+      {
+        "id": "el-sayed",
+        "who": "Abdul El-Sayed (D-Mich.)",
+        "role": "U.S. senator-elect, Michigan",
+        "tags": [
+          "players",
+          "antitrust"
+        ],
+        "stake": "Takes office Jan. 3, when he could vote on any new version of the bill to repeal baseball's antitrust exemption.",
+        "view": "On the lockout's first day, he sided with the players: he said owners are trying to lock out their workforce for a season at fans' expense, called it a symptom of monopoly, and urged passage of the Durbin–Lee bill to end the antitrust exemption. In late December he warned that he would push to remove the exemption if the lockout wipes out the 2027 season.",
+        "quote": "Capping worker earnings, however well paid they are, is anti-worker.",
+        "think": "Players' salaries are already outside the exemption. Would repealing it change this fight, or the ones around it?",
+        "sources": [
+          "x-elsayed",
+          "gv-elsayed",
+          "spun-elsayed"
+        ],
+        "marks": [
+          "AE"
+        ],
+        "wants": "No cap, and an end to baseball's antitrust exemption.",
+        "power": "A Senate vote from Jan. 3."
+      },
+      {
+        "id": "house-democrats",
+        "who": "Reps. Dave Min (D-Calif.), Mark Pocan (D-Wis.) and 10 other House Democrats",
+        "role": "U.S. representatives",
+        "tags": [
+          "answers"
+        ],
+        "stake": "No seat at the table; Congress can hold hearings and change the antitrust law MLB operates under.",
+        "view": "Their Dec. 10 letter asked whether MLB disputes claims that a cap is meant to raise franchise values, and requested 10 years of team finances. Manfred's Dec. 23 reply runs 25 pages but includes no team financial figures. Min, who had called the lockout \"pure greed,\" said the reply \"fails to answer the key questions we ask.\" Min has raised the idea of hearings or a challenge to the antitrust exemption. Rep. Val Hoyle (D-Ore.), another signer, described talks about a bill as \"just conversations\" so far.",
+        "quote": "",
+        "think": "What could a letter from lawmakers change, if neither side has to answer to them at the table?",
+        "sources": [
+          "house-letter",
+          "yahoo-letter",
+          "mlb-letter",
+          "nats-hill"
+        ],
+        "short": "They asked MLB to open its books, and say its reply fell short.",
+        "marks": [
+          "DM",
+          "MP",
+          "+10"
+        ],
+        "wants": "Team finances, and the reason for the lockout.",
+        "power": "Letters now. Hearings are possible."
+      },
+      {
+        "id": "sanders",
+        "who": "Bernie Sanders (I-Vt.)",
+        "role": "U.S. senator",
+        "tags": [
+          "players"
+        ],
+        "stake": "No seat at the table. Points to the public money that goes into ballparks.",
+        "view": "In a Dec. 7 post, Sanders called the owners greedy and turned the cap idea around: limit the wealth of billionaire owners, and limit ticket prices, instead of limiting salaries.",
+        "quote": "Let's cap the wealth of billionaire baseball owners & cap ticket prices so working families can afford to see a ballgame in stadiums subsidized by their taxes.",
+        "think": "If player pay were capped, would ticket prices fall? What sets the price of a ticket?",
+        "sources": [
+          "x-sanders",
+          "ys-sanders"
+        ],
+        "short": "Cap owners' wealth and ticket prices, not salaries.",
+        "marks": [
+          "BS"
+        ],
+        "wants": "Limits on owners' wealth and ticket prices.",
+        "power": "A Senate vote."
+      },
+      {
+        "id": "house-players",
+        "who": "Reps.-elect Claire Valdez and Brad Lander (D-N.Y.) and Rep. Chris Deluzio (D-Pa.)",
+        "role": "Incoming and current House members",
+        "tags": [
+          "players",
+          "antitrust"
+        ],
+        "stake": "No seat at the table. Valdez and Lander take office Jan. 3.",
+        "view": "All three sided with the players as the lockout began. Valdez objected to capping pay while owner profits, franchise values and public stadium money have no cap. Deluzio said owners are punishing fans as well as players. Lander also called for ending the antitrust exemption.",
+        "quote": "A lockout is how bosses take back what workers won.",
+        "think": "Is a fight between millionaires and billionaires still a workers' rights issue? Why or why not?",
+        "sources": [
+          "fos-backlash",
+          "rg-democrats",
+          "ys-front"
+        ],
+        "quoteBy": "Claire Valdez",
+        "marks": [
+          "CV",
+          "BL",
+          "CD"
+        ],
+        "wants": "No cap on player pay.",
+        "power": "House votes."
+      },
+      {
+        "id": "arizona",
+        "who": "Gov. Katie Hobbs (D-Ariz.) and six Arizona mayors",
+        "role": "Cactus League leaders",
+        "tags": [
+          "local"
+        ],
+        "stake": "Jobs and tourism money, if spring training is delayed.",
+        "view": "Their December letter to Manfred, also signed by the Cactus League and the president of the Salt River Pima-Maricopa Indian Community, doesn't take a side on the cap. It warns that disrupting spring training would hurt fans and the state's tourism economy. A university study put the 2026 Cactus League's impact at $806.9 million.",
+        "quote": "",
+        "think": "Should places that help pay for ballparks get a say when the gates are locked?",
+        "sources": [
+          "espn-cactus",
+          "yb-cactus"
+        ],
+        "short": "A disrupted spring training would hurt fans and tourism.",
+        "marks": [
+          "KH",
+          "+6"
+        ],
+        "wants": "Spring training to start on time.",
+        "power": "A state voice, with no vote in Congress."
+      }
+    ],
+    "note": "Most comments so far come from Democrats. That shows who has spoken up, not who is right."
+  },
   "ripple": {
     "intro": "A lockout costs people who aren't at the table, but mostly once games are missed. Step through the calendar to see who's affected if there's still no deal.",
     "stages": [
@@ -2296,6 +2453,66 @@
     "fos-deadline": {
       "label": "Front Office Sports: a legal deadline and $300M in bonuses loom (Dec 30)",
       "url": "https://frontofficesports.com/article/mlb-lockout-a-legal-deadline-and-300m-in-potential-bonuses-loom/"
+    },
+    "ys-trump-dec4": {
+      "label": "Yahoo Sports: Trump on getting involved (Dec 4)",
+      "url": "https://sports.yahoo.com/mlb/articles/trump-reveals-could-involved-mlb-211803201.html"
+    },
+    "fos-backlash": {
+      "label": "Front Office Sports: congressional Democrats on the lockout (Dec 3)",
+      "url": "https://frontofficesports.com/article/mlb-owners-face-growing-backlash-from-congressional-democrats/"
+    },
+    "rg-democrats": {
+      "label": "RG: El-Sayed, Valdez and Deluzio (Dec 3)",
+      "url": "https://rg.org/news/baseball/congressional-democrats-criticize-mlb-owners-lockout-el-sayed-valdez-deluzio"
+    },
+    "ys-front": {
+      "label": "Yahoo Sports: the lockout in Washington (Dec 4)",
+      "url": "https://sports.yahoo.com/mlb/articles/mlb-lockout-opens-front-washington-181540117.html"
+    },
+    "x-sanders": {
+      "label": "Bernie Sanders on X (Dec 7)",
+      "url": "https://x.com/BernieSanders/status/2130035465512157660"
+    },
+    "ys-sanders": {
+      "label": "Yahoo Sports: Sanders on owners (Dec 8)",
+      "url": "https://sports.yahoo.com/sports-business/articles/greedy-major-league-baseball-owners-113010780.html"
+    },
+    "durbin-release": {
+      "label": "Senate Judiciary Democrats: Durbin bill (Nov 19)",
+      "url": "https://www.judiciary.senate.gov/press/dem/releases/durbin-introduces-legislation-to-repeal-mlbs-100-year-old-antitrust-exemption"
+    },
+    "shaikin-dc": {
+      "label": "Press-Republican via Yahoo: can D.C. make a difference? (Dec 21)",
+      "url": "https://www.yahoo.com/news/politics/articles/dc-politicians-challenge-mlb-over-045900577.html"
+    },
+    "nats-hill": {
+      "label": "The Nats Report: MLB vs. Capitol Hill (Dec 23)",
+      "url": "https://www.thenatsreport.com/p/major-league-baseball-vs-capitol-hill"
+    },
+    "intercept-hoyle": {
+      "label": "The Intercept: House Democrats and the lockout (Dec 30)",
+      "url": "https://theintercept.com/2026/12/30/mlb-lockout-union-2027-season/"
+    },
+    "spun-elsayed": {
+      "label": "The Spun: El-Sayed's warning to MLB (Dec 31)",
+      "url": "https://thespun.com/mlb/u-s-senator-abdul-el-sayed-issues-official-warning-to-mlb"
+    },
+    "espn-cactus": {
+      "label": "ESPN: Cactus League letter (Dec 2026)",
+      "url": "https://www.espn.com/mlb/story/_/id/50746100/cactus-league-letter-warns-mlb-lockout-impact-arizona"
+    },
+    "yb-cactus": {
+      "label": "Yardbarker: who signed the Arizona letter (Dec 12)",
+      "url": "https://www.yardbarker.com/mlb/articles/cactus_league_arizona_governor_urge_rob_manfred_to_consider_lockouts_impact_on_spring_training/s1_17075_44701493"
+    },
+    "mlb-response": {
+      "label": "MLB.com: reply to Congress (league source, Dec 2026)",
+      "url": "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout"
+    },
+    "politico-hill": {
+      "label": "POLITICO via BuzzQuad: baseball and Washington (Dec 22)",
+      "url": "https://buzzquad.com/big-baseball-has-a-washington-problem/"
     }
   },
   "arguments": [
@@ -2583,7 +2800,8 @@
     "numbers": "Two honest counts of the same money differ by seven points. What would you need to know to pick one?",
     "stakes": "Every past fight ended with no cap. What's different enough this time that it might end another way?",
     "basics": "Can a rule that helps one group of players hurt another?",
-    "timeline": "Which moment here changed the talks most, and what makes you think so?"
+    "timeline": "Which moment here changed the talks most, and what makes you think so?",
+    "lawmakers": "When a politician takes a side in a labor fight, who are they speaking for: fans, workers, owners or voters?"
   },
   "take": [
     {
@@ -2616,6 +2834,19 @@
           {
             "label": "MLB.com (league source)",
             "url": "https://www.mlb.com/rays/news/mlb-payroll-disparity"
+          }
+        ]
+      },
+      "lawmakers": {
+        "text": "President Trump backs a cap. Sen.-elect El-Sayed calls capping workers' pay anti-worker, however well they are paid.",
+        "sources": [
+          {
+            "label": "CBS Sports: Trump on a salary cap (Jun 5)",
+            "url": "https://www.cbssports.com/mlb/news/president-donald-trump-mlb-salary-cap/"
+          },
+          {
+            "label": "Front Office Sports: congressional Democrats on the lockout (Dec 3)",
+            "url": "https://frontofficesports.com/article/mlb-owners-face-growing-backlash-from-congressional-democrats/"
           }
         ]
       }
@@ -2670,6 +2901,19 @@
             "url": "https://www.espn.com/mlb/story/_/id/50665111/mlbpa-says-bullied-salary-cap-amid-lockout"
           }
         ]
+      },
+      "lawmakers": {
+        "text": "Rep.-elect Teixeira, a former player, calls the six-year wait for free agency \"way too long.\" Rep.-elect Valdez objects to capping pay while owner profits have no cap.",
+        "sources": [
+          {
+            "label": "Front Office Sports: Teixeira on the lockout (Dec 29)",
+            "url": "https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/"
+          },
+          {
+            "label": "RG: El-Sayed, Valdez and Deluzio (Dec 3)",
+            "url": "https://rg.org/news/baseball/congressional-democrats-criticize-mlb-owners-lockout-el-sayed-valdez-deluzio"
+          }
+        ]
       }
     },
     {
@@ -2702,6 +2946,19 @@
           {
             "label": "The Real Deal: Braves' investor day",
             "url": "https://therealdeal.com/national/atlanta/2025/06/24/braves-tout-1b-real-estate-arm/"
+          }
+        ]
+      },
+      "lawmakers": {
+        "text": "Rep. Min calls the lockout \"pure greed.\" Rep.-elect Teixeira isn't picking a side, and wants an outside accounting firm to check the owners' claims.",
+        "sources": [
+          {
+            "label": "The Intercept: House Democrats and the lockout (Dec 30)",
+            "url": "https://theintercept.com/2026/12/30/mlb-lockout-union-2027-season/"
+          },
+          {
+            "label": "Front Office Sports: Teixeira on the lockout (Dec 29)",
+            "url": "https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/"
           }
         ]
       }
@@ -2786,6 +3043,19 @@
             "url": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/"
           }
         ]
+      },
+      "lawmakers": {
+        "text": "Twelve House Democrats asked MLB why it locked players out at the earliest possible moment. President Trump said \"sometimes you have to let people fight.\"",
+        "sources": [
+          {
+            "label": "The Nats Report: MLB vs. Capitol Hill (Dec 23)",
+            "url": "https://www.thenatsreport.com/p/major-league-baseball-vs-capitol-hill"
+          },
+          {
+            "label": "Yahoo Sports: Trump on getting involved (Dec 4)",
+            "url": "https://sports.yahoo.com/mlb/articles/trump-reveals-could-involved-mlb-211803201.html"
+          }
+        ]
       }
     },
     {
@@ -2810,6 +3080,106 @@
           {
             "label": "MLB.com: Nov 20 session",
             "url": "https://www.mlb.com/news/international-draft-proposal-in-cba-negotiations"
+          }
+        ]
+      }
+    },
+    {
+      "q": "Congress should end baseball's antitrust exemption.",
+      "lean": "mlbpa",
+      "issue": null,
+      "tag": "Lawmakers",
+      "ask": "Major-league pay is already outside the exemption. Who would feel a repeal first: players, minor-league towns or fans?",
+      "ifAgree": {
+        "who": "MLB would point out",
+        "text": "MLB says the exemption helps it support minor-league baseball, and that without it more towns could lose their teams. A repeal also wouldn't change the rules for major-league pay, which Congress took out of the exemption in 1998.",
+        "sources": [
+          {
+            "label": "Front Office Sports: Manfred defends the exemption (Jul 2022)",
+            "url": "https://frontofficesports.com/article/rob-manfred-defends-mlbs-antitrust-exemption-in-letter-to-senate/"
+          },
+          {
+            "label": "KSL: MLB's case for the exemption (Nov 2025)",
+            "url": "https://www.ksl.com/article/51402293/is-it-time-to-end-major-league-baseballs-antitrust-exemption-"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "The players would point out",
+        "text": "The union backs the bipartisan Durbin–Lee bill. Durbin says it would put baseball \"on the same footing as all other professional sports,\" which don't have an exemption as broad as baseball's.",
+        "sources": [
+          {
+            "label": "AFP via Flashscore: union backs the bill (Nov 2026)",
+            "url": "https://www.flashscore.com/news/mlb-players-union-backs-new-bill-to-repeal-old-antitrust-exemption-ahead-of-lockout/AZLJ4JgB/"
+          },
+          {
+            "label": "Senate Judiciary Democrats: Durbin bill (Nov 19)",
+            "url": "https://www.judiciary.senate.gov/press/dem/releases/durbin-introduces-legislation-to-repeal-mlbs-100-year-old-antitrust-exemption"
+          }
+        ]
+      },
+      "lawmakers": {
+        "text": "Durbin (D) and Lee (R) wrote the bill together. Rep.-elect Teixeira (R) calls it dead on arrival. It would need to be filed again in the new Congress.",
+        "sources": [
+          {
+            "label": "Senate Judiciary Democrats: Durbin bill (Nov 19)",
+            "url": "https://www.judiciary.senate.gov/press/dem/releases/durbin-introduces-legislation-to-repeal-mlbs-100-year-old-antitrust-exemption"
+          },
+          {
+            "label": "Front Office Sports: Teixeira on the lockout (Dec 29)",
+            "url": "https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/"
+          },
+          {
+            "label": "Press-Republican via Yahoo: can D.C. make a difference? (Dec 21)",
+            "url": "https://www.yahoo.com/news/politics/articles/dc-politicians-challenge-mlb-over-045900577.html"
+          }
+        ]
+      }
+    },
+    {
+      "q": "Lawmakers should stay out of it and let the two sides make a deal.",
+      "lean": "mlb",
+      "issue": null,
+      "tag": "Lawmakers",
+      "ask": "Is there a point, such as lost games, when your answer would change?",
+      "ifAgree": {
+        "who": "The players and some lawmakers would point out",
+        "text": "The union backs a bill to change the law MLB operates under. Arizona leaders say a delayed spring training would hurt people with no say in the talks, in a state where the Cactus League brought in an estimated $806.9 million in 2026.",
+        "sources": [
+          {
+            "label": "AFP via Flashscore: union backs the bill (Nov 2026)",
+            "url": "https://www.flashscore.com/news/mlb-players-union-backs-new-bill-to-repeal-old-antitrust-exemption-ahead-of-lockout/AZLJ4JgB/"
+          },
+          {
+            "label": "ESPN: Cactus League letter (Dec 2026)",
+            "url": "https://www.espn.com/mlb/story/_/id/50746100/cactus-league-letter-warns-mlb-lockout-impact-arizona"
+          }
+        ]
+      },
+      "ifDisagree": {
+        "who": "MLB would point out",
+        "text": "MLB told Congress the two sides must settle their differences at the bargaining table without expecting lawmakers to step in. In the 1994–95 strike, a mediator appointed by President Clinton couldn't get a deal.",
+        "sources": [
+          {
+            "label": "MLB.com: reply to Congress (league source, Dec 2026)",
+            "url": "https://www.mlb.com/news/mlb-response-to-congressional-inquiry-regarding-lockout"
+          },
+          {
+            "label": "Press-Republican via Yahoo: can D.C. make a difference? (Dec 21)",
+            "url": "https://www.yahoo.com/news/politics/articles/dc-politicians-challenge-mlb-over-045900577.html"
+          }
+        ]
+      },
+      "lawmakers": {
+        "text": "Rep.-elect Teixeira says Congress shouldn't get involved in labor talks. Sen.-elect El-Sayed says politicians are right to pay attention.",
+        "sources": [
+          {
+            "label": "Front Office Sports: Teixeira on the lockout (Dec 29)",
+            "url": "https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/"
+          },
+          {
+            "label": "The Spun: El-Sayed's warning to MLB (Dec 31)",
+            "url": "https://thespun.com/mlb/u-s-senator-abdul-el-sayed-issues-official-warning-to-mlb"
           }
         ]
       }
