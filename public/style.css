@@ -1584,6 +1584,8 @@ img { display: block; max-width: 100%; }
 .team-abbrev a:hover { color: var(--accent); }
 
 .sidebar-msg { font-size: 0.8rem; color: var(--text-3); }
+/* Shown when mlbBackup.js fills in for MLB's live data (#27) */
+.mlb-backup-note { grid-column: 1 / -1; margin: 14px 0; padding: 8px 12px; border-left: 3px solid var(--accent, currentColor); font-size: 0.82rem; line-height: 1.45; color: var(--text-2, inherit); }
 
 /* ── On Deck ──────────────────────────────────────────────────── */
 .on-deck-card {

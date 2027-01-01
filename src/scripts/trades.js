@@ -4,7 +4,8 @@
 // against rumor text. League-wide details (deadline, reporters) come from
 // public/trades.json.
 import './theme.js';
-import { MLB, TEAM_ID, TEAM, TEAM_NICK, SEASON } from './config.js';
+import { MLB, TEAM_ID, TEAM, TEAM_NICK, SEASON, STATS_SEASON } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { requireTeam } from './teamPicker.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
@@ -18,7 +19,7 @@ async function loadTeamMoves() {
   try {
     const start = `${SEASON}-06-01`;
     const end = new Date().toISOString().slice(0, 10);
-    const data = await fetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${start}&endDate=${end}`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${start}&endDate=${end}`).then(r => r.json());
     // MLB's own transaction log double-lists some trades (same description,
     // same date, once per team side of the query) — dedupe on that pair.
     const seen = new Set();
@@ -162,10 +163,10 @@ function ensureProfilePopover() {
 async function fetchPlayerProfile(playerId) {
   if (profileCache.has(playerId)) return profileCache.get(playerId);
   const promise = (async () => {
-    const bioData = await fetch(`${MLB}/people/${playerId}`).then(r => r.json()).catch(() => null);
+    const bioData = await mlbFetch(`${MLB}/people/${playerId}`).then(r => r.json()).catch(() => null);
     const person = bioData?.people?.[0] ?? null;
     const group = person?.primaryPosition?.type === 'Pitcher' ? 'pitching' : 'hitting';
-    const statsData = await fetch(`${MLB}/people/${playerId}/stats?stats=season&season=${SEASON}&group=${group}`).then(r => r.json()).catch(() => null);
+    const statsData = await mlbFetch(`${MLB}/people/${playerId}/stats?stats=season&season=${STATS_SEASON}&group=${group}`).then(r => r.json()).catch(() => null);
     const stat = statsData?.stats?.[0]?.splits?.[0]?.stat ?? null;
     return { person, group, stat };
   })();
@@ -191,7 +192,7 @@ function renderProfileCard(playerName, profile) {
     ? (group === 'hitting'
       ? `${stat.avg ?? '.---'}/${stat.obp ?? '.---'}/${stat.slg ?? '.---'}, ${stat.homeRuns ?? 0} HR`
       : `${stat.era ?? '-.--'} ERA, ${stat.strikeOuts ?? 0} K`)
-    : `No ${SEASON} stats yet`;
+    : `No ${STATS_SEASON} stats yet`;
   const contractHtml = `<a class="phc-contract-link" href="${esc(`https://www.spotrac.com/search?q=${encodeURIComponent(playerName)}`)}" target="_blank" rel="noopener">Contract details on Spotrac ↗</a>`;
 
   return `
@@ -338,7 +339,7 @@ const MILB_LEVELS = { 11: 'AAA', 12: 'AA', 13: 'A+', 14: 'A', 16: 'Rook' };
 // complex team, as the DSL rosters rarely surface in rumors.
 async function fetchAffiliates() {
   const ids = Object.keys(MILB_LEVELS).join(',');
-  const data = await fetch(`${MLB}/teams?sportIds=${ids}&season=${SEASON}`).then(r => r.json()).catch(() => ({ teams: [] }));
+  const data = await mlbFetch(`${MLB}/teams?sportIds=${ids}&season=${SEASON}`).then(r => r.json()).catch(() => ({ teams: [] }));
   const byLevel = new Map();
   for (const t of data.teams ?? []) {
     const level = MILB_LEVELS[t.sport?.id];
@@ -351,9 +352,9 @@ async function fetchAffiliates() {
 async function fetchOrgRoster() {
   const affiliates = await fetchAffiliates();
   const [mlbData, ...affData] = await Promise.all([
-    fetch(`${MLB}/teams/${TEAM_ID}/roster?rosterType=40Man&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] })),
+    mlbFetch(`${MLB}/teams/${TEAM_ID}/roster?rosterType=40Man&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] })),
     ...affiliates.map(a =>
-      fetch(`${MLB}/teams/${a.id}/roster?rosterType=active&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] }))),
+      mlbFetch(`${MLB}/teams/${a.id}/roster?rosterType=active&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] }))),
   ]);
 
   const seen = new Set();

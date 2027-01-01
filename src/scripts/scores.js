@@ -10,6 +10,7 @@ import {
   TEAM_SLUG,
   getActiveTeamId,
 } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { $, esc, localDateStr, dayLabel, formatGameTime, teamLogoSrc } from './utils.js';
 import { ensureWalkupSongsLoaded, getWalkupSongUrls } from './walkup-songs.js';
 import { triggerOriolesMagic } from './easter-eggs.js';
@@ -159,7 +160,7 @@ function maybeTriggerOriolesWinMagic(games) {
 export async function fetchBoxscore(gamePk) {
   if (boxscoreCache[gamePk]) return boxscoreCache[gamePk];
   try {
-    const data = await fetch(`${MLB}/game/${gamePk}/boxscore`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/game/${gamePk}/boxscore`).then(r => r.json());
     boxscoreCache[gamePk] = data;
     return data;
   } catch { return null; }
@@ -169,7 +170,7 @@ export async function fetchArsenal(playerId) {
   if (!playerId) return null;
   if (arsenalCache[playerId]) return arsenalCache[playerId];
   try {
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/people/${playerId}/stats?stats=pitchArsenal&season=${SEASON}&group=pitching`
     ).then(r => r.json());
     arsenalCache[playerId] = data;
@@ -181,7 +182,7 @@ export async function fetchTeamStats(teamId) {
   if (!teamId) return null;
   if (teamStatsCache[teamId]) return teamStatsCache[teamId];
   try {
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/teams/${teamId}/stats?stats=season&season=${SEASON}&group=hitting`
     ).then(r => r.json());
     const result = data.stats?.[0]?.splits?.[0]?.stat ?? null;
@@ -195,7 +196,7 @@ export async function fetchPitcherVsTeam(pitcherId, oppTeamId) {
   const key = `${pitcherId}_vs_${oppTeamId}`;
   if (pitcherVsCache[key] !== undefined) return pitcherVsCache[key];
   try {
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/people/${pitcherId}/stats?stats=vsTeamTotal&group=pitching&opposingTeamId=${oppTeamId}`
     ).then(r => r.json());
     const result = data.stats?.[0]?.splits?.[0]?.stat ?? null;
@@ -1022,9 +1023,9 @@ export async function loadScores() {
     const tomorrow = localDateStr(1);
 
     const [ydData, todayData, tmData] = await Promise.all([
-      fetch(`${MLB}/schedule?sportId=1&date=${yesterday}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
-      fetch(`${MLB}/schedule?sportId=1&date=${today}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
-      fetch(`${MLB}/schedule?sportId=1&date=${tomorrow}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
+      mlbFetch(`${MLB}/schedule?sportId=1&date=${yesterday}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
+      mlbFetch(`${MLB}/schedule?sportId=1&date=${today}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
+      mlbFetch(`${MLB}/schedule?sportId=1&date=${tomorrow}&hydrate=linescore,team,venue,decisions,probablePitcher`).then(r => r.json()),
     ]);
 
     const allGames = [

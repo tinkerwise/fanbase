@@ -53,6 +53,7 @@ import PageHeader from '../../components/PageHeader.astro';
 <script type="module">
   import '../../scripts/theme.js';
   import { MLB, TEAM_ID, SEASON, TEAM_ABBREV } from '../../scripts/config.js';
+  import { mlbFetch } from '../../scripts/mlbBackup.js';
   import { requireTeam } from '../../scripts/teamPicker.js';
   import { esc } from '../../scripts/utils.js';
   import { fetchWeatherForGames, getGameWeather } from '../../scripts/weather.js';
@@ -521,7 +522,7 @@ import PageHeader from '../../components/PageHeader.astro';
       + `&gameType=S,R,F,D,L,W`
       + `&hydrate=team,linescore,decisions,probablePitcher(note),broadcasts(all),venue`
       + `&startDate=${season}-01-01&endDate=${season}-12-31`;
-    const res = await fetch(url);
+    const res = await mlbFetch(url);
     if (!res.ok) throw new Error(`schedule ${season}: ${res.status}`);
     return flattenSchedule(await res.json());
   }

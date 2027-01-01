@@ -82,6 +82,8 @@ src/
     sidebars.js          # All sidebar widgets (standings, roster, leaders…)
     feeds.js             # Feed fetching, filtering, rendering, article reader
     walkup-songs.js      # Per-team walkup song cache (mlb.com/{team}/ballpark/music)
+    mlbBackup.js         # mlbFetch(): MLB's live data, else the saved copy (#27)
+    imageFallback.js     # Drawn stand-ins when MLB logos or photos fail
     weather.js           # Open-Meteo integration
     theme.js             # Theme application and persistence
     storage.js           # localStorage helpers (prefs, read articles, disabled sources)
@@ -93,6 +95,7 @@ src/
 public/
   style.css              # All styles (single flat file, ~3500 lines)
   feeds.json             # Feed source registry with teamId tags
+  mlb-backup/            # Saved MLB data, written by npm run backup-mlb
   rss-proxy.php          # Server-side RSS fetcher / CORS proxy
 dist/                    # Built output — committed for cPanel deploy
 ```

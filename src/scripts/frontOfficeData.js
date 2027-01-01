@@ -10,6 +10,7 @@
 // `npm run refresh-front-office` refreshes from the MLB Stats API.
 import { TEAM_SLUG } from './teamConfig.js';
 import { PROXY, MLB, SEASON } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { esc, relativeDate, safeUrl } from './utils.js';
 
 // One small chunk per team, fetched only when a page asks for it
@@ -142,7 +143,7 @@ const coachCache = new Map();
 /** A club's coaches (not the manager): [{ name, job }], key jobs first. [] if unavailable. */
 export function loadCoaches(teamId) {
   if (!coachCache.has(teamId)) {
-    coachCache.set(teamId, fetch(`${MLB}/teams/${teamId}/coaches?season=${SEASON}`)
+    coachCache.set(teamId, mlbFetch(`${MLB}/teams/${teamId}/coaches?season=${SEASON}`)
       .then(r => (r.ok ? r.json() : { roster: [] }))
       .then(data => {
         const rank = job => {
