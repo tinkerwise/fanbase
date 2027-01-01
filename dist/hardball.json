@@ -1,5 +1,5 @@
 {
-  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one \"Consider This\" question per chapter (now, issues, numbers, stakes, basics, lawmakers, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison. Jan 2027: lawmakers is the Lawmakers' Takes chapter (intro, powers, tags, items[] with tags/stake/view/quote/think/sources and optional quoteBy, note); elected officials live there, not in voices. take[].lawmakers ({text, sources}) adds what lawmakers say to that statement's card, and take[].tag names a statement that has no issue. Append new take statements at the end: saved answers are keyed by position. Lawmaker cards show one line (short, or the quote when there is no short); view, stake, think and sources sit behind \"More\".",
+  "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one \"Consider This\" question per chapter (now, issues, numbers, stakes, basics, lawmakers, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison. Jan 2027: lawmakers is the Lawmakers' Takes chapter (intro, powers, tags, items[] with tags/stake/view/quote/think/sources and optional quoteBy, note); elected officials live there, not in voices. take[].lawmakers ({text, sources}) adds what lawmakers say to that statement's card, and take[].tag names a statement that has no issue. Append new take statements at the end: saved answers are keyed by position. Lawmaker items are trading cards: the front shows marks (initials), the first tag's color and art, and one line (short, or the quote when there is no short); the back shows wants, power and think, with view, stake and sources behind \"Full story and sources\".",
   "lastUpdated": "2027-01-01",
   "visibility": "auto",
   "status": {
@@ -1598,7 +1598,7 @@
   ],
   "lawmakers": {
     "asOf": "2027-01-01",
-    "intro": "No politician has a seat at the table, but many are weighing in. Tap More for the full story and sources.",
+    "intro": "No politician has a seat at the table, but many are weighing in. Tap a card to flip it.",
     "powers": [
       {
         "id": "change",
@@ -1651,7 +1651,12 @@
           "cbs-trump",
           "fortune-trump",
           "ys-trump-dec4"
-        ]
+        ],
+        "marks": [
+          "DT"
+        ],
+        "wants": "A salary cap, like the other major leagues.",
+        "power": "A very public platform, and the option to get involved."
       },
       {
         "id": "durbin-lee",
@@ -1675,7 +1680,13 @@
           "shaikin-dc",
           "politico-hill"
         ],
-        "short": "Their bill would end baseball's antitrust exemption."
+        "short": "Their bill would end baseball's antitrust exemption.",
+        "marks": [
+          "DD",
+          "ML"
+        ],
+        "wants": "Baseball under the same antitrust rules as the NFL, NBA and NHL.",
+        "power": "A bill, but it must be filed again after Jan. 3."
       },
       {
         "id": "teixeira",
@@ -1692,7 +1703,12 @@
           "fox-teixeira",
           "dw-teixeira",
           "fos-teixeira"
-        ]
+        ],
+        "marks": [
+          "MT"
+        ],
+        "wants": "An outside firm to check the owners' claims.",
+        "power": "A House vote from Jan. 3."
       },
       {
         "id": "el-sayed",
@@ -1710,7 +1726,12 @@
           "x-elsayed",
           "gv-elsayed",
           "spun-elsayed"
-        ]
+        ],
+        "marks": [
+          "AE"
+        ],
+        "wants": "No cap, and an end to baseball's antitrust exemption.",
+        "power": "A Senate vote from Jan. 3."
       },
       {
         "id": "house-democrats",
@@ -1729,7 +1750,14 @@
           "mlb-letter",
           "nats-hill"
         ],
-        "short": "They asked MLB to open its books, and say its reply fell short."
+        "short": "They asked MLB to open its books, and say its reply fell short.",
+        "marks": [
+          "DM",
+          "MP",
+          "+10"
+        ],
+        "wants": "Team finances, and the reason for the lockout.",
+        "power": "Letters now. Hearings are possible."
       },
       {
         "id": "sanders",
@@ -1746,7 +1774,12 @@
           "x-sanders",
           "ys-sanders"
         ],
-        "short": "Cap owners' wealth and ticket prices, not salaries."
+        "short": "Cap owners' wealth and ticket prices, not salaries.",
+        "marks": [
+          "BS"
+        ],
+        "wants": "Limits on owners' wealth and ticket prices.",
+        "power": "A Senate vote."
       },
       {
         "id": "house-players",
@@ -1765,7 +1798,14 @@
           "rg-democrats",
           "ys-front"
         ],
-        "quoteBy": "Claire Valdez"
+        "quoteBy": "Claire Valdez",
+        "marks": [
+          "CV",
+          "BL",
+          "CD"
+        ],
+        "wants": "No cap on player pay.",
+        "power": "House votes."
       },
       {
         "id": "arizona",
@@ -1782,7 +1822,13 @@
           "espn-cactus",
           "yb-cactus"
         ],
-        "short": "A disrupted spring training would hurt fans and tourism."
+        "short": "A disrupted spring training would hurt fans and tourism.",
+        "marks": [
+          "KH",
+          "+6"
+        ],
+        "wants": "Spring training to start on time.",
+        "power": "A state voice, with no vote in Congress."
       }
     ],
     "note": "Most comments so far come from Democrats. That shows who has spoken up, not who is right."

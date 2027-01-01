@@ -137,26 +137,79 @@ const POWER_ICONS = {
   ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   limit: '<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',
 };
+// Art behind the initials, one per position (colors: .hx-tc--* in style.css)
+const TAG_ART = {
+  players: '<path d="M16 56 46 20a5 5 0 0 1 8 7L22 60zM12 60l6 6"/><circle cx="62" cy="58" r="9"/>',
+  cap: '<path d="M14 50a26 26 0 0 1 52 0zM66 50h12c0 7-12 8-20 6M40 24v-4"/>',
+  antitrust: '<path d="M40 14v50M24 66h32M16 24h48M16 24 6 46h20zM64 24 54 46h20z"/>',
+  answers: '<path d="M10 16h60v38H38L22 68V54H10zM24 30h32M24 41h20"/>',
+  stayout: '<circle cx="40" cy="40" r="27"/><path d="M21 21l38 38"/>',
+  local: '<path d="M8 66V38l16-12 16 12v28M40 66V30l16-14 16 14v36M4 66h72M20 66V52h8v14M52 66V46h8v20"/>',
+};
+const CARDS_KEY = 'fb_hb_cards';
+function flippedCards() {
+  try { return new Set(JSON.parse(localStorage.getItem(CARDS_KEY) ?? '[]')); } catch { return new Set(); }
+}
 const lawQuote = v => `<blockquote class="hx-voice-quote">“${esc(v.quote)}”${v.quoteBy ? ` <cite>${esc(v.quoteBy)}</cite>` : ''}</blockquote>`;
+
+function lawCard(v, n, total) {
+  const T = D.lawmakers.tags;
+  return `<article class="hx-tc hx-tc--${esc(v.tags[0])}" data-card="${esc(v.id)}">
+    <div class="hx-tc-in">
+      <div class="hx-tc-face hx-tc-front">
+        <div class="hx-tc-art" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${TAG_ART[v.tags[0]] ?? ''}</svg>
+          <span class="hx-tc-no">${n} of ${total}</span>
+          <span class="hx-tc-marks">${v.marks.map(m => `<i>${esc(m)}</i>`).join('')}</span>
+        </div>
+        <p class="hx-tc-tags">${v.tags.map(t => `<span>${esc(T[t] ?? t)}</span>`).join('')}</p>
+        <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
+        ${v.short ? `<p class="hx-law-line">${esc(v.short)}</p>` : lawQuote(v)}
+        <button type="button" class="hx-tc-flip" aria-label="${esc(`Flip the card for ${v.who}`)}">Flip ↻</button>
+      </div>
+      <div class="hx-tc-face hx-tc-back" inert>
+        <h3 class="hx-voice-who">${esc(v.who)}</h3>
+        <dl><dt>Wants</dt><dd>${esc(v.wants)}</dd><dt>Can use</dt><dd>${esc(v.power)}</dd></dl>
+        <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
+        <details class="hbs-more hbs-more--sm">
+          <summary>Full story and sources</summary>
+          <p class="hx-voice-view">${esc(v.view)}</p>
+          ${v.short && v.quote ? lawQuote(v) : ''}
+          <p class="hx-voice-stake"><strong>Their part in it:</strong> ${esc(v.stake)}</p>
+          <p class="hx-src">${links(v.sources)}</p>
+        </details>
+        <button type="button" class="hx-tc-flip" aria-label="${esc(`Flip back the card for ${v.who}`)}">Flip back ↻</button>
+      </div>
+    </div>
+  </article>`;
+}
+
 function renderLawCards(filter = 'all') {
   const L = D.lawmakers;
   const used = Object.keys(L.tags).filter(t => L.items.some(v => v.tags.includes(t)));
   $('hxLawFilter').innerHTML = [['all', 'Everyone'], ...used.map(t => [t, L.tags[t]])]
     .map(([id, label]) => `<button type="button" class="hx-pri" data-tag="${esc(id)}" aria-pressed="${id === filter}">${esc(label)}</button>`).join('');
-  $('hxLawmakers').innerHTML = L.items.filter(v => filter === 'all' || v.tags.includes(filter)).map(v => `
-    <article class="hx-voice hx-voice--law">
-      <p class="hx-law-tags">${v.tags.map(t => `<span>${esc(L.tags[t] ?? t)}</span>`).join('')}</p>
-      <h3 class="hx-voice-who">${esc(v.who)} <span>${esc(v.role)}</span></h3>
-      ${v.short ? `<p class="hx-law-line">${esc(v.short)}</p>` : lawQuote(v)}
-      <details class="hbs-more hbs-more--sm">
-        <summary aria-label="${esc(`More on ${v.who}`)}">More</summary>
-        <p class="hx-voice-view">${esc(v.view)}</p>
-        ${v.short && v.quote ? lawQuote(v) : ''}
-        <p class="hx-voice-stake"><strong>Their part in it:</strong> ${esc(v.stake)}</p>
-        <p class="hx-voice-think"><strong>Consider this:</strong> ${esc(v.think)}</p>
-        <p class="hx-src">${links(v.sources)}</p>
-      </details>
-    </article>`).join('');
+  $('hxLawmakers').innerHTML = L.items
+    .map((v, i) => (filter === 'all' || v.tags.includes(filter) ? lawCard(v, i + 1, L.items.length) : '')).join('');
+}
+
+// How many different cards this reader has flipped (kept on this device)
+function countCards() {
+  const all = D.lawmakers.items;
+  const n = all.filter(v => flippedCards().has(v.id)).length;
+  $('hxLawCount').textContent = n === all.length ? `Full set: all ${n} cards flipped ✓` : `${n} of ${all.length} cards flipped`;
+}
+
+function flipCard(card, refocus) {
+  const on = card.classList.toggle('is-flipped');
+  const [front, back] = card.querySelectorAll('.hx-tc-face');
+  front.inert = on;
+  back.inert = !on;
+  if (refocus) (on ? back : front).querySelector('.hx-tc-flip').focus({ preventScroll: true });
+  if (!on) return;
+  const seen = flippedCards().add(card.dataset.card);
+  try { localStorage.setItem(CARDS_KEY, JSON.stringify([...seen])); } catch { /* storage blocked */ }
+  countCards();
 }
 
 function wireLawmakers() {
@@ -171,10 +224,18 @@ function wireLawmakers() {
   const asOf = new Date(`${L.asOf}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   $('hxLawNote').innerHTML = `${esc(L.note)} As of ${esc(asOf)}.`;
   renderLawCards();
+  countCards();
+  // Tap anywhere on a card to flip it, except its links and the full story
+  $('hxLawmakers').addEventListener('click', e => {
+    const card = e.target.closest('.hx-tc');
+    if (!card || e.target.closest('a, details') || String(getSelection())) return;
+    flipCard(card, !!e.target.closest('.hx-tc-flip'));
+  });
   $('hxLawFilter').addEventListener('click', e => {
     const b = e.target.closest('.hx-pri');
     if (!b) return;
     renderLawCards(b.dataset.tag);
+    $('hxLawmakers').scrollLeft = 0;
     $('hxLawFilter').querySelector('[aria-pressed="true"]')?.focus();
   });
 }
