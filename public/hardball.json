@@ -1,14 +1,26 @@
 {
   "_readme": "Content for /hardball/ (issue #20), the one-page MLB/MLBPA labor explainer. Hand-curated: update lastUpdated whenever you edit. Each side's positions live ONLY in issues[].mlb / issues[].mlbpa (worded as that side stated it, dated, with sources); career stages, priorities and arguments point at issues by id (career[].issues, priorities[].issues, arguments[].issue) instead of repeating positions. status.since (an ISO instant with offset such as 2026-12-02T00:01:00-05:00) starts the live stoppage clock when status.code is expired or lockout. status.code is one of talks | expired | lockout | tentative | ratified; expired and lockout keep Hardball prominent in the nav and on Home. visibility: auto | show | hide. timeline holds what has happened (key-dates.json tag hardball adds upcoming dates); explainer is the basics Q&A (each entry may carry sources: [refKey, ...]). videos embeds X posts (tweetId, url, author, handle, title, date, length, blurb, note, section: how | sides). refs is a keyed source list used by arguments, voices, stoppages, payrolls, salaries, revenue and ripple (sources: [refKey, ...]); each of those figures carries a confidence label: confirmed (2+ independent outlets) | method (outlets measure differently; see note) | party (only MLB or the MLBPA published it) | disputed | single. voices[].org (mlb | mlbpa) shows that organization's mark. ripple.stages open on the latest date reached. The news section is automatic from feeds.json plus newsSources. Redesign (Dec 2026): issues follow the consensus list from AP, MLB.com, FanSided and others, ordered biggest first; each carries short (its name in lists), gap (apart | partial | overlap | agreed: how far apart the two offers are), tiedToCap (MLB's offer depends on a cap), and mlb.short / mlbpa.short (one line, worded as that side stated it; position stays the full source of truth). status.short is the two-line summary for Home's lockout desk. timeline items may carry short (a 2-4 word label under the dot; otherwise the title is trimmed). think holds one Socratic question per chapter (now, issues, numbers, stakes, basics, timeline). take is Your Take: statements (lean mlb | mlbpa, issue), each with ifAgree / ifDisagree (the other side's strongest sourced point) and an ask question. priorities is no longer shown (Your Take replaced it) but is kept for reference. Dec 24 additions: spotlight (the latest development: kicker, title, dek, stats [{value, prefix, suffix, decimals, label, conf, sources}] and claims [{tag, mlb, push, conf, sources}], each MLB claim paired with the strongest pushback); hope (MLB's yearly title odds by market half, drawn as a lifetime-chance curve); shareTrend (MLB's players'-share series plus the union's counter); thenNow (intro, patterns, now, eras[] with an ELI12 story, who/when/cap/ended, same[], diff[], sources) for the past-stoppages comparison.",
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2027-01-01",
   "visibility": "auto",
   "status": {
     "code": "lockout",
     "since": "2026-12-02T00:01:00-05:00",
-    "headline": "MLB answers Congress: 25 pages for a cap, no financial statements",
-    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. The sides met twice in December without discussing the salary cap, and talks are expected to resume after New Year's, with no date set. On Dec. 23, answering 12 House Democrats who had asked nine questions, Commissioner Rob Manfred sent a 25-page letter defending a cap and floor. It says the league has operated at a loss for the last seven seasons, that players' share of revenue has fallen to 46.9% by MLB's count, and that small-market clubs can't keep up; it includes none of the team-by-team financial figures the lawmakers requested. The union said the letter is \"filled with its usual distortions, mischaracterizations and omissions,\" and Rep. Dave Min said it \"fails to answer the key questions we ask.\" MLB is also offering each player a ratification bonus of up to $285,000 if a deal is reached by Feb. 1. Signings and trades of major-league players stay frozen until there's a deal.",
-    "asOf": "2026-12-23",
+    "headline": "The lockout reaches 2027 with no talks scheduled",
+    "summary": "Owners locked out the players at 12:01 a.m. ET on December 2, baseball's 10th work stoppage. The sides haven't met since Dec. 17 and expect to resume after New Year's, with no date set. On Dec. 23 Commissioner Rob Manfred sent 12 House Democrats a 25-page letter defending a cap and floor; it says the league has operated at a loss for the last seven seasons but includes none of the team-by-team figures they requested. The union said the letter is \"filled with its usual distortions, mischaracterizations and omissions.\" MLB has also paused the international amateur signing period that was set to open Jan. 15. The union says it asked for the window to open on time; MLB says its own plan wouldn't skip a class of prospects. The union and its eight-player subcommittee have until early February to answer MLB's lawsuit asking a court to declare the lockout legal. MLB is offering each player a ratification bonus of up to $285,000 if a deal is reached by Feb. 1. Signings and trades of major-league players stay frozen until there's a deal.",
+    "asOf": "2027-01-01",
     "sources": [
+      {
+        "label": "Front Office Sports: a legal deadline and $300M in bonuses loom (Dec 30)",
+        "url": "https://frontofficesports.com/article/mlb-lockout-a-legal-deadline-and-300m-in-potential-bonuses-loom/"
+      },
+      {
+        "label": "ESPN Deportes: union and MLB on the signing window (Dec 21, Spanish)",
+        "url": "https://www.espn.com.mx/beisbol/nota/_/id/17666549/mlbpa-meyer-acusan-mlb-cerrar-ventana-firmas-internacionales"
+      },
+      {
+        "label": "ESPN via TSN: international signings paused (Dec 18)",
+        "url": "https://tsn.ca/mlb/article/mlbpas-meyer-rips-owners-offensive-view-latino-players-may-break-union-ranks-n1-50822637"
+      },
       {
         "label": "MLB: Manfred's letter to Congress, PDF (league source, Dec 23)",
         "url": "https://img.mlbstatic.com/mlb-images/image/upload/mlb/tzk4ibcrkgpjzibpaidm.pdf"
@@ -42,7 +54,7 @@
         "url": "https://www.mlbtraderumors.com/2026/12/mlbpa-rejects-mlb-proposal-for-shorter-season-expanded-playoffs.html"
       }
     ],
-    "short": "Owners locked out the players Dec. 2 in a fight over a salary cap. On Dec. 23 MLB sent Congress a 25-page defense of the cap; the union called it full of distortions. Talks resume after New Year's.",
+    "short": "Owners locked out the players Dec. 2 in a fight over a salary cap. No talks since Dec. 17; they're expected to resume in January. MLB has also paused the Jan. 15 international signing period.",
     "nextSession": "After New Year's (no date set)"
   },
   "parties": {
@@ -263,9 +275,9 @@
       "gap": "partial",
       "tiedToCap": false,
       "mlb": {
-        "short": "Dropped its high school ban Nov. 20; still wants an international draft.",
-        "position": "On Nov. 20 withdrew its plan to make high school players ineligible and proposed keeping today's domestic draft rules, calling it a concession. Still wants an international draft, which it says best addresses corruption in international signings. Has also proposed ending competitive balance picks.",
-        "date": "2026-11-20",
+        "short": "Dropped its high school ban Nov. 20; wants an international draft as early as fall 2027.",
+        "position": "On Nov. 20 withdrew its plan to make high school players ineligible and proposed keeping today's domestic draft rules, calling it a concession. Still wants an international draft, which it says best addresses corruption in international signings. Has also proposed ending competitive balance picks. On Dec. 20, after pausing the Jan. 15 international signing period, said it did not propose skipping a class: its international draft could begin as early as fall 2027, with players signing a year older than today so they can stay in school longer. Calls the current system unsustainable, citing corruption, performance-enhancing drugs and abusive loans.",
+        "date": "2026-12-20",
         "sources": [
           {
             "label": "MLB.com (Nov 20)",
@@ -274,13 +286,17 @@
           {
             "label": "MLBPA (Nov 23)",
             "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
+          },
+          {
+            "label": "ESPN Deportes: MLB statement (Dec 21, Spanish)",
+            "url": "https://www.espn.com.mx/beisbol/nota/_/id/17666549/mlbpa-meyer-acusan-mlb-cerrar-ventana-firmas-internacionales"
           }
         ]
       },
       "mlbpa": {
-        "short": "No international draft; penalties and bigger, tradable bonus pools instead.",
-        "position": "Rejected an international draft on Nov. 20, proposing instead penalties for clubs that break signing rules, an end to pre-agreement deals with prospects, and bigger, tradable bonus pools. For the domestic draft: keep 20 rounds and high school eligibility, bigger bonus pools, draft-pick trades, keep competitive balance picks and strengthen the lottery against tanking.",
-        "date": "2026-11-23",
+        "short": "No international draft; open the signing window now; bigger, tradable bonus pools.",
+        "position": "Rejected an international draft on Nov. 20, proposing instead penalties for clubs that break signing rules, an end to pre-agreement deals with prospects, and bigger, tradable bonus pools. For the domestic draft: keep 20 rounds and high school eligibility, bigger bonus pools, draft-pick trades, keep competitive balance picks and strengthen the lottery against tanking. On Dec. 20 said it had asked MLB to open the Jan. 15 international signing period on schedule despite the lockout, opposed raising the signing age, and said MLB's plan would cost prospects a year of signings.",
+        "date": "2026-12-20",
         "sources": [
           {
             "label": "MLB.com (Nov 20)",
@@ -289,6 +305,10 @@
           {
             "label": "MLBPA (Nov 23)",
             "url": "https://www.mlbplayers.com/press-releases/players-agree-to-mlb-proposal-to-share-all-media-revenue-equally-across-clubs-addressing-concerns-about-revenue-disparity-and-blackouts"
+          },
+          {
+            "label": "Diario Libre: Meyer in Santo Domingo (Dec 20, Spanish)",
+            "url": "https://diariolibre.com/deportes/beisbol/2026/12/20/bruce-meyer-garantiza-que-no-habra-tope-salarial-en-la-mlb/3754733"
           }
         ]
       }
@@ -692,6 +712,26 @@
         "label": "FOX Sports/AP (Dec 17)",
         "url": "https://www.foxsports.com/stories/mlb/mlb-mlbpa-meeting-news-details-salary-cap-proposal"
       }
+    },
+    {
+      "date": "2026-12-20",
+      "title": "International signing window frozen",
+      "short": "Int'l signings paused",
+      "detail": "MLB has paused the international amateur signing period that was set to open Jan. 15, with no new date. At a news conference in Santo Domingo, union chief Bruce Meyer says players asked for the window to open on time, opposes MLB's plan to raise the signing age, and again rejects a cap. MLB says it didn't propose skipping a class: its international draft could start as early as fall 2027, with players signing a year older than today. Two Dominican lawmakers have urged a deal to reopen signings.",
+      "source": {
+        "label": "ESPN Deportes (Dec 21, Spanish)",
+        "url": "https://www.espn.com.mx/beisbol/nota/_/id/17666549/mlbpa-meyer-acusan-mlb-cerrar-ventana-firmas-internacionales"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "title": "MLB answers Congress",
+      "short": "Letter to Congress",
+      "detail": "Manfred sends the 12 House Democrats a 25-page letter defending a cap and floor. It says the league has operated at a loss for seven straight seasons and puts players' 2026 share of revenue at 46.9%, but includes no team-by-team financial statements. It also offers each player a ratification bonus of up to $285,000 if a deal is reached by Feb. 1. The union says the letter is full of distortions; Rep. Dave Min says it doesn't answer the lawmakers' key questions.",
+      "source": {
+        "label": "ESPN (Dec 23)",
+        "url": "https://www.espn.com/mlb/story/_/id/50868180/rob-manfred-says-mlb-lost-money-7-straight-seasons"
+      }
     }
   ],
   "explainer": [
@@ -722,7 +762,11 @@
     },
     {
       "q": "What does the lockout freeze?",
-      "a": "No major-league signings or trades, and teams can't talk to locked-out players. Players can't use team facilities, coaches, trainers or doctors. Minor-league deals can still happen. If it runs long, spring training (set to open Feb. 9) and Opening Day (March 24) are at risk."
+      "a": "No major-league signings or trades, and teams can't talk to locked-out players. Players can't use team facilities, coaches, trainers or doctors. Minor-league deals can still happen, but MLB has paused the international amateur signing period that was set to open Jan. 15. If it runs long, spring training (set to open Feb. 9) and Opening Day (March 24) are at risk.",
+      "sources": [
+        "espn-intl",
+        "dl-meyer"
+      ]
     },
     {
       "q": "When does the pressure build, and on whom?",
@@ -1579,12 +1623,13 @@
       "who": "Mark Teixeira (R-Texas)",
       "role": "Representative-elect, Texas' 21st District; former Yankees first baseman and 2009 World Series champion",
       "stake": "A former union member who takes office in January, in the House minority.",
-      "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground.",
+      "view": "On the lockout's first day, he said owners and players are dug in and the stoppage could drag on unless both sides give ground. On ESPN's Sources Tell Jeff Passan podcast in late December, he said Congress shouldn't step into the talks and called the Durbin–Lee antitrust bill dead on arrival. He suggested informal talks between Manfred and Meyer, and said owners should let an independent firm such as PwC or Ernst & Young check their claim that players would earn more under a cap. He also called the six-year wait for free agency too long.",
       "quote": "",
       "think": "Does a lawmaker who played under the old system see the fight differently from one who didn't?",
       "sources": [
         "fox-teixeira",
-        "dw-teixeira"
+        "dw-teixeira",
+        "fos-teixeira"
       ]
     },
     {
@@ -1656,6 +1701,15 @@
               "td-minors",
               "wb-minors"
             ]
+          },
+          {
+            "name": "International prospects",
+            "text": "The international amateur signing period set to open Jan. 15 is paused with no new date. Two Dominican lawmakers put the spending on hold at about $200M in bonuses. Teenage prospects, their trainers and academies in the Dominican Republic and Venezuela wait, and some executives warn that prospects with early handshake deals could sign in Japan instead.",
+            "sources": [
+              "espn-intl",
+              "dl-meyer"
+            ],
+            "confidence": "confirmed"
           }
         ],
         "note": "Outside baseball, the effect is small so far: no games were scheduled."
@@ -2222,6 +2276,26 @@
     "nbc-cap1994": {
       "label": "NBC Sports/AP: first cap proposal since 1994-95 (May 2026)",
       "url": "https://www.nbcsports.com/mlb/news/mlb-owners-have-proposed-a-salary-cap-for-the-first-time-since-baseballs-1994-95-strike"
+    },
+    "espn-intl": {
+      "label": "ESPN via TSN: Meyer on Latino players; international signings paused (Dec 18)",
+      "url": "https://tsn.ca/mlb/article/mlbpas-meyer-rips-owners-offensive-view-latino-players-may-break-union-ranks-n1-50822637"
+    },
+    "espnd-meyer": {
+      "label": "ESPN Deportes: union accuses MLB of closing the signing window; MLB responds (Dec 21, Spanish)",
+      "url": "https://www.espn.com.mx/beisbol/nota/_/id/17666549/mlbpa-meyer-acusan-mlb-cerrar-ventana-firmas-internacionales"
+    },
+    "dl-meyer": {
+      "label": "Diario Libre: Meyer in Santo Domingo (Dec 20, Spanish)",
+      "url": "https://diariolibre.com/deportes/beisbol/2026/12/20/bruce-meyer-garantiza-que-no-habra-tope-salarial-en-la-mlb/3754733"
+    },
+    "fos-teixeira": {
+      "label": "Front Office Sports: Teixeira on the lockout (Dec 29)",
+      "url": "https://frontofficesports.com/article/mark-teixeira-congress-mlb-lockout/"
+    },
+    "fos-deadline": {
+      "label": "Front Office Sports: a legal deadline and $300M in bonuses loom (Dec 30)",
+      "url": "https://frontofficesports.com/article/mlb-lockout-a-legal-deadline-and-300m-in-potential-bonuses-loom/"
     }
   },
   "arguments": [
