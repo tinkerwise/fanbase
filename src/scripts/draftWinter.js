@@ -19,6 +19,7 @@
 // has no curated dates, so the Rule 5 Draft's date comes from its results
 // and the signing period opens on its usual January 15.
 import { MLB, TEAM_ID, TEAM } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { esc, safeUrl, mlbPlayerUrl } from './utils.js';
 import { localDate } from './season.js';
@@ -36,7 +37,7 @@ const DAY = 24 * 60 * 60 * 1000;
 // Rule 5 results stay at the top this long after the draft
 const RESULTS_DAYS = 7;
 
-const getJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${url}`))));
+const getJson = url => mlbFetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${url}`))));
 
 function addDays(ymd, n) {
   const [y, m, d] = ymd.split('-').map(Number);

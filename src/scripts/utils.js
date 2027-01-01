@@ -1,5 +1,6 @@
 // ── Shared utilities ──────────────────────────────────────────────
 import { MLB, PROXY } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 
 export function $(id) { return document.getElementById(id); }
 
@@ -218,7 +219,7 @@ export async function fetchVenueDetails(venueId) {
   if (!venueId) return null;
   if (venueCache[venueId]) return venueCache[venueId];
   try {
-    const data = await fetch(`${MLB}/venues/${venueId}?hydrate=fieldInfo`).then(r => r.json());
+    const data = await mlbFetch(`${MLB}/venues/${venueId}?hydrate=fieldInfo`).then(r => r.json());
     const venue = data.venues?.[0] ?? null;
     venueCache[venueId] = venue;
     return venue;
@@ -285,7 +286,7 @@ export function mlbPlayerUrl(playerId) {
 let playerListPromise = null;
 function fetchPlayerList() {
   if (!playerListPromise) {
-    playerListPromise = fetch(`${MLB}/sports/1/players?season=${new Date().getFullYear()}`)
+    playerListPromise = mlbFetch(`${MLB}/sports/1/players?season=${new Date().getFullYear()}`)
       .then(r => r.json())
       .then(data => data.people ?? [])
       .catch(() => []);
@@ -318,7 +319,7 @@ const searchIdCache = new Map();
 export function searchPlayerId(name) {
   const key = stripAccents(name ?? '').toLowerCase();
   if (searchIdCache.has(key)) return searchIdCache.get(key);
-  const promise = fetch(`${MLB}/people/search?names=${encodeURIComponent(name)}`)
+  const promise = mlbFetch(`${MLB}/people/search?names=${encodeURIComponent(name)}`)
     .then(r => r.json())
     .then(data => data.people?.[0]?.id ?? null)
     .catch(() => null);

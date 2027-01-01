@@ -1,6 +1,7 @@
 // ── Depth Chart page ──────────────────────────────────────────────
 import './theme.js';
 import { MLB, TEAM_ID, SEASON } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { requireTeam } from './teamPicker.js';
 import { esc, savantUrl } from './utils.js';
 
@@ -112,7 +113,7 @@ function highlightPlayer(players) {
 async function loadDepthChart() {
   const overlay = document.getElementById('dcOverlay');
   try {
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/teams/${TEAM_ID}/roster?rosterType=depthChart&season=${SEASON}`
     ).then(r => r.json());
 

@@ -4,7 +4,8 @@
 // with whatever postseason series the schedule shows for those teams.
 // public/postseason.json only carries optional manual overrides.
 import './theme.js';
-import { MLB, TEAM_ID, TEAM_NICK, PROXY, SEASON, TEAM_ABBREV, TEAM_SLUG } from './config.js';
+import { MLB, TEAM_ID, TEAM_NICK, PROXY, STATS_SEASON, TEAM_ABBREV, TEAM_SLUG } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { requireTeam } from './teamPicker.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
 import { $, esc, teamLogoSrc, cleanFeedText, extractThumbnail, renderNewsThumbCard, fetchOgImage, decodeHtmlEntities, formatGameTime, localDateStr, savantUrl } from './utils.js';
@@ -46,15 +47,15 @@ const SCHEDULE_HYDRATE = 'team,linescore,probablePitcher,broadcasts(all),seriesS
 
 async function fetchPostseasonGames() {
   const urls = [
-    `${MLB}/schedule/postseason?season=${SEASON}&hydrate=${SCHEDULE_HYDRATE}`,
-    `${MLB}/schedule?sportId=1&season=${SEASON}&gameTypes=F,D,L,W&hydrate=${SCHEDULE_HYDRATE}`,
+    `${MLB}/schedule/postseason?season=${STATS_SEASON}&hydrate=${SCHEDULE_HYDRATE}`,
+    `${MLB}/schedule?sportId=1&season=${STATS_SEASON}&gameTypes=F,D,L,W&hydrate=${SCHEDULE_HYDRATE}`,
   ];
   // Returns [] when MLB answered but has no postseason games yet, and
   // null when every request failed, so the page can say which it was.
   let answered = false;
   for (const url of urls) {
     try {
-      const data = await fetch(url).then(r => r.json());
+      const data = await mlbFetch(url).then(r => r.json());
       answered = true;
       const games = (data.dates ?? []).flatMap(d => d.games ?? []).filter(g => ROUNDS[g.gameType]);
       if (games.length) return dedupeGames(games);
@@ -123,7 +124,7 @@ function buildSeries(games) {
 async function loadSeeds() {
   const override = state.config.seeds;
   try {
-    const data = await fetchStandings(SEASON, 'regularSeason');
+    const data = await fetchStandings(STATS_SEASON, 'regularSeason');
     const records = (data.records ?? []).flatMap(r => r.teamRecords ?? []);
     state.standings = Object.fromEntries(records.map(r => [r.team.id, r]));
     const seeds = {};
@@ -367,7 +368,7 @@ function renderBracket() {
       ${renderMatchup(b.WS)}
       ${champ ? `<div class="postseason-champ">
         <img src="${esc(teamLogoSrc(champ, 48))}" alt="" width="48" height="48">
-        <span class="postseason-champ-kicker">${SEASON} Champions</span>
+        <span class="postseason-champ-kicker">${STATS_SEASON} Champions</span>
         <span class="postseason-champ-name">${esc(state.teamNames[champ]?.name ?? abbr(champ))}</span>
       </div>` : '<div class="postseason-trophy" aria-hidden="true">🏆</div>'}
     </div>
@@ -645,7 +646,7 @@ async function loadLeaders() {
   const el = $('psLeaders');
   if (!el) return;
   try {
-    const data = await fetchLeagueLeaders(LEADER_CATS.map(c => c.key).join(','), SEASON, { leaderGameTypes: 'P', playerPool: 'All', limit: 5 });
+    const data = await fetchLeagueLeaders(LEADER_CATS.map(c => c.key).join(','), STATS_SEASON, { leaderGameTypes: 'P', playerPool: 'All', limit: 5 });
     const cats = data.leagueLeaders ?? [];
     const html = LEADER_CATS.map(c => {
       const cat = cats.find(x => x.leaderCategory === c.key && (x.statGroup ?? 'hitting') === 'hitting');

@@ -13,6 +13,7 @@
 // can be reviewed before this offseason has data.
 import './theme.js';
 import { MLB, TEAM_ID, TEAM } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { requireTeam } from './teamPicker.js';
 import { esc, safeUrl, cleanFeedText, extractThumbnail, renderNewsThumbCard, teamLogoSrc, storyByline, mixSources } from './utils.js';
@@ -42,7 +43,7 @@ function fmtDate(iso, opts = {}) {
 }
 
 function getJson(url) {
-  return fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${url}`))));
+  return mlbFetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${url}`))));
 }
 
 function logo(id) {

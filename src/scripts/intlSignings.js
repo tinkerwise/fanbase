@@ -4,6 +4,7 @@
 // player: a teenager born outside the countries that go through the draft.
 // Shared by Cleanup (cleanup.js) and the Draft page (draftWinter.js, #18).
 import { MLB } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 
 // Players born here go through the draft, not the international market
 export const DRAFT_COUNTRIES = new Set(['USA', 'Canada', 'Puerto Rico']);
@@ -18,7 +19,7 @@ export async function findIntlSignings(transactions, teamId) {
     t.typeCode === 'SFA' && t.toTeam?.id === teamId && /minor league/i.test(t.description ?? '') && t.person?.id);
   if (!candidates.length) return [];
   const ids = [...new Set(candidates.map(t => t.person.id))].slice(0, 300);
-  const res = await fetch(`${MLB}/people?personIds=${ids.join(',')}&fields=people,id,currentAge,birthCountry`);
+  const res = await mlbFetch(`${MLB}/people?personIds=${ids.join(',')}&fields=people,id,currentAge,birthCountry`);
   if (!res.ok) throw new Error(`people ${res.status}`);
   const info = new Map(((await res.json()).people ?? []).map(p => [p.id, p]));
   return candidates

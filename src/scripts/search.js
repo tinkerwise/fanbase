@@ -10,6 +10,7 @@
 // (?view=, config.js).
 import { TEAM_CONFIG } from './teamConfig.js';
 import { MLB, SEASON, viewUrl } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { esc, teamLogoSrc } from './utils.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -44,7 +45,7 @@ const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
   .replace(/[.'’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 function loadIndex() {
-  indexLoad ??= fetch(PLAYERS_URL)
+  indexLoad ??= mlbFetch(PLAYERS_URL)
     .then(r => (r.ok ? r.json() : Promise.reject()))
     .then(d => {
       index = {

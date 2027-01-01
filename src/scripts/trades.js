@@ -8,7 +8,8 @@
 // ?asOf=YYYY-MM-DD previews another day (last July, say). Rumors and
 // rosters stay current: only the view and the trades follow it.
 import './theme.js';
-import { MLB, TEAM_ID, TEAM, TEAM_NICK, SEASON } from './config.js';
+import { MLB, TEAM_ID, TEAM, TEAM_NICK, SEASON, STATS_SEASON } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { requireTeam } from './teamPicker.js';
 import { loadFeedSources, fetchFeedItems } from './feedSources.js';
@@ -38,14 +39,17 @@ function deadlineDay(deadline, opts = { month: 'long', day: 'numeric' }) {
   return eastern(deadline.at, opts);
 }
 
-/** "2d 5h", "5h 12m", or days alone while the date is only an estimate */
+/** "2 days 5h", "5h 12m", or days alone while the date is only an estimate */
 function countdown(deadline) {
   const ms = deadline.at - NOW;
   if (ms <= 0) return null;
   const days = Math.floor(ms / DAY);
   const hours = Math.floor((ms % DAY) / 36e5);
-  if (deadline.estimated) return { num: String(Math.max(1, Math.ceil(ms / DAY))), unit: 'days, about' };
-  if (days) return { num: String(days), unit: `${days === 1 ? 'day' : 'days'} ${hours}h` };
+  if (deadline.estimated) {
+    const about = Math.ceil(ms / DAY);
+    return { pre: 'About ', num: String(about), unit: about === 1 ? ' day' : ' days' };
+  }
+  if (days) return { num: String(days), unit: `${days === 1 ? ' day' : ' days'} ${hours}h` };
   return { num: String(hours), unit: `h ${Math.floor((ms % 36e5) / 6e4)}m` };
 }
 
@@ -57,7 +61,6 @@ function renderView({ mode, deadline }) {
     <h2 class="trades-view-title">${esc(title)}</h2>
     ${text ? `<p class="trades-view-text">${esc(text)}</p>` : ''}
     ${extra}`;
-  const time = 'at 6 p.m. ET';
   const views = {
     deadline() {
       const left = countdown(deadline);
@@ -65,9 +68,9 @@ function renderView({ mode, deadline }) {
       return panel('clock', 'Deadline season',
         left ? `${deadline.estimated ? 'Expected around' : 'Trades close'} ${deadlineDay(deadline, { weekday: deadline.estimated ? undefined : 'long', month: 'long', day: 'numeric' })}` : 'The deadline is due any day',
         deadline.estimated
-          ? `MLB's date for ${deadline.year} isn't confirmed here yet. It has fallen between July 28 and August 3 in recent years.`
-          : `Every team has until ${announcedTime(deadline)} to make a trade.`,
-        `${left ? `<p class="trades-view-count"><b>${left.num}</b> ${left.unit} to go</p>` : ''}
+          ? `The exact ${deadline.year} date isn't confirmed here yet. MLB usually picks a day between July 28 and August 3.`
+          : `Every team has until ${announcedTime(deadline).split(' at ')[1]} that day to make a trade.`,
+        `${left ? `<p class="trades-view-count">${left.pre ?? ''}<b>${left.num}</b>${left.unit} to go</p>` : ''}
         <div class="trades-view-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
         <div class="trades-view-ends" aria-hidden="true"><span>Jul 1</span><span>${deadlineDay(deadline, { month: 'short', day: 'numeric' })}</span></div>`);
     },
@@ -81,10 +84,10 @@ function renderView({ mode, deadline }) {
       return panel('swap', `${deadline.year} season`, past ? 'After the deadline' : 'Next up: the trade deadline',
         past
           ? `The deadline was ${deadlineDay(deadline)}. Until the season ends, teams mostly add players through waivers and minor-league deals.`
-          : `${deadline.estimated ? 'Expected around' : 'Set for'} ${deadlineDay(deadline)}${deadline.estimated ? '' : ` ${time}`}. The countdown starts here on July 1.`);
+          : `${deadline.estimated ? `Expected around ${deadlineDay(deadline)}` : `Set for ${announcedTime(deadline)}`}. The countdown starts here on July 1.`);
     },
     offseason() {
-      return panel('cleanup', 'Offseason', 'Trades moved to Cleanup',
+      return panel('cleanup', 'Offseason', 'Follow the offseason on Cleanup',
         'Free agents, signings, claims and trades around the league are all on the Cleanup page until Opening Day.',
         `<a class="trades-view-link" href="${BASE}cleanup/">Open Cleanup</a>`);
     },
@@ -104,7 +107,7 @@ function announcedTime(deadline) {
 async function renderLabor() {
   const el = $('tdLabor');
   const data = await loadHardball().catch(() => null);
-  if (data?.status?.code !== 'lockout') return;
+  if (data?.status?.code !== 'lockout' || NOW < new Date(data.status.since ?? 0)) return;
   el.dataset.tone = 'stop';
   el.innerHTML = `<strong>Lockout: major-league trades are frozen.</strong> They're on hold until there's a new CBA. <a href="${BASE}hardball/">Follow it on Hardball</a>.`;
   el.hidden = false;
@@ -153,7 +156,7 @@ async function loadTeamMoves(view) {
   try {
     const win = await movesWindow(view);
     $('tdMovesHead').textContent = win.head;
-    const res = await fetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${win.start}&endDate=${win.end}`);
+    const res = await mlbFetch(`${MLB}/transactions?teamId=${TEAM_ID}&startDate=${win.start}&endDate=${win.end}`);
     if (!res.ok) throw new Error(`transactions ${res.status}`);
     const trades = groupTrades((await res.json()).transactions, TEAM_ID);
     renderRecap(trades);
@@ -187,10 +190,12 @@ function loadDeadlineInfo({ deadline }) {
   const el = $('tdInfo');
   if (!el) return;
   const passed = NOW >= deadline.closes;
-  const days = Math.ceil((deadline.at - NOW) / DAY);
+  // Rounded like the countdown panel
+  const left = (deadline.at - NOW) / DAY;
+  const days = deadline.estimated ? Math.ceil(left) : Math.floor(left);
   const line = passed ? 'The deadline has passed'
-    : days < 1 ? 'Due any day'
-    : days === 1 ? `Less than a day away`
+    : left <= 0 ? 'Due any day'
+    : days < 1 ? 'Less than a day away'
     : `${deadline.estimated ? 'About ' : ''}${plural(days, 'day')} away`;
   const source = deadline.source ? safeUrl(deadline.source) : '';
   el.innerHTML = `
@@ -281,10 +286,10 @@ function ensureProfilePopover() {
 async function fetchPlayerProfile(playerId) {
   if (profileCache.has(playerId)) return profileCache.get(playerId);
   const promise = (async () => {
-    const bioData = await fetch(`${MLB}/people/${playerId}`).then(r => r.json()).catch(() => null);
+    const bioData = await mlbFetch(`${MLB}/people/${playerId}`).then(r => r.json()).catch(() => null);
     const person = bioData?.people?.[0] ?? null;
     const group = person?.primaryPosition?.type === 'Pitcher' ? 'pitching' : 'hitting';
-    const statsData = await fetch(`${MLB}/people/${playerId}/stats?stats=season&season=${SEASON}&group=${group}`).then(r => r.json()).catch(() => null);
+    const statsData = await mlbFetch(`${MLB}/people/${playerId}/stats?stats=season&season=${STATS_SEASON}&group=${group}`).then(r => r.json()).catch(() => null);
     const stat = statsData?.stats?.[0]?.splits?.[0]?.stat ?? null;
     return { person, group, stat };
   })();
@@ -310,7 +315,7 @@ function renderProfileCard(playerName, profile) {
     ? (group === 'hitting'
       ? `${stat.avg ?? '.---'}/${stat.obp ?? '.---'}/${stat.slg ?? '.---'}, ${stat.homeRuns ?? 0} HR`
       : `${stat.era ?? '-.--'} ERA, ${stat.strikeOuts ?? 0} K`)
-    : `No ${SEASON} stats yet`;
+    : `No ${STATS_SEASON} stats yet`;
   const contractHtml = `<a class="phc-contract-link" href="${esc(`https://www.spotrac.com/search?q=${encodeURIComponent(playerName)}`)}" target="_blank" rel="noopener">Contract details on Spotrac ↗</a>`;
 
   return `
@@ -457,7 +462,7 @@ const MILB_LEVELS = { 11: 'AAA', 12: 'AA', 13: 'A+', 14: 'A', 16: 'Rook' };
 // complex team, as the DSL rosters rarely surface in rumors.
 async function fetchAffiliates() {
   const ids = Object.keys(MILB_LEVELS).join(',');
-  const data = await fetch(`${MLB}/teams?sportIds=${ids}&season=${SEASON}`).then(r => r.json()).catch(() => ({ teams: [] }));
+  const data = await mlbFetch(`${MLB}/teams?sportIds=${ids}&season=${SEASON}`).then(r => r.json()).catch(() => ({ teams: [] }));
   const byLevel = new Map();
   for (const t of data.teams ?? []) {
     const level = MILB_LEVELS[t.sport?.id];
@@ -470,9 +475,9 @@ async function fetchAffiliates() {
 async function fetchOrgRoster() {
   const affiliates = await fetchAffiliates();
   const [mlbData, ...affData] = await Promise.all([
-    fetch(`${MLB}/teams/${TEAM_ID}/roster?rosterType=40Man&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] })),
+    mlbFetch(`${MLB}/teams/${TEAM_ID}/roster?rosterType=40Man&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] })),
     ...affiliates.map(a =>
-      fetch(`${MLB}/teams/${a.id}/roster?rosterType=active&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] }))),
+      mlbFetch(`${MLB}/teams/${a.id}/roster?rosterType=active&season=${SEASON}`).then(r => r.json()).catch(() => ({ roster: [] }))),
   ]);
 
   const seen = new Set();

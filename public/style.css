@@ -1584,6 +1584,8 @@ img { display: block; max-width: 100%; }
 .team-abbrev a:hover { color: var(--accent); }
 
 .sidebar-msg { font-size: 0.8rem; color: var(--text-3); }
+/* Shown when mlbBackup.js fills in for MLB's live data (#27) */
+.mlb-backup-note { grid-column: 1 / -1; margin: 14px 0; padding: 8px 12px; border-left: 3px solid var(--accent, currentColor); font-size: 0.82rem; line-height: 1.45; color: var(--text-2, inherit); }
 
 /* ── On Deck ──────────────────────────────────────────────────── */
 .on-deck-card {
@@ -4089,6 +4091,7 @@ a.il-name:hover { color: var(--accent); }
 .trades-view-stat b { font-size: 1.6rem; line-height: 1.1; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .trades-view-link { display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.82rem; font-weight: 700; text-decoration: none; }
 .trades-view-link:hover { filter: brightness(1.1); }
+.trades-view ~ .event-team-col + .event-team-col { margin-top: 16px; }
 .trades-sides { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 0.7rem; }
 .trades-side b { display: inline-block; min-width: 26px; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .trades-side--in b { color: #16a34a; }

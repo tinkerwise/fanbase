@@ -5,12 +5,14 @@ import {
   ORIOLES_ID,
   PROXY,
   SEASON,
+  STATS_SEASON,
   TEAM_ABBREV,
   TEAM_PAGE,
   TEAM_SLUG,
   getActiveTeamId,
   isFirstVisit,
 } from './config.js';
+import { mlbFetch } from './mlbBackup.js';
 import { TEAM_CONFIG } from './teamConfig.js';
 import { state } from './state.js';
 import {
@@ -34,8 +36,8 @@ import { gameStatus } from './scheduleGames.js';
 // ── Standings ─────────────────────────────────────────────────────
 export async function loadStandings() {
   try {
-    const data = await fetch(
-      `${MLB}/standings?leagueId=103,104&season=${SEASON}&standingsTypes=regularSeason`
+    const data = await mlbFetch(
+      `${MLB}/standings?leagueId=103,104&season=${STATS_SEASON}&standingsTypes=regularSeason`
     ).then(r => r.json());
 
     state.standings = data.records.map(div => ({
@@ -119,7 +121,7 @@ export async function loadOnDeck() {
     const tomorrowStr = localDateStr(1);
     const endDate = localDateStr(14);
     const activeTeamId = getActiveTeamId();
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/schedule?sportId=1&teamId=${activeTeamId}&startDate=${today}&endDate=${endDate}&hydrate=probablePitcher,venue`
     ).then(r => r.json());
 
@@ -271,7 +273,7 @@ export async function loadRoster() {
     const activeTeamId = getActiveTeamId();
     const teamPage = TEAM_PAGE[activeTeamId] ?? 'orioles';
     const songPromise = ensureWalkupSongsLoaded(PROXY, teamPage);
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/teams/${activeTeamId}/roster?rosterType=40Man&season=${SEASON}`
     ).then(r => r.json());
 
@@ -372,7 +374,7 @@ export async function loadTransactions({ days = 14, limit = 12, badges = false }
 
     const activeTeamId = getActiveTeamId();
     const teamPage = TEAM_PAGE[activeTeamId] ?? 'orioles';
-    const data = await fetch(
+    const data = await mlbFetch(
       `${MLB}/transactions?teamId=${activeTeamId}&startDate=${start}&endDate=${end}`
     ).then(r => r.json());
 
@@ -418,8 +420,8 @@ export async function loadInjuryReport() {
   }
   try {
     const [data, txData] = await Promise.all([
-      fetch(`${MLB}/teams/${getActiveTeamId()}/roster?rosterType=40Man`).then(r => r.json()),
-      fetch(`${MLB}/transactions?teamId=${getActiveTeamId()}&startDate=${SEASON}-01-01&endDate=${localDateStr(0)}`).then(r => r.json()).catch(() => ({ transactions: [] })),
+      mlbFetch(`${MLB}/teams/${getActiveTeamId()}/roster?rosterType=40Man`).then(r => r.json()),
+      mlbFetch(`${MLB}/transactions?teamId=${getActiveTeamId()}&startDate=${STATS_SEASON}-01-01&endDate=${localDateStr(0)}`).then(r => r.json()).catch(() => ({ transactions: [] })),
     ]);
 
     const injured = (data.roster ?? []).filter(p =>
@@ -580,7 +582,7 @@ async function fetchOriolesRecapVideo() {
     activeTeamId === ORIOLES_ID
       ? fetch(`${PROXY}?url=${encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?playlist_id=${ORIOLES_RECAP_PLAYLIST}`)}`).then(r => r.json())
       : Promise.resolve({ items: [] }),
-    fetch(`${MLB}/schedule?sportId=1&teamId=${activeTeamId}&startDate=${startDate}&endDate=${endDate}&hydrate=game(content(media(epg)))`).then(r => r.json()),
+    mlbFetch(`${MLB}/schedule?sportId=1&teamId=${activeTeamId}&startDate=${startDate}&endDate=${endDate}&hydrate=game(content(media(epg)))`).then(r => r.json()),
   ]);
 
   const recapItems = playlistData.items ?? [];
@@ -799,7 +801,7 @@ function savantStatUrl(statKey) {
   const y = config.y ?? sort;
 
   const url = new URL('https://baseballsavant.mlb.com/leaderboard/custom');
-  url.searchParams.set('year', String(SEASON));
+  url.searchParams.set('year', String(STATS_SEASON));
   url.searchParams.set('type', config.type);
   url.searchParams.set('min', 'q');
   url.searchParams.set('selections', selections.join(','));
@@ -820,10 +822,10 @@ const ROY_PITCHING_ORDER = ['earnedRunAverage', 'strikeouts', 'walksAndHitsPerIn
 
 function leadersFetchUrl(scope) {
   if (scope === 'orioles') {
-    return `${MLB}/teams/${getActiveTeamId()}/leaders?leaderCategories=${TEAM_LEADERS_CATS}&season=${SEASON}&leaderGameTypes=R&playerPool=Qualified`;
+    return `${MLB}/teams/${getActiveTeamId()}/leaders?leaderCategories=${TEAM_LEADERS_CATS}&season=${STATS_SEASON}&leaderGameTypes=R&playerPool=Qualified`;
   }
   const leagueParam = scope === 'al' ? '&leagueId=103' : scope === 'nl' ? '&leagueId=104' : '';
-  return `${MLB}/stats/leaders?leaderCategories=${LEAGUE_LEADERS_CATS}&season=${SEASON}&leaderGameTypes=R${leagueParam}&playerPool=Qualified&limit=1`;
+  return `${MLB}/stats/leaders?leaderCategories=${LEAGUE_LEADERS_CATS}&season=${STATS_SEASON}&leaderGameTypes=R${leagueParam}&playerPool=Qualified&limit=1`;
 }
 
 function parseLeadersData(categories, battingOrder = BATTING_ORDER, pitchingOrder = PITCHING_ORDER) {
@@ -846,8 +848,8 @@ export async function loadLeaders() {
     if (leadersScope === 'roy') {
       if (!leadersCache.roy) {
         const [alData, nlData] = await Promise.all([
-          fetch(`${MLB}/stats/leaders?leaderCategories=${ROY_CATS}&season=${SEASON}&leaderGameTypes=R&leagueId=103&playerPool=Rookies&limit=1`).then(r => r.json()),
-          fetch(`${MLB}/stats/leaders?leaderCategories=${ROY_CATS}&season=${SEASON}&leaderGameTypes=R&leagueId=104&playerPool=Rookies&limit=1`).then(r => r.json()),
+          mlbFetch(`${MLB}/stats/leaders?leaderCategories=${ROY_CATS}&season=${STATS_SEASON}&leaderGameTypes=R&leagueId=103&playerPool=Rookies&limit=1`).then(r => r.json()),
+          mlbFetch(`${MLB}/stats/leaders?leaderCategories=${ROY_CATS}&season=${STATS_SEASON}&leaderGameTypes=R&leagueId=104&playerPool=Rookies&limit=1`).then(r => r.json()),
         ]);
         leadersCache.roy = {
           al: parseLeadersData(alData.leagueLeaders ?? [], ROY_BATTING_ORDER, ROY_PITCHING_ORDER),
@@ -859,7 +861,7 @@ export async function loadLeaders() {
     }
     const url = leadersFetchUrl(leadersScope);
     if (!leadersCache[leadersScope]) {
-      const data = await fetch(url).then(r => r.json());
+      const data = await mlbFetch(url).then(r => r.json());
       const categories = leadersScope === 'orioles' ? (data.teamLeaders ?? []) : (data.leagueLeaders ?? []);
       leadersCache[leadersScope] = parseLeadersData(categories);
     }
