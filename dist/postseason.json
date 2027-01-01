@@ -1,5 +1,5 @@
 {
-  "_readme": "Optional overrides for /postseason/. The bracket, scores and schedule all come live from the MLB Stats API — only fill these in if MLB's data is wrong or you want to pin videos. seeds: { \"AL\": [seed1..seed6 team ids], \"NL\": [...] }. videos: [{ \"title\": \"...\", \"url\": \"https://www.youtube.com/watch?v=...\" }]. awards: { season, major: [{ label, al: { name, team }, nl: { name, team } } or { label, mlb: { name, team } }], allMlb: { first: [{ pos, name, team }], second: [...] } } — team is an MLB team id and may be left out.",
+  "_readme": "Optional overrides for /postseason/. The bracket, scores and schedule all come live from the MLB Stats API — only fill these in if MLB's data is wrong or you want to pin videos. seeds: { \"AL\": [seed1..seed6 team ids], \"NL\": [...] }. videos: [{ \"title\": \"...\", \"url\": \"https://www.youtube.com/watch?v=...\" }]. awards: { season, major: [{ label, al: { name, team }, nl: { name, team } } or { label, mlb: { name, team } }], allMlb: { first: [{ pos, name, team }], second: [...] } } — team is an MLB team id and may be left out. Use each person's current club, not the one they won with; unsigned free agents keep their last club.",
   "lastUpdated": "2027-01-01",
   "seeds": {},
   "videos": [],
@@ -195,7 +195,7 @@
         {
           "pos": "SP",
           "name": "Tarik Skubal",
-          "team": 116
+          "team": 121
         },
         {
           "pos": "SP",
@@ -205,7 +205,7 @@
         {
           "pos": "SP",
           "name": "Sonny Gray",
-          "team": 111
+          "team": 142
         },
         {
           "pos": "SP",
